@@ -33,14 +33,14 @@ function App() {
 
   useEffect(() => {
     navigator.geolocation.getCurrentPosition(onLocationSucess, noLocationError);
-  },[])
+  },[]) 
 
 
   return (
     <>
       <div>
         <input type="text" value={location} onChange={e => setLocation(e.target.value)}/>
-        <button onClick={_ => getWeather(location)}></button>
+        <button onClick={_ => getWeather(location)}>Get Weather</button>
       </div>
     </>
   )
