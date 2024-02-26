@@ -31,9 +31,6 @@ function App() {
     getWeather()
   }
 
-
-
-
   useEffect(() => {
     navigator.geolocation.getCurrentPosition(onLocationSucess, noLocationError);
   },[])
