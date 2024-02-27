@@ -52,14 +52,6 @@ function MoreWeather1() {
             <HourlyForecast weatherData = {weatherData} hourValue={13} />
             <HourlyForecast weatherData = {weatherData} hourValue={14} />
             <HourlyForecast weatherData = {weatherData} hourValue={15} />
-            <HourlyForecast weatherData = {weatherData} hourValue={16} />
-            <HourlyForecast weatherData = {weatherData} hourValue={17} />
-            <HourlyForecast weatherData = {weatherData} hourValue={18} />
-            <HourlyForecast weatherData = {weatherData} hourValue={19} />
-            <HourlyForecast weatherData = {weatherData} hourValue={20} />
-            <HourlyForecast weatherData = {weatherData} hourValue={21} />
-            <HourlyForecast weatherData = {weatherData} hourValue={22} />
-            <HourlyForecast weatherData = {weatherData} hourValue={23} />
             <Navbar />
         </>
     )
