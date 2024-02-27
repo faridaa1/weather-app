@@ -1,4 +1,6 @@
 import Navbar from '../components/Navbar'
+import React, { useEffect, useState, useCallBack } from 'react';
+
 
 function MoreWeather() {
     return (
