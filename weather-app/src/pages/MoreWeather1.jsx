@@ -1,5 +1,5 @@
 import Navbar from '../components/Navbar';
-import HourlyWeather from '../components/HourlyWeather';
+import DailyWeather from '../components/DailyWeather';
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 
@@ -37,7 +37,7 @@ function MoreWeather1() {
     return (
         <>
             <h1>MoreWeather</h1>
-            <HourlyWeather location={city} hourStart={0} hourEnd={15}/>
+            <DailyWeather location={city} hourStart={0} hourEnd={15}/>
             <Navbar />
         </>
     )
