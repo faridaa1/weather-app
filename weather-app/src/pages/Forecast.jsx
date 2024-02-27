@@ -1,9 +1,9 @@
 import Navbar from '../components/Navbar'
 
-function Forcast() {
+function Forecast() {
     return (
         <>
-            <h1>Forcast</h1>
+            <h1>Forecast</h1>
             <Navbar />
         </>
     )
