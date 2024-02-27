@@ -9,4 +9,4 @@ function Forecast() {
     )
 }   
 
-export default Forcast
+export default Forecast
