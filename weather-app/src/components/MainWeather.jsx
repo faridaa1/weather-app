@@ -9,9 +9,13 @@ function MainWeather({location}) {
     const baseURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
   
     async function getWeather(location)  {
-      const res = await axios.get(baseURL, {params: {q:location}})
-      setWeatherData(res.data)
-      console.log(res.data)
+      try {
+        const res = await axios.get(baseURL, {params: {q:location}})
+        setWeatherData(res.data)
+        console.log(res.data)
+      }catch(error) {
+        console.error(error)
+      }
     }
   
     useEffect(() => {
@@ -21,11 +25,11 @@ function MainWeather({location}) {
     return (
       <>
         <div>
-            <p>{weatherData?.location?.name}</p>
-            <p>{weatherData?.location?.localtime}</p>
-            <p>{weatherData?.current?.temp_c}°</p>
-            <p>{weatherData?.current?.condition?.text}</p>
-            <p>Feels like {weatherData?.current?.feelslike_c}°</p>
+          <p>{weatherData?.location?.name}</p>
+          <p>{weatherData?.location?.localtime}</p>
+          <p>{weatherData?.current?.temp_c}°</p>
+          <p>{weatherData?.current?.condition?.text}</p>
+          <p>Feels like {weatherData?.current?.feelslike_c}°</p>
             
         </div>
       </>
