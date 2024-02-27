@@ -4,7 +4,7 @@ import Navbar from '../components/Navbar'
 
 function Home() {
 
-    const [loc, setloc] = useState()
+    const [loc, setloc] = useState('London')
     const [isGettingLoc, setIsGettingLoc] = useState(false)
 
     function onLocationSucess (position) {
