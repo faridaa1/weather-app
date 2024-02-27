@@ -1,4 +1,5 @@
 import Navbar from '../components/Navbar';
+import HourlyWeather from '../components/HourlyWeather';
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 
@@ -36,22 +37,7 @@ function MoreWeather1() {
     return (
         <>
             <h1>MoreWeather</h1>
-            <HourlyForecast weatherData = {weatherData} hourValue={0} />
-            <HourlyForecast weatherData = {weatherData} hourValue={1} />
-            <HourlyForecast weatherData = {weatherData} hourValue={2} />
-            <HourlyForecast weatherData = {weatherData} hourValue={3} />
-            <HourlyForecast weatherData = {weatherData} hourValue={4} />
-            <HourlyForecast weatherData = {weatherData} hourValue={5} />
-            <HourlyForecast weatherData = {weatherData} hourValue={6} />
-            <HourlyForecast weatherData = {weatherData} hourValue={7} />
-            <HourlyForecast weatherData = {weatherData} hourValue={8} />
-            <HourlyForecast weatherData = {weatherData} hourValue={9} />
-            <HourlyForecast weatherData = {weatherData} hourValue={10} />
-            <HourlyForecast weatherData = {weatherData} hourValue={11} />
-            <HourlyForecast weatherData = {weatherData} hourValue={12} />
-            <HourlyForecast weatherData = {weatherData} hourValue={13} />
-            <HourlyForecast weatherData = {weatherData} hourValue={14} />
-            <HourlyForecast weatherData = {weatherData} hourValue={15} />
+            <HourlyWeather location={city} hourStart={0} hourEnd={15}/>
             <Navbar />
         </>
     )

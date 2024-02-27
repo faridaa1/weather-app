@@ -18,7 +18,7 @@ function HourlyForecast({hourValue, weatherData})
             </div>
         ) }
 }
-function MoreWeather1() {
+function MoreWeather2() {
     const [city, setCity] = useState("London");
     const [weatherData, setWeatherData] = useState(null);
     
@@ -36,18 +36,10 @@ function MoreWeather1() {
     return (
         <>
             <h1>MoreWeather</h1>
-            <HourlyForecast weatherData = {weatherData} hourValue={15} />
-            <HourlyForecast weatherData = {weatherData} hourValue={16} />
-            <HourlyForecast weatherData = {weatherData} hourValue={17} />
-            <HourlyForecast weatherData = {weatherData} hourValue={18} />
-            <HourlyForecast weatherData = {weatherData} hourValue={19} />
-            <HourlyForecast weatherData = {weatherData} hourValue={20} />
-            <HourlyForecast weatherData = {weatherData} hourValue={21} />
-            <HourlyForecast weatherData = {weatherData} hourValue={22} />
-            <HourlyForecast weatherData = {weatherData} hourValue={23} />
+            <HourlyWeather location={city} hourStart={15} hourEnd={24}/>
             <Navbar />
         </>
     )
 }   
 
-export default MoreWeather1
+export default MoreWeather2
