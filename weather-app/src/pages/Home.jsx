@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import MainWeather from '../components/MainWeather'
 import Navbar from '../components/Navbar'
-import HourlyWeather from '../components/HourlyWeather';
+import SimpleHourlyWeather from '../components/SimpleHourlyWeather';
 
 function Home() {
 
@@ -39,7 +39,7 @@ function Home() {
             <br />
             {isGettingLoc ? <p>Loading...</p> : <MainWeather location={ loc } />}
             <br />
-            <HourlyWeather location={ loc }  key={ loc }/>
+            <SimpleHourlyWeather location={ loc }/>
             <br />
             <Navbar />
         </>
