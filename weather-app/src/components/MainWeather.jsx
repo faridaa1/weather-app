@@ -2,25 +2,25 @@ import { useEffect, useState } from 'react'
 import axios from 'axios'
 
 
-function MainWeather({location}) {
-    const [weatherData, setWeatherData] = useState()
+function MainWeather({weatherData}) {
+    // const [weatherData, setWeatherData] = useState()
     // const [location, setLocation] = useState('London')
   
-    const baseURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
+    // const baseURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
   
-    async function getWeather(location)  {
-      try {
-        const res = await axios.get(baseURL, {params: {q:location}})
-        setWeatherData(res.data)
-        console.log(res.data)
-      }catch(error) {
-        console.error(error)
-      }
-    }
+    // async function getWeather(location)  {
+    //   try {
+    //     const res = await axios.get(baseURL, {params: {q:location}})
+    //     setWeatherData(res.data)
+    //     console.log(res.data)
+    //   }catch(error) {
+    //     console.error(error)
+    //   }
+    // }
   
-    useEffect(() => {
-      getWeather(location);
-    },[]) 
+    // useEffect(() => {
+    //   // getWeather(location);
+    // },[weatherData]) 
   
     return (
       <>
