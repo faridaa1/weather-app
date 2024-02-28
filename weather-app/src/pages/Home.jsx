@@ -8,9 +8,9 @@ import PrecipitationInfo from '../components/PrecipitationInfo';
 
 function Home() {
 
-    const [loc, setloc] = useState('Essex')
-    const [isGettingLoc, setIsGettingLoc] = useState(false)
-    const [weatherData, setWeatherData] = useState(false)
+    const [loc, setLoc] = useState(null)
+    const [isLoading, setIsLoading] = useState(false)
+    const [weatherData, setWeatherData] = useState(null)
 
     const baseURL = "https://api.weatherapi.com/v1/forecast.json?key=5f021a62c670420fac0160738241902&aqi=no"
   
@@ -21,26 +21,28 @@ function Home() {
         console.log(res.data)
       }catch(error) {
         console.error(error)
+      } finally {
+        setIsLoading(false)
       }
     }
 
     function onLocationSucess (position) {
       console.log(position)
-      setloc(`${position.coords.latitude}, ${position.coords.longitude}`)
-      console.log(loc)
-      setIsGettingLoc(false)
+      const { latitude, longitude } = position.coords;
+      setLoc(`${latitude}, ${longitude}`);
     }
     
     function noLocationError (error) {
-      // setloc(`London`)
-      console.log(loc)
       console.log(error)
-      setIsGettingLoc(false)       
+      setLoc('Manchester')       
+    }
+
+    function getLocation() {
+      navigator.geolocation.getCurrentPosition(onLocationSucess,noLocationError)
     }
 
     useEffect(() => {
-      setIsGettingLoc(true)
-      navigator.geolocation.getCurrentPosition(onLocationSucess, noLocationError);
+      getLocation();
     },[])
     
     useEffect(() => {
@@ -54,7 +56,7 @@ function Home() {
       <>
           <h1>Homepage</h1>
             <br />
-            {isGettingLoc ? <p>Loading...</p> : <MainWeather weatherData={ weatherData } />}
+            {isLoading ? <p>Loading...</p> : <MainWeather weatherData={ weatherData } />}
             <br />
             <SimpleHourlyWeather weatherData={ weatherData }/>
             <br />
