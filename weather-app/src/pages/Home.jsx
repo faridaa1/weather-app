@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import MainWeather from '../components/MainWeather'
-import Navbar from '../components/Navbar'
 import SimpleHourlyWeather from '../components/SimpleHourlyWeather';
 import axios from 'axios';
 import WindInfo from '../components/WindInfo';
@@ -64,8 +63,7 @@ function Home() {
             <HumidityInfo weatherData={ weatherData }/>
             <br />
             <PrecipitationInfo weatherData={ weatherData }/>
-            <br />
-            <Navbar />
+
         </>
     )
 }   

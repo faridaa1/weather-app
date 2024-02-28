@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 
-
 function Locations() {
   const [currentWeather, setCurrentWeather] = useState(0)
   const [location, setLocation] = useState("London")
@@ -20,13 +19,14 @@ function Locations() {
 
   return (
     <>
-    <div>
-      <input value={location} onChange={e => setLocation(e.target.value)}/>
-      <button onClick={getWeather}>Search</button>
-      <p>{currentWeather?.current?.condition?.text}</p>
-      <p>{currentWeather?.current?.temp_c}°</p>
-      <img src={`https:${currentWeather?.current?.condition?.icon}`} alt="" />
-    </div>
+      <div>
+        <input value={location} onChange={e => setLocation(e.target.value)}/>
+        <button onClick={getWeather}>Search</button>
+        <p>{currentWeather?.current?.condition?.text}</p>
+        <p>{currentWeather?.current?.temp_c}°</p>
+        <img src={`https:${currentWeather?.current?.condition?.icon}`} alt="" />
+      </div>
+
     </>
   )
 }   
