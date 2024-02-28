@@ -1,7 +1,3 @@
-import { useEffect, useState } from 'react'
-import axios from 'axios'
-
-
 function MainWeather({weatherData}) {
     // const [weatherData, setWeatherData] = useState()
     // const [location, setLocation] = useState('London')

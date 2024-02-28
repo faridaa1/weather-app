@@ -3,6 +3,9 @@ import MainWeather from '../components/MainWeather'
 import Navbar from '../components/Navbar'
 import SimpleHourlyWeather from '../components/SimpleHourlyWeather';
 import axios from 'axios';
+import WindInfo from '../components/WindInfo';
+import HumidityInfo from '../components/HumidityInfo';
+import PrecipitationInfo from '../components/PrecipitationInfo';
 
 function Home() {
 
@@ -30,7 +33,7 @@ function Home() {
     }
     
     function noLocationError (error) {
-      setloc(`London`)
+      // setloc(`London`)
       console.log(loc)
       console.log(error)
       setIsGettingLoc(false)       
@@ -55,6 +58,12 @@ function Home() {
             {isGettingLoc ? <p>Loading...</p> : <MainWeather weatherData={ weatherData } />}
             <br />
             <SimpleHourlyWeather weatherData={ weatherData }/>
+            <br />
+            <WindInfo weatherData={ weatherData }/>
+            <br />
+            <HumidityInfo weatherData={ weatherData }/>
+            <br />
+            <PrecipitationInfo weatherData={ weatherData }/>
             <br />
             <Navbar />
         </>

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react"
 import axios from "axios"
 
-function DailyWeather({location, hour}) {
+function HourlyWeather({location, hour}) {
     const [weatherData, setWeatherData] = useState()
 
     const baseURL = "https://api.weatherapi.com/v1/forecast.json?key=5f021a62c670420fac0160738241902&aqi=no"
@@ -35,4 +35,4 @@ function DailyWeather({location, hour}) {
     
   }
 
-export default DailyWeather
+export default HourlyWeather
