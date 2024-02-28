@@ -4,7 +4,7 @@ function PrecipitationInfo({weatherData}) {
   return (
     <>
     <div>
-      <p>Humidity</p>
+      <p>Precipitation</p>
       <p>{weatherData?.current?.precip_mm}mm</p>
     </div>
     </>
