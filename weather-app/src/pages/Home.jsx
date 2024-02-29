@@ -5,6 +5,7 @@ import axios from 'axios';
 import WindInfo from '../components/WindInfo';
 import HumidityInfo from '../components/HumidityInfo';
 import PrecipitationInfo from '../components/PrecipitationInfo';
+import '../index.css'
 
 function Home() {
 
@@ -43,6 +44,7 @@ function Home() {
 
     useEffect(() => {
       getLocation();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     },[])
     
     useEffect(() => {
