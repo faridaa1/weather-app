@@ -5,7 +5,15 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        darkblue: '#101935'
+      },
+      fontFamily: {
+        'Fredoka': ['Fredoka', 'sans-serif']
+      }
+    },
+    
   },
   plugins: [],
 }

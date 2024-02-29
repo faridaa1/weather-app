@@ -2,6 +2,60 @@
 @tailwind components;
 @tailwind utilities;
 
-.main-weather{
-    @apply flex-row
+.main-weather-location-date{
+    @apply flex flex-col items-center
 }
+
+.main-weather-location{
+    @apply font-Fredoka font-medium text-4xl
+}
+
+.main-weather-date{
+    @apply font-Fredoka font-normal text-2xl
+}
+
+
+/* Group 52 */
+/* 
+position: absolute;
+width: 274px;
+height: 78px;
+left: 583px;
+top: 34px; */
+
+
+
+/* London */
+
+/* position: absolute;
+width: 135px;
+height: 48px;
+left: 652px;
+top: 34px;
+
+font-family: 'Fredoka';
+font-style: normal;
+font-weight: 500;
+font-size: 40px;
+line-height: 48px; */
+
+/* color: #101935; */
+
+
+
+/* Wednesday, 18 February */
+
+/* position: absolute;
+width: 274px;
+height: 30px;
+left: 583px;
+top: 82px;
+
+font-family: 'Fredoka';
+font-style: normal;
+font-weight: 400;
+font-size: 25px;
+line-height: 30px;
+
+color: #101935; */
+
