@@ -56,8 +56,7 @@ function Home() {
 
     return (
       <>
-          <h1>Homepage</h1>
-            <br />
+        <div>
             {isLoading ? <p>Loading...</p> : <MainWeather weatherData={ weatherData } />}
             <br />
             <SimpleHourlyWeather weatherData={ weatherData }/>
@@ -67,8 +66,9 @@ function Home() {
             <HumidityInfo weatherData={ weatherData }/>
             <br />
             <PrecipitationInfo weatherData={ weatherData }/>
-
-        </>
+        </div>
+            
+      </>
     )
 }   
 
