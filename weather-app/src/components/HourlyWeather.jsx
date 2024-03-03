@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react"
 import axios from "axios"
 
-function HourlyWeather({location, hour}) {
+function HourlyWeather({location}) {
     const [weatherData, setWeatherData] = useState()
 
     const baseURL = "https://api.weatherapi.com/v1/forecast.json?key=5f021a62c670420fac0160738241902&aqi=no"
@@ -17,21 +17,26 @@ function HourlyWeather({location, hour}) {
       }
     }
 
-    useEffect(() => {
-      getWeather(location);
-    },[location]) 
+    useEffect(() => {getWeather(location)},[location]) 
 
-    const dailyWeatherList = []
+    const hourlyWeatherList = []
 
     if (weatherData){
+      let hourlyWeather = weatherData.forecast.forecastday[0].hour // Storing forecast array
+      for (let hour = 0; hour < 24; hour++){
         let formattedHour = hour.toString().padStart(2,'0') // Adds leading 0 to time
-        return (
-            <div>
-                <p>{formattedHour}:00</p>
-                <p>{weatherData.forecast.forecastday[0].hour[hour].temp_c}°</p>
-                <p>{weatherData.forecast.forecastday[0].hour[hour].condition.text}</p>
-            </div>
-        )}
+        hourlyWeatherList.push(
+        <div key={hour}>
+            <p>{formattedHour}:00</p>
+            <p>{hourlyWeather[hour].temp_c}°</p>
+            <p>{hourlyWeather[hour].condition.text}</p>
+            <br/>
+        </div>
+        )
+      }
+      return (hourlyWeatherList)
+
+    }
     
   }
 
