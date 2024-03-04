@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 import '../index.css';
+import getIconPath from '../helpers/getIconPath'
+
 
 
 function MoreWeatherHeading({location, hour}) {
@@ -27,7 +29,7 @@ function MoreWeatherHeading({location, hour}) {
       <>
         <div className = 'moreWeatherHeading'>
           <div>
-            <img className = 'moreWeatherIcon' src={weatherData?.current?.condition.icon} alt="" />
+            <img className = 'moreWeatherIcon' src={getIconPath(weatherData?.current?.condition?.text)} alt="" />
             </div>
           <div>
             <p className='moreWeatherTemp'>{weatherData?.current?.temp_c}°</p>
