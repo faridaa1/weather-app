@@ -25,17 +25,17 @@ function HourlyWeather({location}) {
     if (weatherData){
       let hourlyWeather = weatherData.forecast.forecastday[0].hour // Storing forecast array
       for (let hour = 0; hour < 24; hour++){
-        let formattedHour = hour.toString().padStart(2,'0') // Adds leading 0 to time
+        let formattedTime = hour.toString().padStart(2,'0') // Adds leading 0 to time
         hourlyWeatherList.push(
         <div className = 'hourlyWeatherItem' key={hour}>
-          <p>{formattedHour}:00</p>
+          <p className="hourlyWeatherTime">{formattedTime}:00</p>
           <div className="hourlyWeather2">
-            <div>
-              <img src={getIconPath(hourlyWeather[hour].condition.text)} alt="" />
+            <div >
+              <img className="hourlyWeatherIcon" src={hourlyWeather[hour].condition.icon} alt="" />
             </div>
             <div>
               <p>{hourlyWeather[hour].temp_c}°</p>
-              <p>{hourlyWeather[hour].condition.text}</p>
+              <p className="hourlyWeatherCondition">{hourlyWeather[hour].condition.text}</p>
             </div>
           </div>
         </div>

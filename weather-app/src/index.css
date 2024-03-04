@@ -120,29 +120,32 @@ color: #101935; */
   color: #101935;
   display: grid;
   grid-template-columns: repeat(5,1fr);
-  grid-template-rows: repeat(3,1fr);
-  
-
+  grid-template-rows: repeat(5,1fr);
+  margin-left: 2%;
 }
 
 .hourlyWeatherItem
 {
-  margin: 10%;
-  padding: 10px;
+  margin-bottom: 10%;
+  padding: 5%;
   border-radius: 10px;
   background: #B2CBDD;
   box-shadow: 0px 0px 60px 0px rgba(0, 0, 0, 0.20);
-  width: 80%;
-  height: 60%;
+  font-weight: 500;
+  margin-right: 9%;
+  font-size:x-large;
+}
 
-  width: 80%;
-  height: 50%;
-
+.hourlyWeatherCondition
+{
+  font-weight: 400;
 }
 
 .hourlyWeather2
 {
-  margin-top: 6%;
   display: flex;
+}
 
+.hourlyWeatherIcon
+{
 }
