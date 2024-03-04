@@ -26,10 +26,14 @@ function MoreWeatherHeading({location, hour}) {
     return (
       <>
         <div className = 'moreWeatherHeading'>
-          <p><img src={weatherData?.current?.condition.icon} alt="" /></p>
-          <p className='currentTemp'>{weatherData?.current?.temp_c}°</p>
-          <p>{weatherData?.current?.condition?.text}</p>
-          <p>Feels like {weatherData?.current?.feelslike_c}°</p>
+          <div>
+            <img className = 'moreWeatherIcon' src={weatherData?.current?.condition.icon} alt="" />
+            </div>
+          <div>
+            <p className='moreWeatherTemp'>{weatherData?.current?.temp_c}°</p>
+            <p className='moreWeatherCondition'>{weatherData?.current?.condition?.text}</p>
+            <p className='moreWeatherFeelsLike'>Feels like {weatherData?.current?.feelslike_c}°</p>
+          </div>
         </div>
       </>
     )
