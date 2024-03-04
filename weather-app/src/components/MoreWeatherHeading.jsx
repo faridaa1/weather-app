@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
+import '../index.css';
 
 
 function MoreWeatherHeading({location, hour}) {
@@ -24,10 +25,9 @@ function MoreWeatherHeading({location, hour}) {
   
     return (
       <>
-        <div>
-          
-          {/* <p><img src={weatherData?.current?.condition.icon} alt="" /></p> */}
-          <p>{weatherData?.current?.temp_c}°</p>
+        <div className = 'moreWeatherHeading'>
+          <p><img src={weatherData?.current?.condition.icon} alt="" /></p>
+          <p className='currentTemp'>{weatherData?.current?.temp_c}°</p>
           <p>{weatherData?.current?.condition?.text}</p>
           <p>Feels like {weatherData?.current?.feelslike_c}°</p>
         </div>

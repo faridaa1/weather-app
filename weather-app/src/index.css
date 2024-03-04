@@ -101,3 +101,19 @@ line-height: 36px;
 
 color: #101935; */
 
+/* More Weather Page */
+.moreWeatherHeading
+{
+  background-color: pink;
+  font-family: Fredoka;
+  text-align: center;
+  color: #101935;
+}
+
+.moreWeatherHeading .currentTemp
+{
+  font-size: 50px;
+  font-weight: 500;
+  background-color: red;
+  padding: 0%;
+}

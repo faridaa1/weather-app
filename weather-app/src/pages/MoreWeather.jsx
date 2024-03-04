@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import MoreWeatherHeading from '../components/MoreWeatherHeading';
 import HourlyWeather from '../components/HourlyWeather';
+import '../index.css';
 
 const baseURL = "https://api.weatherapi.com/v1/forecast.json?key=5f021a62c670420fac0160738241902&aqi=no"
 
@@ -22,11 +23,11 @@ function MoreWeather() {
     useEffect(() => {getWeather();}, []);
     
     return (
-        <>
+        <div id = "more-weather">
             <MoreWeatherHeading location={location}/>
             <HourlyWeather location={location}/>
             <Navbar />
-        </>
+        </div>
     )
 }   
 
