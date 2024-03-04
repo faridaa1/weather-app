@@ -56,7 +56,7 @@ function Home() {
 
     return (
       <>
-        <div>
+        <div className='home-page'>
             {isLoading ? <p>Loading...</p> : <MainWeather weatherData={ weatherData } />}
             <br />
             <SimpleHourlyWeather weatherData={ weatherData }/>

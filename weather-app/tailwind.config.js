@@ -7,7 +7,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        darkblue: '#101935'
+        darkblue: '#101935',
+        lighterblue: '#E4F4FF',
+        lightblue: '#A1C2DA',
       },
       fontFamily: {
         'Fredoka': ['Fredoka', 'sans-serif']

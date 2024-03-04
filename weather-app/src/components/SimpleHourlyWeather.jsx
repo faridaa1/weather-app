@@ -12,10 +12,9 @@ function SimpleHourlyWeather({weatherData}) {
 
     return (
       <>
-        <div>
-          Hourly Weather
+        <ul className="hourly-weather-list">
           {hourlyWeatherList}
-        </div>
+        </ul>
       </>
     )
     

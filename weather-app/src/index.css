@@ -2,12 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
+*{
+  padding:0;
+  margin:0;
+  }
+
 body{
-  @apply p-0 m-0
+    @apply max-h-dvh min-h-dvh
+}
+
+.home-page{
+  @apply bg-gradient-to-b from-lighterblue to-lightblue
+
 }
 
 .main-weather{
-  @apply font-Fredoka text-darkblue flex flex-col justify-center items-center m-6
+  @apply font-Fredoka text-darkblue flex flex-col justify-center items-center p-6
 }
 
 .main-weather-location-date{
@@ -23,7 +33,7 @@ body{
 }
 
 .main-weather-info{
-  @apply flex flex-col items-start
+  @apply flex flex-col items-start m-0
 }
 
 .main-weather-temp{
@@ -39,65 +49,22 @@ body{
 }
 
 .main-weather-info-container{
-  @apply flex items-center
+  @apply flex items-center my-5
 }
 
 .main-weather-icon{
-  @apply m-10 h-48
+  @apply mx-10 h-48
 }
 
-/* 26° */
+.hourly-weather-list{
+  @apply flex flex-row
+}
+
+
+/* desktop- light */
 
 /* position: absolute;
-width: 222px;
-height: 183px;
-left: 811px;
-top: 146px;
+width: 1440px;
+height: 1024px;
 
-font-family: 'Fredoka';
-font-style: normal;
-font-weight: 500;
-font-size: 151px;
-line-height: 183px; */
-
-/* identical to box height */
-
-/* color: #101935; */
-
-
-
-/* Slightly Cloudy */
-
-/* position: absolute;
-width: 223px;
-height: 40px;
-left: 811px;
-top: 319px;
-
-font-family: 'Fredoka';
-font-style: normal;
-font-weight: 500;
-font-size: 33px;
-line-height: 40px; */
-/* identical to box height */
-
-/* color: #101935; */
-
-
-
-/* Feels like 20° */
-
-/* position: absolute;
-width: 177px;
-height: 36px;
-left: 811px;
-top: 359px;
-
-font-family: 'Fredoka';
-font-style: normal;
-font-weight: 400;
-font-size: 30px;
-line-height: 36px;
-
-color: #101935; */
-
+background: linear-gradient(180deg, #E4F4FF 0%, #A1C2DA 100%); */
