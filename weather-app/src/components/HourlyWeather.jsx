@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react"
 import axios from "axios"
+import getIconPath from '../helpers/getIconPath'
 
-function HourlyWeather({location, hour}) {
+function HourlyWeather({location}) {
     const [weatherData, setWeatherData] = useState()
 
     const baseURL = "https://api.weatherapi.com/v1/forecast.json?key=5f021a62c670420fac0160738241902&aqi=no"
@@ -17,21 +18,35 @@ function HourlyWeather({location, hour}) {
       }
     }
 
-    useEffect(() => {
-      getWeather(location);
-    },[location]) 
+    useEffect(() => {getWeather(location)},[location]) 
 
-    const dailyWeatherList = []
+    const hourlyWeatherList = []
 
     if (weatherData){
-        let formattedHour = hour.toString().padStart(2,'0') // Adds leading 0 to time
-        return (
-            <div>
-                <p>{formattedHour}:00</p>
-                <p>{weatherData.forecast.forecastday[0].hour[hour].temp_c}°</p>
-                <p>{weatherData.forecast.forecastday[0].hour[hour].condition.text}</p>
+      let hourlyWeather = weatherData.forecast.forecastday[0].hour // Storing forecast array
+      for (let hour = 0; hour < 24; hour++){
+        let formattedTime = hour.toString().padStart(2,'0') // Adds leading 0 to time
+        hourlyWeatherList.push(
+        <div className = 'hourlyWeatherItem' key={hour}>
+          <p className="hourlyWeatherTime">{formattedTime}:00</p>
+          <div className="hourlyWeather2">
+            <div >
+              <img className="hourlyWeatherIcon" src={hourlyWeather[hour].condition.icon} alt="" />
             </div>
-        )}
+            <div>
+              <p>{hourlyWeather[hour].temp_c}°</p>
+              <p className="hourlyWeatherCondition">{hourlyWeather[hour].condition.text}</p>
+            </div>
+          </div>
+        </div>
+        )
+      }
+      return (
+        <div className="hourlyWeather">
+          {hourlyWeatherList}
+        </div>)
+
+    }
     
   }
 
