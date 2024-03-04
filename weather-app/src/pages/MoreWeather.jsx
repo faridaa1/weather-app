@@ -23,10 +23,9 @@ function MoreWeather() {
     useEffect(() => {getWeather();}, []);
     
     return (
-        <div id = "more-weather">
+        <div className = "moreWeather">
             <MoreWeatherHeading location={location}/>
             <HourlyWeather location={location}/>
-            <Navbar />
         </div>
     )
 }   

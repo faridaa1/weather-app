@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react"
 import axios from "axios"
+import getIconPath from '../helpers/getIconPath'
 
 function HourlyWeather({location}) {
     const [weatherData, setWeatherData] = useState()
@@ -26,15 +27,24 @@ function HourlyWeather({location}) {
       for (let hour = 0; hour < 24; hour++){
         let formattedHour = hour.toString().padStart(2,'0') // Adds leading 0 to time
         hourlyWeatherList.push(
-        <div key={hour}>
-            <p>{formattedHour}:00</p>
-            <p>{hourlyWeather[hour].temp_c}°</p>
-            <p>{hourlyWeather[hour].condition.text}</p>
-            <br/>
+        <div className = 'hourlyWeatherItem' key={hour}>
+          <p>{formattedHour}:00</p>
+          <div className="hourlyWeather2">
+            <div>
+              <img src={getIconPath(hourlyWeather[hour].condition.text)} alt="" />
+            </div>
+            <div>
+              <p>{hourlyWeather[hour].temp_c}°</p>
+              <p>{hourlyWeather[hour].condition.text}</p>
+            </div>
+          </div>
         </div>
         )
       }
-      return (hourlyWeatherList)
+      return (
+        <div className="hourlyWeather">
+          {hourlyWeatherList}
+        </div>)
 
     }
     
