@@ -40,54 +40,51 @@ body{
 }
 
 /* hourely weather on home page */
+.hourly-weather-container{
+  @apply overflow-x-auto whitespace-nowrap
+}
+
 .hourly-weather-list{
-  @apply flex flex-row font-Fredoka
+  /* @apply flex flex-row font-Fredoka max-w-full */
+  @apply p-0 m-0 list-none
+}
+
+.hourly-weather-item-container{
+  @apply flex
 }
 
 .hourly-weather-item {
-  @apply text-center flex flex-row-reverse
+  @apply text-center inline-block mr-3 ml-3
 }
 
 .hourly-weather-item-hour{
   @apply font-medium 
 }
 
-/* 11:00 */
+.hourly-weather-item-text{
+  @apply text-left ml-2
+}
 
-/* position: absolute;
-width: 46px;
-height: 25px;
-left: 396px;
-top: 516px;
+.hourly-weather-item-icon{
+  @apply h-14 mr-3
+}
 
-font-family: 'Fredoka';
-font-style: normal;
-font-weight: 500;
-font-size: 21px;
-line-height: 25px;
+/* scroll bar styling */
+.hourly-weather-container::-webkit-scrollbar {
+  @apply w-1.5 h-1.5 bg-transparent
+}
 
-color: #28355C; */
+.hourly-weather-container::-webkit-scrollbar-track {
+  @apply bg-transparent
+}
 
+.hourly-weather-container::-webkit-scrollbar-thumb {
+  @apply bg-gray rounded
+}
 
-
-/* Thunder */
-
-/* position: absolute;
-width: 81px;
-height: 25px;
-left: 396px;
-top: 541px;
-
-font-family: 'Fredoka';
-font-style: normal;
-font-weight: 400;
-font-size: 21px;
-line-height: 25px;
-
-color: #28355C;
- */
-
-
+.hourly-weather-container::-webkit-scrollbar-thumb:hover {
+  @apply bg-lightgray
+}
 
 
 /* Main weather and more weather*/
