@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import axios from "axios"
 import getIconPath from '../helpers/getIconPath'
+import MoreWeatherModal from '../components/MoreWeatherModal';
 
 function HourlyWeather({location}) {
     const [weatherData, setWeatherData] = useState()
@@ -20,6 +21,9 @@ function HourlyWeather({location}) {
 
     useEffect(() => {getWeather(location)},[location]) 
 
+    const [openModal, setOpenModal] = useState(false)
+
+
     const hourlyWeatherList = []
 
     if (weatherData){
@@ -28,6 +32,8 @@ function HourlyWeather({location}) {
         let formattedTime = hour.toString().padStart(2,'0') // Adds leading 0 to time
         hourlyWeatherList.push(
         <div className = 'hourlyWeatherItem' key={hour}>
+          <button className="openModal" onClick={() => {setOpenModal(true)}}>More</button>
+          {openModal && <MoreWeatherModal location={location} closeModal={setOpenModal}/>}
           <p className="hourlyWeatherTime">{formattedTime}:00</p>
           <div className="hourlyWeather2">
             <div >
