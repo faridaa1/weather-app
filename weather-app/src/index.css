@@ -169,6 +169,15 @@ background: linear-gradient(180deg, #E4F4FF 0%, #A1C2DA 100%); */
   display: flex;
 }
 
-.hourlyWeatherIcon
+.modalBackground
 {
+  background-color: pink;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50vh;
+  width: 50vw;
+  position: fixed;
+  top: 25%;
+  left: 25%;
 }

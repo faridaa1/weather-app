@@ -21,7 +21,11 @@ function HourlyWeather({location}) {
 
     useEffect(() => {getWeather(location)},[location]) 
 
-    const [openModal, setOpenModal] = useState(false)
+    const [openModalHour, setOpenModalHour] = useState(false)
+
+    const openModal = (hour) => {setOpenModalHour(hour)};
+
+    const closeModalHour = () => {setOpenModalHour(false)}
 
 
     const hourlyWeatherList = []
@@ -32,8 +36,8 @@ function HourlyWeather({location}) {
         let formattedTime = hour.toString().padStart(2,'0') // Adds leading 0 to time
         hourlyWeatherList.push(
         <div className = 'hourlyWeatherItem' key={hour}>
-          <button className="openModal" onClick={() => {setOpenModal(true)}}>More</button>
-          {openModal && <MoreWeatherModal location={location} closeModal={setOpenModal}/>}
+          <button className="openModal" onClick={() => {openModal(hour)}}>More</button>
+          {openModalHour === hour && <MoreWeatherModal location={location} closeModalHour={closeModalHour} openModalHour = {openModalHour}/>}
           <p className="hourlyWeatherTime">{formattedTime}:00</p>
           <div className="hourlyWeather2">
             <div >
@@ -48,8 +52,10 @@ function HourlyWeather({location}) {
         )
       }
       return (
-        <div className="hourlyWeather">
-          {hourlyWeatherList}
+        <div>
+          <div className="hourlyWeather">
+            {hourlyWeatherList}
+          </div>
         </div>)
 
     }
