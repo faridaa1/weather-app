@@ -75,6 +75,9 @@ background: linear-gradient(180deg, #E4F4FF 0%, #A1C2DA 100%); */
   color: #101935;
   display: flex;
   justify-content: center;
+  margin-top: 0;
+  padding-top: 30px;
+  padding-bottom: 10px;
 }
 
 .moreWeather{
