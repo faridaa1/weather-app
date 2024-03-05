@@ -1,17 +1,24 @@
+import React, {useState } from 'react';
+
 
 function Settings() {
+    const [toggled, setToggled] = useState(false);
+
     return (
         <div className="settings">
             <h1 className="settingsHeader">Settings</h1>
-            <div className="settingsCotnainer">
+            <div className="settingsContainer">
                 <div className="settingsItem">
                     <p>Theme</p>
+                    <button className="themeToggle" onClick={() => setToggled(!toggled)}>
+                    <div className='toggleThumb'></div>
+                    </button>
                 </div>
                 <div className="settingsItem">
                     <p>Temperature</p>
                 </div>
                 <div className="settingsItem">
-                    <p>WindSpeed</p>
+                    <p>Wind Speed</p>
                 </div>
                 <div className = "settingsItem">
                     <p>Precipitation</p>
