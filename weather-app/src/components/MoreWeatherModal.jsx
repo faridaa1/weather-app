@@ -8,15 +8,15 @@ function MoreWeatherModal({time, closeModalHour, hourlyWeather}) {
       <div className='modalBackground'>
         <div className='modalContainer'>
             <div className='modalHeader'>
-                <div className='time'>{time}</div>
-                <button onClick={() => closeModalHour(false)}>X</button>
+                <div className='modalTime'>{time}</div>
+                <button className = 'closeModal' onClick={() => closeModalHour(false)}>X</button>
             </div>
             <div className='modalBody'>
                 <img className = "weatherImage" src={hourlyWeather.condition.icon} alt="" />
                 <div>
-                    <p>Temperature: {hourlyWeather.temp_c}° km/h</p>
+                    <p>Temperature: {hourlyWeather.temp_c}°</p>
                     <p>Wind Speed: {hourlyWeather.wind_kph} km/h</p>
-                    <p>Precipiation: {hourlyWeather.precip_mm} mm</p>
+                    <p>Precipitation: {hourlyWeather.precip_mm} mm</p>
                     <p>Humidity: {hourlyWeather.humidity}%</p>
                 </div>
             </div>
