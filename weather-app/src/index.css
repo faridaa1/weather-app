@@ -39,6 +39,56 @@ body{
   @apply flex flex-col items-start m-0
 }
 
+/* hourely weather on home page */
+.hourly-weather-container{
+  @apply overflow-x-auto whitespace-nowrap
+}
+
+.hourly-weather-list{
+  /* @apply flex flex-row font-Fredoka max-w-full */
+  @apply p-0 m-0 list-none
+}
+
+.hourly-weather-item-container{
+  @apply flex
+}
+
+.hourly-weather-item {
+  @apply text-center inline-block mr-3 ml-3
+}
+
+.hourly-weather-item-hour{
+  @apply font-medium 
+}
+
+.hourly-weather-item-text{
+  @apply text-left ml-2
+}
+
+.hourly-weather-item-icon{
+  @apply h-14 mr-3
+}
+
+/* scroll bar styling */
+.hourly-weather-container::-webkit-scrollbar {
+  @apply w-1.5 h-1.5 bg-transparent
+}
+
+.hourly-weather-container::-webkit-scrollbar-track {
+  @apply bg-transparent
+}
+
+.hourly-weather-container::-webkit-scrollbar-thumb {
+  @apply bg-gray rounded
+}
+
+.hourly-weather-container::-webkit-scrollbar-thumb:hover {
+  @apply bg-lightgray
+}
+
+
+/* Main weather and more weather*/
+
 .main-weather-temp, .moreWeatherTemp{
   @apply text-9xl font-medium my-0 p-0
 }
@@ -59,9 +109,6 @@ body{
   @apply mx-10 h-48
 }
 
-.hourly-weather-list{
-  @apply flex flex-row
-}
 
 
 /* desktop- light */
