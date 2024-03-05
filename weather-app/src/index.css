@@ -39,6 +39,59 @@ body{
   @apply flex flex-col items-start m-0
 }
 
+/* hourely weather on home page */
+.hourly-weather-list{
+  @apply flex flex-row font-Fredoka
+}
+
+.hourly-weather-item {
+  @apply text-center flex flex-row-reverse
+}
+
+.hourly-weather-item-hour{
+  @apply font-medium 
+}
+
+/* 11:00 */
+
+/* position: absolute;
+width: 46px;
+height: 25px;
+left: 396px;
+top: 516px;
+
+font-family: 'Fredoka';
+font-style: normal;
+font-weight: 500;
+font-size: 21px;
+line-height: 25px;
+
+color: #28355C; */
+
+
+
+/* Thunder */
+
+/* position: absolute;
+width: 81px;
+height: 25px;
+left: 396px;
+top: 541px;
+
+font-family: 'Fredoka';
+font-style: normal;
+font-weight: 400;
+font-size: 21px;
+line-height: 25px;
+
+color: #28355C;
+ */
+
+
+
+
+/* Main weather and more weather*/
+
 .main-weather-temp, .moreWeatherTemp{
   @apply text-9xl font-medium my-0 p-0
 }
@@ -59,9 +112,6 @@ body{
   @apply mx-10 h-48
 }
 
-.hourly-weather-list{
-  @apply flex flex-row
-}
 
 
 /* desktop- light */
