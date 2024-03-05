@@ -2,39 +2,23 @@ import { useEffect, useState } from 'react'
 import axios from 'axios'
 import '../index.css';
 
-function MoreWeatherModal({location, closeModalHour}) {
-    const [weatherData, setWeatherData] = useState()
-    // const [location, setLocation] = useState('London')
-  
-    const baseURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
-  
-    async function getWeather(location)  {
-      try {
-        const res = await axios.get(baseURL, {params: {q:location}})
-        setWeatherData(res.data)
-        console.log(res.data)
-      }catch(error) {
-        console.error(error)
-      }
-    }
-  
-    useEffect(() => {getWeather(location);},[]) 
+function MoreWeatherModal({time, closeModalHour, hourlyWeather}) {
   
     return (
       <div className='modalBackground'>
         <div className='modalContainer'>
-            <div className='closeModal'>
+            <div className='modalHeader'>
+                <div className='time'>{time}</div>
                 <button onClick={() => closeModalHour(false)}>X</button>
             </div>
-            <div className='modalTitle'>
-                <h1>Title?</h1>
-            </div>
             <div className='modalBody'>
-                <p>wind, humidity, temp etc.</p>
-            </div>
-            <div className='modalFooter'>
-                <button>Cancel</button>
-                <button>Continue</button>
+                <img className = "weatherImage" src={hourlyWeather.condition.icon} alt="" />
+                <div>
+                    <p>Temperature: {hourlyWeather.temp_c}° km/h</p>
+                    <p>Wind Speed: {hourlyWeather.wind_kph} km/h</p>
+                    <p>Precipiation: {hourlyWeather.precip_mm} mm</p>
+                    <p>Humidity: {hourlyWeather.humidity}%</p>
+                </div>
             </div>
         </div>
       </div>

@@ -31,23 +31,24 @@ function HourlyWeather({location}) {
     const hourlyWeatherList = []
 
     if (weatherData){
-      let hourlyWeather = weatherData.forecast.forecastday[0].hour // Storing forecast array
+      let hourlyWeather = weatherData.forecast.forecastday[0].hour 
       for (let hour = 0; hour < 24; hour++){
-        let formattedTime = hour.toString().padStart(2,'0') // Adds leading 0 to time
+        let formattedTime = hour.toString().padStart(2,'0')+":00" // Adds leading 0 to time
         hourlyWeatherList.push(
         <div className = 'hourlyWeatherItem' key={hour}>
-          <button className="openModal" onClick={() => {openModal(hour)}}>More</button>
-          {openModalHour === hour && <MoreWeatherModal location={location} closeModalHour={closeModalHour} openModalHour = {openModalHour}/>}
-          <p className="hourlyWeatherTime">{formattedTime}:00</p>
-          <div className="hourlyWeather2">
-            <div >
-              <img className="hourlyWeatherIcon" src={hourlyWeather[hour].condition.icon} alt="" />
+          <button className="openModal" onClick={() => {openModal(hour)}}>
+            <p className="hourlyWeatherTime">{formattedTime}</p>
+            <div className="hourlyWeather2">
+              <div >
+                <img className="hourlyWeatherIcon" src={hourlyWeather[hour].condition.icon} alt="" />
+              </div>
+              <div>
+                <p>{hourlyWeather[hour].temp_c}°</p>
+                <p className="hourlyWeatherCondition">{hourlyWeather[hour].condition.text}</p>
+              </div>
             </div>
-            <div>
-              <p>{hourlyWeather[hour].temp_c}°</p>
-              <p className="hourlyWeatherCondition">{hourlyWeather[hour].condition.text}</p>
-            </div>
-          </div>
+          </button>
+          {openModalHour === hour && <MoreWeatherModal time = {formattedTime} location={location} closeModalHour={closeModalHour} openModalHour = {openModalHour} hourlyWeather={hourlyWeather[hour]}/>}
         </div>
         )
       }
