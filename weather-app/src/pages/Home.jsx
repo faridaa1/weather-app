@@ -6,6 +6,7 @@ import WindInfo from '../components/WindInfo';
 import HumidityInfo from '../components/HumidityInfo';
 import PrecipitationInfo from '../components/PrecipitationInfo';
 import '../index.css'
+import SafetyInfo from '../components/SafetyInfo';
 
 function Home() {
 
@@ -58,14 +59,13 @@ function Home() {
       <>
         <div className='home-page'>
             {isLoading ? <p>Loading...</p> : <MainWeather weatherData={ weatherData } />}
-            <br />
             <SimpleHourlyWeather weatherData={ weatherData }/>
-            <br />
-            <WindInfo weatherData={ weatherData }/>
-            <br />
-            <HumidityInfo weatherData={ weatherData }/>
-            <br />
-            <PrecipitationInfo weatherData={ weatherData }/>
+            <div className='home-additional-info'>
+              <WindInfo weatherData={ weatherData }/>
+              <HumidityInfo weatherData={ weatherData }/>
+              <PrecipitationInfo weatherData={ weatherData }/>
+              <SafetyInfo weatherData={ weatherData }/>
+            </div>
         </div>
             
       </>

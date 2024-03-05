@@ -14,7 +14,7 @@ body{
 /* Homepage */
 
 .home-page{
-  @apply bg-gradient-to-b from-lighterblue to-lightblue
+  @apply bg-gradient-to-b from-lighterblue to-lightblue flex flex-col items-center
 
 }
 
@@ -41,15 +41,15 @@ body{
 
 /* hourely weather on home page */
 .hourly-weather-container{
-  @apply overflow-x-auto whitespace-nowrap ml-10 mr-10
+  @apply overflow-x-auto whitespace-nowrap ml-10 mr-10 mt-10 w-5/6 justify-center
 }
+
 
 .hourly-weather-list{
   /* @apply flex flex-row font-Fredoka max-w-full */
   @apply pl-0  list-none
 }
 
-.hourly-weather-item{}
 
 .hourly-weather-item-container{
   @apply flex
@@ -73,7 +73,7 @@ body{
 
 /* scroll bar styling */
 .hourly-weather-container::-webkit-scrollbar {
-  @apply w-1.5 h-1.5 bg-transparent 
+  @apply w-1.5 h-1.5 bg-transparent
 }
 
 
@@ -112,14 +112,34 @@ body{
 }
 
 
+/* Home page - addional info styling */
+.home-additional-info{
+  @apply flex flex-row pt-10 pb-10 justify-center
+}
 
-/* desktop- light */
+.info-box{
+  @apply bg-lightblue2 w-72 h-40 rounded-lg flex justify-center items-center font-Fredoka mr-10 ml-10 mt-10 shadow-custom
+}
 
-/* position: absolute;
-width: 1440px;
-height: 1024px;
+.info-box-text{
+  @apply flex flex-col mr-16
+}
 
-background: linear-gradient(180deg, #E4F4FF 0%, #A1C2DA 100%); */
+.info-box-title{
+  @apply font-normal text-2xl
+}
+
+.info-box-value{
+  @apply font-medium text-2xl
+}
+
+.info-box-details{
+  @apply font-normal text-2xl m-6
+}
+
+
+
+
 /* More Weather Page */
 .moreWeatherHeading
 {
