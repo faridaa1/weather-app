@@ -38,11 +38,11 @@ function HourlyWeather({location}) {
         <div className = 'hourlyWeatherItem' key={hour}>
           <button className="openModal" onClick={() => {openModal(hour)}}>
             <p className="hourlyWeatherTime">{formattedTime}</p>
-            <div className="hourlyWeather2">
-              <div >
+            <div className="hourlyWeatherBody">
+              <div>
                 <img className="hourlyWeatherIcon" src={hourlyWeather[hour].condition.icon} alt="" />
               </div>
-              <div>
+              <div className="hourlyDescription">
                 <p>{hourlyWeather[hour].temp_c}°</p>
                 <p className="hourlyWeatherCondition">{hourlyWeather[hour].condition.text}</p>
               </div>
