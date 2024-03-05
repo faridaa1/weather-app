@@ -253,8 +253,8 @@ background: linear-gradient(180deg, #E4F4FF 0%, #A1C2DA 100%); */
 {
   display: flex;
   flex-direction: column;
-  font-size: 32px;
-
+  font-size: 24px;
+  gap: 20px;
 }
 
 .settingsItem
@@ -266,14 +266,14 @@ background: linear-gradient(180deg, #E4F4FF 0%, #A1C2DA 100%); */
 
 .themeToggle
 {
-  background-color: #3b7597;
-  opacity: 50%;
+  background: rgba(59, 117, 151, 0.5);
   border-radius: 100px;
   width: 70px;
   height: 40px;
   transition: background-color 0.1s ease, border-color 0.2s ease;
   cursor: pointer;
   position: relative;
+  justify-self: center;
 }
 
 .toggleThumb{
@@ -282,20 +282,15 @@ background: linear-gradient(180deg, #E4F4FF 0%, #A1C2DA 100%); */
   width: 28px;
   border-radius: 100px;
   margin-left: 5px;
-  transform: translateX(0);
   transition: left 0.15s ease;
   position: absolute;
   left: 3px;
   top: 50%;
-  transform: translateY(-50%);
-}
-
-.themeToggle.toggled
-{
-  background-color: black;
+  transform: translate(0, -50%);
 }
 
 .themeToggle.toggled .toggleThumb
 {
   left: calc(70px - 42px);
+
 }

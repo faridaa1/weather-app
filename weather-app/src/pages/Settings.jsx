@@ -16,12 +16,15 @@ function Settings() {
                 </div>
                 <div className="settingsItem">
                     <p>Temperature</p>
+                    <p>Celcius</p>
                 </div>
                 <div className="settingsItem">
                     <p>Wind Speed</p>
+                    <p>km/h</p>
                 </div>
                 <div className = "settingsItem">
                     <p>Precipitation</p>
+                    <p>mm</p>
                 </div>
             </div>
         </div>
