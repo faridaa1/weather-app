@@ -295,11 +295,7 @@ background: linear-gradient(180deg, #E4F4FF 0%, #A1C2DA 100%); */
   background-color: black;
 }
 
-.themeToggle:hover{
-  border-color: red;
-}
-
 .themeToggle.toggled .toggleThumb
 {
-  left: calc(70px - 28px);
+  left: calc(70px - 42px);
 }

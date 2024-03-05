@@ -10,7 +10,7 @@ function Settings() {
             <div className="settingsContainer">
                 <div className="settingsItem">
                     <p>Theme</p>
-                    <button className="themeToggle" onClick={() => setToggled(!toggled)}>
+                    <button className={`themeToggle ${toggled ? "toggled" : ""}`} onClick={() => setToggled(!toggled)}>
                     <div className='toggleThumb'></div>
                     </button>
                 </div>
