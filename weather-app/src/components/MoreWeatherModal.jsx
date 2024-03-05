@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import axios from 'axios'
 import '../index.css';
 
-function MoreWeatherModal({location, closeModal}) {
+function MoreWeatherModal({location, closeModalHour}) {
     const [weatherData, setWeatherData] = useState()
     // const [location, setLocation] = useState('London')
   
@@ -23,7 +23,9 @@ function MoreWeatherModal({location, closeModal}) {
     return (
       <div className='modalBackground'>
         <div className='modalContainer'>
-            <button onClick={() => closeModal(false)}>X</button>
+            <div className='closeModal'>
+                <button onClick={() => closeModalHour(false)}>X</button>
+            </div>
             <div className='modalTitle'>
                 <h1>Title?</h1>
             </div>
