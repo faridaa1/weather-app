@@ -311,6 +311,11 @@ body{
   transform: translate(0, -50%);
 }
 
+.themeToggle.toggled
+{
+  background: rgba(16, 25, 53, 0.8);;
+}
+
 .themeToggle.toggled .toggleThumb
 {
   left: calc(73px - 39px);
