@@ -3,8 +3,9 @@ import getIconPath from "../helpers/getIconPath"
 function SimpleHourlyWeather({weatherData}) {
 
     const hourlyWeatherList = []
+    let currentTime = new Date().getHours()
 
-    for (let i=0; i < 24; i++) {
+    for (let i=currentTime; i < 24; i++) {
       let date = new Date(weatherData?.forecast?.forecastday[0]?.hour[i]?.time)
       hourlyWeatherList.push(<li className="hourly-weather-item" key={`hour-${i}`}>
         <div className="hourly-weather-item-container">
