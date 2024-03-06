@@ -303,7 +303,7 @@ body{
   height: 28px;
   width: 28px;
   border-radius: 100px;
-  margin-left: 3px;
+  margin-left: 4px;
   transition: left 0.15s ease;
   position: absolute;
   left: 3px;
@@ -313,5 +313,5 @@ body{
 
 .themeToggle.toggled .toggleThumb
 {
-  left: calc(73px - 36px);
+  left: calc(73px - 39px);
 }
