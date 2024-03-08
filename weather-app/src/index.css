@@ -14,7 +14,7 @@ body{
 /* Homepage */
 
 .home-page{
-  @apply bg-gradient-to-b from-lighterblue to-lightblue flex flex-col items-center
+  @apply bg-gradient-to-b from-lighterblue to-lightblue flex flex-col items-center max-h-dvh min-h-dvh
 
 }
 
@@ -41,7 +41,7 @@ body{
 
 /* hourely weather on home page */
 .hourly-weather-container{
-  @apply overflow-x-auto whitespace-nowrap ml-10 mr-10 mt-10 w-5/6 justify-center
+  @apply overflow-x-auto whitespace-nowrap ml-10 mr-10 mt-10 w-4/6 justify-center
 }
 
 
@@ -60,11 +60,11 @@ body{
 }
 
 .hourly-weather-item-hour{
-  @apply font-semibold text-lg
+  @apply font-semibold text-lg font-medium font-Fredoka 
 }
 
 .hourly-weather-item-text{
-  @apply text-left ml-2 text-lg
+  @apply text-left ml-2 text-lg font-normal font-Fredoka 
 }
 
 .hourly-weather-item-icon{
@@ -108,7 +108,7 @@ body{
 }
 
 .main-weather-icon, .moreWeatherIcon{
-  @apply mx-10 h-48
+  @apply mx-10 h-56
 }
 
 
@@ -137,7 +137,29 @@ body{
   @apply font-normal text-2xl m-6
 }
 
+/* button styling */
+.button{
+  @apply flex flex-col mr-14 ml-14 mt-5 mb-5 font-Fredoka 
+}
 
+.button-icon{
+  @apply h-12 
+}
+
+.button-text{
+  @apply mt-2 font-medium text-xl
+}
+
+
+
+/* Navbar styling */
+.navbar-container{
+  @apply flex flex-row absolute bottom-0 left-1/2 transform -translate-x-1/2
+}
+
+.navbar-link{
+
+}
 
 
 /* More Weather Page */

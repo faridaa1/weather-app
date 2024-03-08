@@ -1,15 +1,26 @@
 import { Link } from "react-router-dom"
+import Button from "./Button"
 
 function Navbar() {
   return (
-    <>
-      <ul>
-        <Link to="/">Home</Link>
-        <CustomLink to="/locations">Locations</CustomLink>
-        <CustomLink to="/forecast">Forecast</CustomLink>
-        <CustomLink to="/settings">Settings</CustomLink>
-      </ul>
-    </>    
+    <div>
+      <ul className="navbar-container">
+        <Link className="navbar-link"  to="/">
+          <Button iconPath={"../src/assets/buttonIcons/home-dark.svg"} text={"Home"}/>
+        </Link>
+        <CustomLink className="navbar-link" to="/locations">
+          <Button iconPath={"../src/assets/buttonIcons/location-dark.svg"} text={"Locations"}/>
+        </CustomLink>
+        <CustomLink className="navbar-link"  to="/forecast">
+          <Button iconPath={"../src/assets/buttonIcons/forcast-dark.svg"} text={"Forecast"}/>
+        </CustomLink>
+        <CustomLink className="navbar-link"  to="/settings">
+          <Button iconPath={"../src/assets/buttonIcons/settings-dark.svg"} text={"Settings"}/>
+        </CustomLink>
+        
+      </ul>  
+    </div>
+
   )
 }
 
@@ -24,4 +35,3 @@ function CustomLink ({to, children, ...props}) {
 }
 
 export default Navbar
-    
