@@ -2,21 +2,31 @@ import getIconPath from "../helpers/getIconPath"
 
 function SimpleHourlyWeather({weatherData}) {
 
+
+    // Add the 48 forcasted hours into one array
+    let hourlyWeatherCombined = []
+    for (let i = 0; i < 2; i++) {
+      for (let j = 0; j < 24; j++) {
+        hourlyWeatherCombined.push(weatherData?.forecast?.forecastday[i]?.hour[j]);
+      }
+    }
+
+    console.log(hourlyWeatherCombined)
     const hourlyWeatherList = []
     let currentTime = new Date().getHours()
 
-    for (let i=currentTime; i < 24; i++) {
-      let date = new Date(weatherData?.forecast?.forecastday[0]?.hour[i]?.time)
+    
+    for (let i=currentTime; i < currentTime+24; i++) {
+      let date = new Date(hourlyWeatherCombined[i]?.time)
       hourlyWeatherList.push(<li className="hourly-weather-item" key={`hour-${i}`}>
         <div className="hourly-weather-item-container">
-          <img className="hourly-weather-item-icon" src={getIconPath(weatherData?.forecast?.forecastday[0]?.hour[0]?.condition?.text)} alt=""/>
+          <img className="hourly-weather-item-icon" src={getIconPath(hourlyWeatherCombined[i]?.condition?.text)} alt=""/>
           <div className="hourly-weather-item-text">
             {<p className="hourly-weather-item-hour">{`${date.getHours()}:00`}</p>}
-            {<p className="hourly-weather-item-info">{weatherData?.forecast?.forecastday[0]?.hour[0]?.condition?.text}</p>}
+            {<p className="hourly-weather-item-info">{hourlyWeatherCombined[i]?.condition?.text}</p>}
           </div>
         </div>
-
-               </li>)
+        </li>)
     }
 
     return (
