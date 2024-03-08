@@ -1,6 +1,5 @@
 import React, {useState } from 'react';
-import SettingsItem from '../components/SettingsItem';
-
+// import SettingsItem from '../components/SettingsItem';
 
 function Settings() {
     const [toggled, setToggled] = useState(false);
@@ -11,7 +10,8 @@ function Settings() {
         <div className="settings">
             <h1 className="settingsHeader">Settings</h1>
             <div className="settingsContainer">
-                <SettingsItem item={"Theme"} options={["Celcius","Farenheit"]}/>
+                {/* <SettingsItem item={"Theme"} options={"Farenheit"}/> */}
+                {/* <SettingsItem item={"Theme"} options={["Celcius","Farenheit"]}/> */}
                 <div className="settingsItem">
                     <p>Theme</p>
                     <button className={`themeToggle ${toggled ? "toggled" : ""}`} onClick={() => setToggled(!toggled)}>
