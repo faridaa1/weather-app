@@ -1,11 +1,28 @@
-// import React, {useState } from 'react';
+import React, {useState} from 'react';
 
-// function SettingsItem({item, options}) {
-//     return(
-//         <div>
 
-//         </div>
-//     )
-// }
+function SettingsItem({item, options, onSelect}) {
 
-// export default SettingsItem;
+    const [selectedItem, setSelectedItem] = useState(options[0]);
+
+    const selected = (event) => {
+        const selectedValue = event.target.value;
+        setSelectedItem(selectedValue);
+        onSelect(selectedValue);
+    }
+
+    return(
+        <div className="settingsItem">
+            <p>{item}</p>
+            <select value={selectedItem} onChange={selected}>
+                {options.map((option) => (
+                    <option value={option} key={option}>
+                        {option}
+                    </option>
+                ))}
+            </select>
+        </div>
+    )
+}
+
+export default SettingsItem;
