@@ -1,8 +1,8 @@
 const IconPaths = new Map([
-  ['Slightly cloudy', '../src/assets/icons/slightly_cloudy.svg' ],
-  ['Moderate rain', '../src/assets/icons/moderate_rain.svg' ],
-  ['Partly cloudy', '../src/assets/icons/moderate_rain.svg' ],
-  ['Patchy rain nearby', '../src/assets/icons/moderate_rain.svg' ],
+  ['Slightly cloudy', '../src/assets/weatherIcons/slightly_cloudy.svg' ],
+  ['Moderate rain', '../src/assets/weatherIcons/moderate_rain.svg' ],
+  ['Partly cloudy', '../src/assets/weatherIcons/moderate_rain.svg' ],
+  ['Patchy rain nearby', '../src/assets/weatherIcons/moderate_rain.svg' ],
 ])
 
 function getIconPath(text) {
