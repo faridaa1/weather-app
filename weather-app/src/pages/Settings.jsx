@@ -1,13 +1,17 @@
 import React, {useState } from 'react';
+import SettingsItem from '../components/SettingsItem';
 
 
 function Settings() {
     const [toggled, setToggled] = useState(false);
+    console.log(sessionStorage.setItem("key", "value"));
+    console.log(sessionStorage.getItem("key"));
 
     return (
         <div className="settings">
             <h1 className="settingsHeader">Settings</h1>
             <div className="settingsContainer">
+                <SettingsItem item={"Theme"} options={["Celcius","Farenheit"]}/>
                 <div className="settingsItem">
                     <p>Theme</p>
                     <button className={`themeToggle ${toggled ? "toggled" : ""}`} onClick={() => setToggled(!toggled)}>
