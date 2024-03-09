@@ -319,6 +319,12 @@ body{
   justify-content: space-between;
 }
 
+.settingsItem select
+{
+  border-radius: 10px;
+  padding-left: 5px;
+}
+
 .themeToggle
 {
   background: rgba(59, 117, 151, 0.5);
