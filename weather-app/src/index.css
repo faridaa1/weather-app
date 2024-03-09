@@ -72,12 +72,12 @@ body{
 }
 
 /* scroll bar styling */
-.hourly-weather-container::-webkit-scrollbar {
+.hourly-weather-container::-webkit-scrollbar, .hourlyWeather::-webkit-scrollbar {
   @apply w-1.5 h-1.5 bg-transparent
 }
 
 
-.hourly-weather-container::-webkit-scrollbar-track {
+.hourly-weather-container::-webkit-scrollbar-track, .hourlyWeather::-webkit-scrollbar-track {
   @apply bg-transparent
 }
 
@@ -86,10 +86,19 @@ body{
 
 }
 
-.hourly-weather-container::-webkit-scrollbar-thumb:hover {
+.hourly-weather-container::-webkit-scrollbar-thumb:hover, .hourlyWeather::-webkit-scrollbar-thumb:hover {
   @apply bg-lightgray
 }
 
+.hourlyWeather::-webkit-scrollbar-thumb {
+  background-color: #101935aa;
+  border-radius: 10px;
+
+}
+
+.hourlyWeather::-webkit-scrollbar-thumb:hover {
+  background-color: #101935;
+}
 
 .main-weather-temp, .moreWeatherTemp{
   @apply text-9xl font-medium my-0 p-0
@@ -171,11 +180,11 @@ body{
   justify-content: center;
   margin-top: 0;
   padding-top: 30px;
-  padding-bottom: 10px;
 }
 
 .moreWeather{
   background: linear-gradient(180deg, #E4F4FF 0%, #A1C2DA 100%);
+  min-height: 100vh;
 }
 
 .hourlyWeather
@@ -183,21 +192,27 @@ body{
   font-family: Fredoka;
   color: #101935;
   display: grid;
-  grid-template-columns: repeat(5,1fr);
-  grid-template-rows: repeat(5,1fr);
-  margin-left: 2%;
+  grid-template-columns: repeat(8,1fr);
+  grid-template-rows: repeat(3,1fr);
+  row-gap: 20px;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding-left: 20px;
+  margin-left: 20px;
+  margin-right: 20px;
 }
 
 .hourlyWeatherItem
 {
-  margin-bottom: 10%;
   padding: 4%;
   border-radius: 10px;
   background: #B2CBDD;
-  box-shadow: 0px 0px 60px 0px rgba(0, 0, 0, 0.20);
+  box-shadow: 0px 0px 60px 0px rgba(0, 0, 0, 0.09);
   font-weight: 500;
-  margin-right: 9%;
+  margin-right: 70px;
   font-size:x-large;
+  width: 300px;
+  height: 148px;
 }
 
 .hourlyWeatherCondition
