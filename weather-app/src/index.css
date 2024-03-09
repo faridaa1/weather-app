@@ -371,7 +371,7 @@ border-radius: 20px; */
   align-self: center;
 }
 
-.settings
+.settings, .forecastContainer
 {
   background: linear-gradient(180deg, #E4F4FF 0%, #A1C2DA 100%);
   color: #101935;
@@ -380,7 +380,7 @@ border-radius: 20px; */
   min-height: 100vh;
 }
 
-.settingsHeader
+.settingsHeader, .forecastHeader
 {
   font-size: 64px;
   font-weight: 500;
@@ -444,4 +444,17 @@ border-radius: 20px; */
 .themeToggle.toggled .toggleThumb
 {
   left: calc(73px - 39px);
+}
+
+.forecastItems
+{
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+  text-align: ;
+}
+
+.forecastItem
+{
+  display: flex;
 }
