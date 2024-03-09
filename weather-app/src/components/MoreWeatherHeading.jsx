@@ -5,7 +5,7 @@ import getIconPath from '../helpers/getIconPath'
 
 
 
-function MoreWeatherHeading({location, hour}) {
+function MoreWeatherHeading({location}) {
     const [weatherData, setWeatherData] = useState()
     // const [location, setLocation] = useState('London')
   
