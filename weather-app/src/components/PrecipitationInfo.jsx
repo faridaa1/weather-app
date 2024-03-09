@@ -1,5 +1,6 @@
-function PrecipitationInfo({weatherData}) {
+import StatusBar from "./StatusBar"
 
+function PrecipitationInfo({weatherData}) {
   let precipitationUnit = localStorage.getItem("Precipitation");
 
   return (
@@ -13,7 +14,7 @@ function PrecipitationInfo({weatherData}) {
         <p className="info-box-value">{weatherData?.current?.precip_in}in</p>
         )}
       </div>
-      <p className="info-status-bar">||</p>
+      <StatusBar value={precipitationUnit == "mm" ? (weatherData?.current?.precip_mm) : (weatherData?.current?.precip_in)} maxValue={precipitationUnit == "mm" ? (8) : (0.31)} />
     </div>
     </>
   )

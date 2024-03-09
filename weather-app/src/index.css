@@ -60,11 +60,11 @@ body{
 }
 
 .hourly-weather-item-hour{
-  @apply font-semibold text-lg font-medium font-Fredoka 
+  @apply  text-xl font-medium font-Fredoka 
 }
 
 .hourly-weather-item-text{
-  @apply text-left ml-2 text-lg font-normal font-Fredoka 
+  @apply text-left ml-2 text-xl font-normal font-Fredoka 
 }
 
 .hourly-weather-item-icon{
@@ -160,14 +160,9 @@ body{
 }
 
 
-
 /* Navbar styling */
 .navbar-container{
   @apply flex flex-row absolute bottom-0 left-1/2 transform -translate-x-1/2
-}
-
-.navbar-link{
-
 }
 
 
@@ -321,14 +316,6 @@ body{
   font-weight: 450;
   display: flex;
   justify-content: space-between;
-}
-
-.settingsItem select
-{
-  border-radius: 10px;
-  background: rgba(59, 117, 151, 0.5);
-  color: white;
-  padding-left: 5px;
 }
 
 .themeToggle

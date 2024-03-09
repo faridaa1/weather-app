@@ -1,5 +1,7 @@
-function HumidityInfo({weatherData}) {
+import StatusBar from "./StatusBar"
 
+function HumidityInfo({weatherData}) {
+//max status at 100%
   return (
     <>
     <div className="info-box">
@@ -7,7 +9,8 @@ function HumidityInfo({weatherData}) {
         <p className="info-box-title">Humidity</p>
         <p className="info-box-value">{weatherData?.current?.humidity}%</p>
       </div>
-        <p className="info-status-bar">||</p>
+      
+      <StatusBar value={weatherData?.current?.humidity} maxValue={100} />
     </div>
     </>
   )

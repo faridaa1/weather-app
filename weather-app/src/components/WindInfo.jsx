@@ -1,5 +1,6 @@
-function WindInfo({weatherData}) {
+import StatusBar from "./StatusBar"
 
+function WindInfo({weatherData}) {
   let windSpeedUnit = localStorage.getItem("Wind Speed");
 
   return (
@@ -13,7 +14,7 @@ function WindInfo({weatherData}) {
         <p className="info-box-value">{weatherData?.current?.wind_mph}mph</p>
         )}
       </div>
-      <p className="info-status-bar">||</p>
+      <StatusBar value={windSpeedUnit == "km/h" ? (weatherData?.current?.wind_kph) : (weatherData?.current?.wind_mph) } maxValue={windSpeedUnit == "km/h" ? (93) : (58)} />
     </div>
     </>
   )
