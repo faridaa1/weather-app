@@ -2,6 +2,7 @@ function StatusBar({value, maxValue}){
   
 
   let percentage = value/maxValue*100
+  console.log(percentage)
 
   const progressBarStyle = {
     height: '60%',

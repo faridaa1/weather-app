@@ -14,7 +14,7 @@ function PrecipitationInfo({weatherData}) {
         <p className="info-box-value">{weatherData?.current?.precip_in}in</p>
         )}
       </div>
-      <StatusBar value={weatherData?.current?.precip_mm} maxValue={8} />
+      <StatusBar value={precipitationUnit == "mm" ? (weatherData?.current?.precip_mm) : (weatherData?.current?.precip_in)} maxValue={precipitationUnit == "mm" ? (8) : (0.31)} />
     </div>
     </>
   )
