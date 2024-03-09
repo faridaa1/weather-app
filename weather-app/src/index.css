@@ -365,3 +365,16 @@ body{
 {
   left: calc(73px - 39px);
 }
+
+.forecastItems
+{
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+  text-align: ;
+}
+
+.forecastItem
+{
+  display: flex;
+}

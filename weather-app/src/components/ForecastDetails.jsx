@@ -1,16 +1,15 @@
 import { useState, useEffect } from "react"
 import axios from "axios"
 
-function ForecastDetails({location}) {
+function ForecastDetails() {
+    const location = "London"
     const [weatherData, setWeatherData] = useState()
 
     const baseURL = "https://api.weatherapi.com/v1/forecast.json?key=5f021a62c670420fac0160738241902&aqi=no"
-
     
-
     async function getWeather(location)  {
       try {
-        const res = await axios.get(baseURL, {params: {q:location, days:1, alert:'no'}})
+        const res = await axios.get(baseURL, {params: {q:location, days:14, alert:'no'}})
         setWeatherData(res.data)
         console.log(res.data)
       }catch(error) {
@@ -20,50 +19,53 @@ function ForecastDetails({location}) {
 
     useEffect(() => {getWeather(location)},[location]) 
 
-    const [openModalHour, setOpenModalHour] = useState(false)
-
-    const openModal = (hour) => {setOpenModalHour(hour)};
-
-    const closeModalHour = () => {setOpenModalHour(false)}
-
-
+    
     let temperatureUnit = localStorage.getItem("Temperature");
+    let windSpeedUnit = localStorage.getItem("Wind Speed");
+    let precipitationUnit = localStorage.getItem("Precipitation");
     
 
-    const hourlyWeatherList = []
+    const forecastList = []
 
     if (weatherData){
-      let hourlyWeather = weatherData.forecast.forecastday[0].hour 
-      for (let hour = 0; hour < 24; hour++){
-        let formattedTime = hour.toString().padStart(2,'0')+":00" // Adds leading 0 to time
-        hourlyWeatherList.push(
-        <div className = 'hourlyWeatherItem' key={hour}>
-          <button className="openModal" onClick={() => {openModal(hour)}}>
-            <p className="hourlyWeatherTime">{formattedTime}</p>
-            <div className="hourlyWeatherBody">
-              <div>
-                <img className="hourlyWeatherIcon" src={hourlyWeather[hour].condition.icon} alt="" />
-              </div>
-              <div className="hourlyDescription">
+      let forecastDay = weatherData.forecast.forecastday
 
-                {temperatureUnit === "Celcius" ? (
-                <p>{hourlyWeather[hour].temp_c}°</p>
-                ) : (
-                <p>{hourlyWeather[hour].temp_f}°</p>
-                )}
-                                
-                <p className="hourlyWeatherCondition">{hourlyWeather[hour].condition.text}</p>
-              </div>
-            </div>
-          </button>
-          {openModalHour === hour && <MoreWeatherModal time = {formattedTime} location={location} closeModalHour={closeModalHour} openModalHour = {openModalHour} hourlyWeather={hourlyWeather[hour]}/>}
+      {forecastDay.map((day) => {
+        console.log(day)
+        forecastList.push(
+        <div className = 'forecastItem' key={day.date}>
+               <div className="windSpeed">
+                    {windSpeedUnit == "km/h" ? (
+                    <p>Wind Speed: {day.day.maxwind_kph} km/h</p>
+                    ) : (
+                        <p>Wind Speed: {day.day.maxwind_mph} mph</p>
+                    )}
+                </div>
+                <div className="precipitation">
+                    { precipitationUnit == "mm" ? (
+                    <p>Precipitation: {day.day.totalprecip_mm} mm</p>
+                    ) : (
+                    <p>Precipitation: {day.day.totalprecip_in} in</p>
+                    )}
+                    <p>Humidity: {day.day.avghumidity}%</p>
+                </div>
+                <div className="forecast">
+                    <img className="forecastIcon" src={day.day.condition.icon} alt="" />
+                </div>
+                <div className="temp">
+                    {temperatureUnit === "Celcius" ? (
+                    <p>{day.day.avgtemp_c}°</p>
+                    ) : (
+                    <p>{day.day.avgtemp_f}°</p>
+                    )}
+                </div>
         </div>
-        )
-      }
+        );})}
+
       return (
         <div>
-          <div className="hourlyWeather">
-            {hourlyWeatherList}
+          <div className="forecastItems">
+            {forecastList}
           </div>
         </div>)
 
