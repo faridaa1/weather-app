@@ -1,30 +1,97 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 
+// let nextLocationID = 0
+
 function Locations() {
   const [currentWeather, setCurrentWeather] = useState(0)
   const [location, setLocation] = useState("London")
+  const [pinnedLocations, setPinnedLocations] = useState([])
 
   const baseURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
   
   async function getWeather() {
-    const res = await axios.get(baseURL, {params: {q:location}})
-    setCurrentWeather(res.data)
-    console.log(res.data)
-  }
-  useEffect(() => {
-    getWeather();
     
+    try {
+      const res = await axios.get(baseURL, {params: {q:location, days:2, alert:'no'}})
+      setCurrentWeather(res.data)
+      console.log(res.data)
+      console.log(`Accurate Location: ${res.data?.location?.name}`)
+    }catch(error) {
+      console.error(error)
+      }
+    }
+
+  useEffect(() => {
+    getWeather()
+    getLocations()
   },[])
+
+  //gets the pinned locations from local storage
+  function getLocations(){
+    if (localStorage.getItem('pinnedLocations') == null){
+      console.log("no pinned locations")
+      let locations = []
+      localStorage.setItem("pinnedLocations", JSON.stringify(locations))
+    } else{
+      const storedLocations = JSON.parse(localStorage.getItem('pinnedLocations'))
+      setPinnedLocations(storedLocations)
+      console.log(pinnedLocations)
+    }
+  }
+
+  //handles location pinning
+  function handlePinLocation() {
+    console.log(pinnedLocations)
+    console.log(`${currentWeather?.location?.name}, ${currentWeather?.location?.country}`)
+    if (!(doesLocationExist(`${currentWeather?.location?.name}, ${currentWeather?.location?.country}`))){
+      //appends to the existing pinnedlocation array
+      setPinnedLocations(pinnedLocations => [
+        ...pinnedLocations,
+        {
+          id: pinnedLocations.length,
+          name: `${currentWeather?.location?.name}, ${currentWeather?.location?.country}`,
+        }
+      ])
+    }else{
+      console.log("location already exists")
+    }
+  }
+
+  //checks if given location is already pinnned
+  function doesLocationExist(loc){
+    for (let i = 0; i < pinnedLocations.length; i++) {
+      if (loc===pinnedLocations[i].name){
+        return true
+      }
+    }
+    return false
+  }
+
+  //ensures that localStorage is updated with the latest update of pinned locations
+  useEffect(() => {
+    if (pinnedLocations.length > 0) {
+      localStorage.setItem("pinnedLocations", JSON.stringify(pinnedLocations));
+    }
+  }, [pinnedLocations]);
 
   return (
     <>
       <div>
         <input value={location} onChange={e => setLocation(e.target.value)}/>
         <button onClick={getWeather}>Search</button>
+        <p>{`${currentWeather?.location?.name}, ${currentWeather?.location?.country}`}</p>
         <p>{currentWeather?.current?.condition?.text}</p>
         <p>{currentWeather?.current?.temp_c}°</p>
         <img src={`https:${currentWeather?.current?.condition?.icon}`} alt="" />
+        <button onClick={()=>handlePinLocation()}>
+          Pin
+        </button>
+        <ul>
+          {pinnedLocations.map((item)=>(
+            <li key={item.id}>{item.name}</li>
+          ))}
+        </ul>
       </div>
 
     </>

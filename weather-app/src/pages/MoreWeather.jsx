@@ -1,5 +1,4 @@
-import  { useEffect, useState } from 'react';
-import axios from 'axios';
+import  { useState } from 'react';
 import MoreWeatherHeading from '../components/MoreWeatherHeading';
 import HourlyWeather from '../components/HourlyWeather';
 import '../index.css';
