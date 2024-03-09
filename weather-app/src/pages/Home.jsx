@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState, useContext } from 'react';
 import MainWeather from '../components/MainWeather'
 import SimpleHourlyWeather from '../components/SimpleHourlyWeather';
 import axios from 'axios';
@@ -7,6 +7,8 @@ import HumidityInfo from '../components/HumidityInfo';
 import PrecipitationInfo from '../components/PrecipitationInfo';
 import '../index.css'
 import SafetyInfo from '../components/SafetyInfo';
+
+export const LocationContext = React.createContext();
 
 function Home() {
 
@@ -56,7 +58,7 @@ function Home() {
     }, [loc]);
 
     return (
-      <>
+      <LocationContext.Provider value = {loc}>
         <div className='home-page'>
             {isLoading ? <p>Loading...</p> : <MainWeather weatherData={ weatherData } />}
               <SimpleHourlyWeather weatherData={ weatherData }/>
@@ -68,7 +70,7 @@ function Home() {
             </div>
         </div>
             
-      </>
+      </LocationContext.Provider>
     )
 }   
 
