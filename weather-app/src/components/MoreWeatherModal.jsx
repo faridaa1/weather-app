@@ -4,9 +4,9 @@ import '../index.css';
 
 function MoreWeatherModal({time, closeModalHour, hourlyWeather}) {
   
-    let temperatureUnit = sessionStorage.getItem("Temperature");
-    let windSpeedUnit = sessionStorage.getItem("Wind Speed");
-    let precipitationUnit = sessionStorage.getItem("Precipitation");
+    let temperatureUnit = localStorage.getItem("Temperature");
+    let windSpeedUnit = localStorage.getItem("Wind Speed");
+    let precipitationUnit = localStorage.getItem("Precipitation");
     
 
     return (

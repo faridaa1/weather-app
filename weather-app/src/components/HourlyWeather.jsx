@@ -29,7 +29,7 @@ function HourlyWeather({location}) {
     const closeModalHour = () => {setOpenModalHour(false)}
 
 
-    let temperatureUnit = sessionStorage.getItem("Temperature");
+    let temperatureUnit = localStorage.getItem("Temperature");
     
 
     const hourlyWeatherList = []
