@@ -1,5 +1,7 @@
-function WindInfo({weatherData}) {
+import StatusBar from "./StatusBar"
 
+function WindInfo({weatherData}) {
+//max dangerous wind speed 58mph
   return (
     <>
     <div className="info-box">
@@ -7,7 +9,7 @@ function WindInfo({weatherData}) {
         <p className="info-box-title">Wind</p>
         <p className="info-box-value">{weatherData?.current?.wind_kph}km/h</p>
       </div>
-      <p className="info-status-bar">||</p>
+      <StatusBar value={weatherData?.current?.wind_kph} maxValue={93} />
     </div>
     </>
   )

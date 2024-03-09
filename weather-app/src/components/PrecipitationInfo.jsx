@@ -1,5 +1,6 @@
-function PrecipitationInfo({weatherData}) {
+import StatusBar from "./StatusBar"
 
+function PrecipitationInfo({weatherData}) {
 
   return (
     <>
@@ -8,7 +9,7 @@ function PrecipitationInfo({weatherData}) {
         <p className="info-box-title">Precipitation</p>
         <p className="info-box-value">{weatherData?.current?.precip_mm}mm</p>
       </div>
-      <p className="info-status-bar">||</p>
+      <StatusBar value={weatherData?.current?.precip_mm} maxValue={8} />
     </div>
     </>
   )
