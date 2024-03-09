@@ -24,11 +24,8 @@ function MoreWeatherHeading({location, hour}) {
     useEffect(() => {
       getWeather(location);
     },[]) 
-    let temperatureUnit = sessionStorage.getItem("Temperature");
-    let windSpeedUnit = sessionStorage.getItem("Wind Speed");
-    let precipitationUnit = sessionStorage.getItem("Precipitation");
     
-
+    let temperatureUnit = localStorage.getItem("Temperature");
   
     return (
       <>

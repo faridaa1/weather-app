@@ -4,6 +4,8 @@ import '../index.css'
 function MainWeather({weatherData}) {
   
   let date = new Date(weatherData?.location?.localtime)
+  
+  let temperatureUnit = localStorage.getItem("Temperature");
 
   return (
     <>
@@ -15,9 +17,18 @@ function MainWeather({weatherData}) {
         <div className='main-weather-info-container'>
         <img className='main-weather-icon' src={getIconPath(weatherData?.current?.condition?.text)} alt=""/>
         <div className='main-weather-info'>
+
+          {temperatureUnit === "Celcius" ? (
           <p className='main-weather-temp'>{weatherData?.current?.temp_c}°</p>
+          ) : (
+          <p className='main-weather-temp'>{weatherData?.current?.temp_f}°</p> )}
+
           <p className='main-weather-text'>{weatherData?.current?.condition?.text}</p>
+
+          {temperatureUnit === "Celcius" ? (
           <p className='main-weather-feelslike'>Feels like {weatherData?.current?.feelslike_c}°</p>
+          ) : (
+          <p className='main-weather-feelslike'>Feels like {weatherData?.current?.feelslike_f}°</p>)}
         </div>
         </div>
         
