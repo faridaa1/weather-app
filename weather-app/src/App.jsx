@@ -6,6 +6,7 @@ import Locations from './pages/Locations'
 import Forecast from './pages/Forecast'
 import Settings from './pages/Settings'
 import Navbar from './components/Navbar'
+import WindSpeedMap from './components/WindSpeedMap'
 
 function App() {
 
@@ -15,6 +16,7 @@ function App() {
           <Routes>
             {/* <Route index element={<Home />} /> */}
             <Route path="/" element={<Home />} />
+            <Route path="/windspeedmap" element={<WindSpeedMap />} />
             <Route path="/moreWeather" element={<MoreWeather />} />
             <Route path="/locations" element={<Locations />} />
             <Route path="/forecast" element={<Forecast />} />

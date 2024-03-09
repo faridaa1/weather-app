@@ -1,15 +1,17 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useContext } from "react"
 import axios from "axios"
 
 function ForecastDetails() {
-    const location = "London"
     const [weatherData, setWeatherData] = useState()
+    const location = localStorage.getItem('location')
+    const [latitude, longitude] = location.split(',');
+    // const baseURL = 'https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/london?unitGroup=us&key=UNCZW366LC78U9FRJG55E2H6Q&contentType=json'
 
-    const baseURL = "https://api.weatherapi.com/v1/forecast.json?key=5f021a62c670420fac0160738241902&aqi=no"
-    
+    const baseURL = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${latitude},${longitude}?unitGroup=uk&key=UNCZW366LC78U9FRJG55E2H6Q&contentType=json`;
+
     async function getWeather(location)  {
       try {
-        const res = await axios.get(baseURL, {params: {q:location, days:14, alert:'no'}})
+        const res = await axios.get(baseURL)
         setWeatherData(res.data)
         console.log(res.data)
       }catch(error) {
@@ -28,39 +30,47 @@ function ForecastDetails() {
     const forecastList = []
 
     if (weatherData){
-      let forecastDay = weatherData.forecast.forecastday
+      let forecastDay = weatherData.days
 
-      {forecastDay.map((day) => {
-        console.log(day)
+      forecastDay.map((day) => {
+
+        const options = { weekday: 'long' };
+        const formattedDate = new Date(day.datetime).toLocaleDateString(undefined, options);
+        
         forecastList.push(
-        <div className = 'forecastItem' key={day.date}>
+        <div className = 'forecastItem' key={day.datetime}>
+              <div>
+                {formattedDate}
+              </div>
                <div className="windSpeed">
                     {windSpeedUnit == "km/h" ? (
-                    <p>Wind Speed: {day.day.maxwind_kph} km/h</p>
+                    <p>Wind Speed: {day.windspeed} km/h</p>
                     ) : (
-                        <p>Wind Speed: {day.day.maxwind_mph} mph</p>
+                        <p>Wind Speed: {day.windspeed} mph</p>
                     )}
                 </div>
                 <div className="precipitation">
                     { precipitationUnit == "mm" ? (
-                    <p>Precipitation: {day.day.totalprecip_mm} mm</p>
+                    <p>Precipitation: {day.precip} mm</p>
                     ) : (
-                    <p>Precipitation: {day.day.totalprecip_in} in</p>
+                    <p>Precipitation: {day.precip} in</p>
                     )}
-                    <p>Humidity: {day.day.avghumidity}%</p>
+                </div>
+                <div>
+                    <p>Humidity: {day.humidity}%</p>
                 </div>
                 <div className="forecast">
-                    <img className="forecastIcon" src={day.day.condition.icon} alt="" />
+                    <img className="forecastIcon" src={day.icon} alt="" />
                 </div>
                 <div className="temp">
                     {temperatureUnit === "Celcius" ? (
-                    <p>{day.day.avgtemp_c}°</p>
+                    <p>{day.temp}°</p>
                     ) : (
-                    <p>{day.day.avgtemp_f}°</p>
+                    <p>{day.temp}°</p>
                     )}
                 </div>
         </div>
-        );})}
+        );});
 
       return (
         <div>
@@ -73,4 +83,4 @@ function ForecastDetails() {
     
   }
 
-export default ForecastDetails
+export default ForecastDetails;

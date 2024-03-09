@@ -54,23 +54,21 @@ function Home() {
       if (loc) {
         console.log("Location updated:", loc);
         getWeather(loc)
+        localStorage.setItem('location',loc)
       }
     }, [loc]);
 
     return (
-      <LocationContext.Provider value = {loc}>
-        <div className='home-page'>
-            {isLoading ? <p>Loading...</p> : <MainWeather weatherData={ weatherData } />}
-              <SimpleHourlyWeather weatherData={ weatherData }/>
-            <div className='home-additional-info'>
-              <WindInfo weatherData={ weatherData }/>
-              <HumidityInfo weatherData={ weatherData }/>
-              <PrecipitationInfo weatherData={ weatherData }/>
-              <SafetyInfo weatherData={ weatherData }/>
-            </div>
-        </div>
-            
-      </LocationContext.Provider>
+      <div className='home-page'>
+          {isLoading ? <p>Loading...</p> : <MainWeather weatherData={ weatherData } />}
+            <SimpleHourlyWeather weatherData={ weatherData }/>
+          <div className='home-additional-info'>
+            <WindInfo weatherData={ weatherData }/>
+            <HumidityInfo weatherData={ weatherData }/>
+            <PrecipitationInfo weatherData={ weatherData }/>
+            <SafetyInfo weatherData={ weatherData }/>
+          </div>
+      </div>
     )
 }   
 

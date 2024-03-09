@@ -170,6 +170,11 @@ body{
 }
 
 
+/* Navbar styling */
+.navbar-container{
+  color: #101935;
+}
+
 /* More Weather Page */
 .moreWeatherHeading
 {
