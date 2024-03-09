@@ -116,8 +116,12 @@ body{
   @apply flex items-center my-5
 }
 
-.main-weather-icon, .moreWeatherIcon{
+.main-weather-icon {
   @apply mx-10 h-56
+}
+
+.moreWeatherIcon{
+  @apply mx-10 h-44
 }
 
 

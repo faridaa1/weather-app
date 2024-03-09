@@ -32,7 +32,7 @@ function SimpleHourlyWeather({weatherData}) {
 
     return (
 
-      <Link className="hourly-weather-container" to={'/moreWeather'}>
+      <Link className="hourly-weather-container" to={`/moreWeather?loc=${weatherData?.location?.name}`}>
         <ul className="hourly-weather-list">
           {hourlyWeatherList}
         </ul>
