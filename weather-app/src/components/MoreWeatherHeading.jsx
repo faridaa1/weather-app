@@ -24,6 +24,11 @@ function MoreWeatherHeading({location, hour}) {
     useEffect(() => {
       getWeather(location);
     },[]) 
+    let temperatureUnit = sessionStorage.getItem("Temperature");
+    let windSpeedUnit = sessionStorage.getItem("Wind Speed");
+    let precipitationUnit = sessionStorage.getItem("Precipitation");
+    
+
   
     return (
       <>
@@ -32,9 +37,18 @@ function MoreWeatherHeading({location, hour}) {
             <img className = 'moreWeatherIcon' src={getIconPath(weatherData?.current?.condition?.text)} alt="" />
             </div>
           <div>
-            <p className='moreWeatherTemp'>{weatherData?.current?.temp_c}°</p>
+            {temperatureUnit === "Celcius" ? (
+              <p className='moreWeatherTemp'>{weatherData?.current?.temp_c}°</p>
+            ) : (
+              <p className='moreWeatherTemp'>{weatherData?.current?.temp_f}°</p>
+            )}
             <p className='moreWeatherCondition'>{weatherData?.current?.condition?.text}</p>
-            <p className='moreWeatherFeelsLike'>Feels like {weatherData?.current?.feelslike_c}°</p>
+
+            { temperatureUnit === "Celcius" ? (
+            <p className='moreWeatherFeelsLike'>Feels like {weatherData?.current?.feelslike_c}°</p> 
+            ) : (
+            <p className='moreWeatherFeelsLike'>Feels like {weatherData?.current?.feelslike_f}°</p> 
+            )}
           </div>
         </div>
       </>

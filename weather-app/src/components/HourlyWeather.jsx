@@ -8,6 +8,7 @@ function HourlyWeather({location}) {
 
     const baseURL = "https://api.weatherapi.com/v1/forecast.json?key=5f021a62c670420fac0160738241902&aqi=no"
 
+    
 
     async function getWeather(location)  {
       try {
@@ -28,6 +29,9 @@ function HourlyWeather({location}) {
     const closeModalHour = () => {setOpenModalHour(false)}
 
 
+    let temperatureUnit = sessionStorage.getItem("Temperature");
+    
+
     const hourlyWeatherList = []
 
     if (weatherData){
@@ -43,7 +47,13 @@ function HourlyWeather({location}) {
                 <img className="hourlyWeatherIcon" src={hourlyWeather[hour].condition.icon} alt="" />
               </div>
               <div className="hourlyDescription">
+
+                {temperatureUnit === "Celcius" ? (
                 <p>{hourlyWeather[hour].temp_c}°</p>
+                ) : (
+                <p>{hourlyWeather[hour].temp_f}°</p>
+                )}
+                                
                 <p className="hourlyWeatherCondition">{hourlyWeather[hour].condition.text}</p>
               </div>
             </div>

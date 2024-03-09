@@ -16,12 +16,12 @@ function Settings() {
                 </div>
 
                 <SettingsItem item={"Temperature"} options={["Celcius","Farenheit"]} 
-                onSelect = {(selectedItem) => {sessionStorage.setItem("temp", selectedItem)}}/>
+                onSelect = {(selectedItem) => {sessionStorage.setItem("Temperature", selectedItem)}}/>
 
                 <SettingsItem item={"Wind Speed"} options={["km/h","mph"]}
-                onSelect = {(selectedItem) => {sessionStorage.setItem("windsp", selectedItem)}}/>
+                onSelect = {(selectedItem) => {sessionStorage.setItem("Wind Speed", selectedItem)}}/>
                 <SettingsItem item={"Precipitation"} options={["mm","in"]}
-                onSelect = {(selectedItem) => {sessionStorage.setItem("precip", selectedItem)}}/>
+                onSelect = {(selectedItem) => {sessionStorage.setItem("Precipitation", selectedItem)}}/>
 
             </div>
         </div>
