@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import getIconPath from "../helpers/getIconPath"
 
 function SimpleHourlyWeather({weatherData}) {
@@ -31,11 +32,11 @@ function SimpleHourlyWeather({weatherData}) {
 
     return (
 
-      <div className="hourly-weather-container">
+      <Link className="hourly-weather-container" to={'/moreWeather'}>
         <ul className="hourly-weather-list">
           {hourlyWeatherList}
         </ul>
-      </div>
+      </Link>
 
     )
     

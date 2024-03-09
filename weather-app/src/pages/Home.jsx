@@ -59,7 +59,7 @@ function Home() {
       <>
         <div className='home-page'>
             {isLoading ? <p>Loading...</p> : <MainWeather weatherData={ weatherData } />}
-            <SimpleHourlyWeather weatherData={ weatherData }/>
+              <SimpleHourlyWeather weatherData={ weatherData }/>
             <div className='home-additional-info'>
               <WindInfo weatherData={ weatherData }/>
               <HumidityInfo weatherData={ weatherData }/>
