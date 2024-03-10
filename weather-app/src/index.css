@@ -699,3 +699,25 @@ body{
 #darkTheme .forecastItems::-webkit-scrollbar-thumb:hover {
   background-color: #CCE2F0;
 }
+
+.windDirectionIcon
+{
+  filter: invert(9%) sepia(13%) saturate(5385%) hue-rotate(200deg) brightness(91%) contrast(98%);
+  width: 40px;
+  position: 'absolute';
+  transform-origin: center;
+}
+
+.windDirectionText
+{
+  position: relative;
+  top: -38px;
+  left: -2px;
+  font-weight: 500;
+}
+
+.windDirectionContainer {
+  margin-top: auto;
+  margin-bottom: auto;
+  margin-right: 3px;
+}
