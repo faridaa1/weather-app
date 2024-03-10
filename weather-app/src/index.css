@@ -22,6 +22,10 @@ body{
   @apply font-Fredoka flex flex-col justify-center items-center p-6
 }
 
+.main-weather{
+  text-transform: capitalize;
+}
+
 
 /* Configuring light/dark mode */
 #lightTheme {
@@ -81,6 +85,10 @@ body{
 
 .hourly-weather-item-text{
   @apply text-left ml-2 text-xl font-normal font-Fredoka 
+}
+
+.hourly-weather-item-text {
+  text-transform: capitalize;
 }
 
 .hourly-weather-item-icon{
@@ -332,6 +340,7 @@ border-radius: 20px; */
   justify-content: center;
   margin-top: 0;
   padding-top: 30px;
+  text-transform: capitalize;
 }
 
 .moreWeather{
@@ -363,6 +372,7 @@ border-radius: 20px; */
   font-size:x-large;
   width: 360px;
   height: 148px;
+  display: flex;
 }
 
 #darkTheme .hourlyWeatherItem
@@ -377,9 +387,15 @@ border-radius: 20px; */
 
 .hourlyWeatherCondition
 {
-  width: 90px;
   margin-right: 10px;
-  margin-top: 5px;
+  display: flex;
+}
+
+.hourlyWeatherCondition img
+{
+  height:50px;
+  margin-top: auto;
+  margin-bottom: auto;
 }
 
 .hourlyWeatherTime
@@ -396,6 +412,7 @@ border-radius: 20px; */
 {
   text-align: left;
   margin-left: 10px;
+  text-transform: capitalize;
 }
 
 .modalBackground
@@ -547,6 +564,10 @@ border-radius: 20px; */
   row-gap: 25px;
   overflow-y: auto; /* Added to enable vertical scrollbar */
   height: 680px;
+}
+
+.forecastIcon {
+  height: 50px;
 }
 
 .forecastHeader
