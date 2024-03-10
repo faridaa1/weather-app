@@ -109,7 +109,10 @@ body{
 .hourlyWeather::-webkit-scrollbar-thumb {
   background-color: #101935aa;
   border-radius: 10px;
+}
 
+.hourlyWeather::-webkit-scrollbar-thumb:hover {
+  background-color: #101935;
 }
 
 #darkTheme .hourlyWeather::-webkit-scrollbar-thumb {
@@ -367,9 +370,16 @@ border-radius: 20px; */
   background-color: #111A36;
 }
 
-.hourlyWeatherCondition
+.hourlyWeatherText
 {
   font-weight: 400;
+}
+
+.hourlyWeatherCondition
+{
+  width: 90px;
+  margin-right: 10px;
+  margin-top: 5px;
 }
 
 .hourlyWeatherTime
@@ -442,10 +452,9 @@ border-radius: 20px; */
 
 .weatherImage
 {
-  margin-right: 10px;
-  max-width: 100%;
-  height: 100%;
+  margin-right: 20px;
   align-self: center;
+  width: 100px;
 }
 
 .settings, .forecastContainer
@@ -631,8 +640,4 @@ border-radius: 20px; */
 
 #darkTheme .forecastItems::-webkit-scrollbar-thumb:hover {
   background-color: #CCE2F0;
-}
-
-.forecastItems::-webkit-scrollbar-thumb:hover {
-  @apply bg-lightgray
 }

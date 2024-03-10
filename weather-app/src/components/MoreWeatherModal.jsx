@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react'
-import axios from 'axios'
 import '../index.css';
+import getIconPath from '../helpers/getIconPath'
 
 function MoreWeatherModal({time, closeModalHour, hourlyWeather}) {
   
@@ -17,7 +16,7 @@ function MoreWeatherModal({time, closeModalHour, hourlyWeather}) {
                 <button className = 'closeModal' onClick={() => closeModalHour(false)}>X</button>
             </div>
             <div className='modalBody'>
-                <img className = "weatherImage" src={hourlyWeather.condition.icon} alt="" />
+                <img className = "weatherImage" src={getIconPath(hourlyWeather.condition.text)} alt="" />
                 <div>
                     {temperatureUnit === "Celcius" ? (
                     <p>Temperature: {hourlyWeather.temp_c}°</p> 

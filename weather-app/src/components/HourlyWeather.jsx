@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react"
 import axios from "axios"
 import MoreWeatherModal from '../components/MoreWeatherModal';
+import getIconPath from '../helpers/getIconPath'
+
 
 function HourlyWeather({location}) {
     const [weatherData, setWeatherData] = useState()
@@ -42,19 +44,24 @@ function HourlyWeather({location}) {
           <button className="openModal" onClick={() => {openModal(hour)}}>
             <p className="hourlyWeatherTime">{formattedTime}</p>
             <div className="hourlyWeatherBody">
-              <div>
-                <img className="hourlyWeatherIcon" src={hourlyWeather[hour].condition.icon} alt="" />
+              <div className="hourlyWeatherCondition">
+                  {getIconPath(hourlyWeather[hour].condition.text) !== "../src/assets/react.svg" ? (
+                    <img src={getIconPath(hourlyWeather[hour].condition.text)} alt="" /> 
+                    ) : (
+                    <img src={hourlyWeather[hour].condition.icon} alt="" /> 
+                    )}
               </div>
               <div className="hourlyDescription">
-
-                {temperatureUnit === "Celcius" ? (
-                <p>{hourlyWeather[hour].temp_c}°</p>
-                ) : (
-                <p>{hourlyWeather[hour].temp_f}°</p>
-                )}
-                                
-                <p className="hourlyWeatherCondition">{hourlyWeather[hour].condition.text}</p>
-              </div>
+                  {temperatureUnit === "Celcius" ? (
+                  <p>{hourlyWeather[hour].temp_c}°</p>
+                  ) : (
+                  <p>{hourlyWeather[hour].temp_f}°</p>
+                  )}
+                                  
+                  <div className="hourlyWeatherText">
+                      <p>{hourlyWeather[hour].condition.text}</p>
+                  </div>
+                </div>
             </div>
           </button>
           {openModalHour === hour && <MoreWeatherModal time = {formattedTime} location={location} closeModalHour={closeModalHour} openModalHour = {openModalHour} hourlyWeather={hourlyWeather[hour]}/>}
