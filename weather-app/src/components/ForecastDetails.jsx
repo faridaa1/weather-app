@@ -33,8 +33,6 @@ function ForecastDetails() {
       let forecastDay = weatherData.days.slice(0, 14);
 
       forecastDay.map((day) => {
-
-        console.log(day.icon)
         const options = { weekday: 'long' };
         const formattedDate = new Date(day.datetime).toLocaleDateString(undefined, options);
         
