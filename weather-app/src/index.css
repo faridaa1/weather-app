@@ -716,7 +716,7 @@ body{
   width: 40px;
 }
 
-.windDirectionText
+.wind-container .windDirectionText
 {
   position: relative;
   top: -35px;
@@ -725,7 +725,25 @@ body{
   color: #101935;
 }
 
-.windDirectionContainer {
+.wind-container .windDirectionContainer {
   margin-top: 20px;
   margin-right: 40px;
+}
+
+.modalWindDirection {
+  display: flex;
+  gap: 20px;
+}
+
+.modalWindDirection .windDirectionText{
+  position: relative;
+  top: -30px;
+  left: 1px;
+  font-weight: 500;
+  color: #101935;
+  font-size: xx-small;
+}
+
+.modalWindDirection .windDirectionIcon {
+  width: 20px;
 }

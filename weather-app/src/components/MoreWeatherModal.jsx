@@ -1,5 +1,6 @@
 import '../index.css';
 import getIconPath from '../helpers/getIconPath'
+import WindDirection from "./WindDirection"
 
 function MoreWeatherModal({time, closeModalHour, hourlyWeather}) {
   
@@ -23,12 +24,15 @@ function MoreWeatherModal({time, closeModalHour, hourlyWeather}) {
                     ) : (
                     <p>Temperature: {hourlyWeather.temp_f}°</p> 
                     )}
-
+                    
+                    <div className='modalWindDirection'>
                     {windSpeedUnit == "km/h" ? (
                     <p>Wind Speed: {hourlyWeather.wind_kph} km/h</p>
                     ) : (
                         <p>Wind Speed: {hourlyWeather.wind_mph} mph</p>
                     )}
+                    {<WindDirection direction={hourlyWeather.wind_degree}/>} 
+                    </div>
 
                     { precipitationUnit == "mm" ? (
                     <p>Precipitation: {hourlyWeather.precip_mm} mm</p>
@@ -37,6 +41,7 @@ function MoreWeatherModal({time, closeModalHour, hourlyWeather}) {
                     )}
                     <p>Humidity: {hourlyWeather.humidity}%</p>
                 </div>
+            
             </div>
         </div>
       </div>
