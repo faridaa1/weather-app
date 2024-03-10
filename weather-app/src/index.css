@@ -285,6 +285,10 @@ body{
   @apply flex bg-lightblue2 px-2 py-1 rounded-2xl ml-2
 }
 
+#darkTheme .pin-button{
+  background-color: #111A36;
+}
+
 .pin-button-text{
   @apply font-bold ml-1 text-sm
 }
@@ -319,6 +323,10 @@ body{
 
 .location-weather-box{
   @apply flex flex-row justify-between font-Fredoka my-4 rounded-lg items-center shadow-custom p-3
+}
+
+#darkTheme .location-weather-box{
+  background-color: #111A36;
 }
 
 .location-weather-loc-info{
