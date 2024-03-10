@@ -30,7 +30,7 @@ function ForecastDetails() {
     const forecastList = []
 
     if (weatherData){
-      let forecastDay = weatherData.days
+      let forecastDay = weatherData.days.slice(0, 14);
 
       forecastDay.map((day) => {
 
@@ -39,12 +39,12 @@ function ForecastDetails() {
         
         forecastList.push(
         <div className = 'forecastItem' key={day.datetime}>
-              <div>
+              <div className="forecastWeekday">
                 {formattedDate}
               </div>
                <div className="windSpeed">
                     {windSpeedUnit == "km/h" ? (
-                    <p>Wind Speed: {day.windspeed} km/h</p>
+                    <p>Wind Speed: {(day.windspeed* 1.609344).toFixed(1)} km/h</p>
                     ) : (
                         <p>Wind Speed: {day.windspeed} mph</p>
                     )}
@@ -53,7 +53,7 @@ function ForecastDetails() {
                     { precipitationUnit == "mm" ? (
                     <p>Precipitation: {day.precip} mm</p>
                     ) : (
-                    <p>Precipitation: {day.precip} in</p>
+                    <p>Precipitation: {(day.precip/25.4).toFixed(1)} in</p>
                     )}
                 </div>
                 <div>
@@ -66,7 +66,7 @@ function ForecastDetails() {
                     {temperatureUnit === "Celcius" ? (
                     <p>{day.temp}°</p>
                     ) : (
-                    <p>{day.temp}°</p>
+                    <p>{((day.temp * 1.8) + 32).toFixed(1)}°</p>
                     )}
                 </div>
         </div>

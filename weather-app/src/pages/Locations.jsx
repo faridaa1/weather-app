@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
+import LocationMainWeather from '../components/LocationMainWeather'
 
 // let nextLocationID = 0
 
@@ -68,7 +69,7 @@ function Locations() {
     return false
   }
 
-  //ensures that localStorage is updated with the latest update of pinned locations
+  //ensures that localStorage is updated with the latest update of pinned locations array
   useEffect(() => {
     if (pinnedLocations.length > 0) {
       localStorage.setItem("pinnedLocations", JSON.stringify(pinnedLocations));
@@ -77,13 +78,18 @@ function Locations() {
 
   return (
     <>
-      <div>
-        <input value={location} onChange={e => setLocation(e.target.value)}/>
-        <button onClick={getWeather}>Search</button>
-        <p>{`${currentWeather?.location?.name}, ${currentWeather?.location?.country}`}</p>
+      <div className='location-page'>
+        <div className='location-search'>
+          <input className='location-searchbar' value={location} onChange={e => setLocation(e.target.value)}/>
+          <button type='submit' className='location-search-button' onClick={getWeather}>
+            <img  className="search-button-icon" src="../src/assets/buttonIcons/search-dark.svg" alt=""/>
+          </button>
+        </div>
+        <LocationMainWeather weatherData={currentWeather} />
+        {/* <p>{`${currentWeather?.location?.name}, ${currentWeather?.location?.country}`}</p>
         <p>{currentWeather?.current?.condition?.text}</p>
         <p>{currentWeather?.current?.temp_c}°</p>
-        <img src={`https:${currentWeather?.current?.condition?.icon}`} alt="" />
+        <img src={`https:${currentWeather?.current?.condition?.icon}`} alt="" /> */}
         <button onClick={()=>handlePinLocation()}>
           Pin
         </button>

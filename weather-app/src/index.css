@@ -170,11 +170,94 @@ body{
 }
 
 
+<<<<<<< HEAD
 /* Navbar styling */
 .navbar-container{
   color: #101935;
 }
 
+=======
+/* Location page styling */
+
+
+.location-weather{
+  @apply font-Fredoka text-darkblue flex flex-col justify-center items-center p-6
+}
+
+/* Main weather and more weather*/
+.location-weather-location-date{
+  @apply flex flex-col items-center 
+}
+
+.location-weather-location{
+  @apply  font-medium text-3xl 
+}
+
+.location-weather-country{
+  @apply font-medium text-lg relative bottom-1
+}
+
+.location-weather-info{
+  @apply flex flex-col items-start m-0
+}
+
+.location-weather-temp{
+  @apply text-8xl font-medium my-0 p-0
+}
+
+.location-weather-text{
+  @apply font-medium text-2xl relative bottom-2
+}
+
+.location-weather-info-container{
+  @apply flex items-center mt-3 mb-5
+}
+
+.location-weather-icon {
+  @apply mx-3 h-32
+}
+
+.location-search{
+  @apply flex flex-row  bg-white rounded-2xl mt-5 w-4/6
+}
+
+.location-searchbar{
+  @apply shadow-searchbar rounded-3xl h-12 border-none flex-grow  font-Fredoka text-lg p-3
+}
+
+.location-searchbar:focus{
+  @apply outline-none
+}
+
+.location-search:focus-within{
+  @apply outline-blue-100
+}
+
+.location-page{
+  @apply bg-gradient-to-b from-lighterblue to-lightblue flex flex-col items-center max-h-dvh min-h-dvh
+}
+
+.location-search-button{
+  @apply bg-bluegray text-white rounded-2xl m-1
+}
+
+.search-button-icon{
+  @apply px-6
+}
+
+/* Rectangle 4004 */
+/* 
+position: absolute;
+width: 64px;
+height: 39px;
+
+background: #B2CBDD;
+box-shadow: 0px 4px 60px rgba(0, 0, 0, 0.05);
+border-radius: 20px; */
+
+
+
+>>>>>>> 65f2be0701d52cfd14e21b23f93f2bcbf7e09f0a
 /* More Weather Page */
 .moreWeatherHeading
 {
@@ -375,11 +458,29 @@ body{
 {
   display: flex;
   flex-direction: column;
-  row-gap: 20px;
-  text-align: ;
+  row-gap: 25px;
+}
+
+.forecastHeader
+{
+  margin-bottom: 30px;
 }
 
 .forecastItem
 {
   display: flex;
+  column-gap: 10px;
+  font-size: 24px;
+  font-weight: 500;
+  justify-content: right;
+  background-color: #B2CBDD;
+  padding: 9px;
+  border-radius: 10px;
+  box-shadow: 0px 0px 60px 0px rgba(0, 0, 0, 0.1);
+}
+
+.forecastWeekday
+{
+  text-align: left;
+  margin-right: auto;
 }
