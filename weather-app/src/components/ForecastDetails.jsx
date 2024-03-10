@@ -34,6 +34,7 @@ function ForecastDetails() {
 
       forecastDay.map((day) => {
 
+        console.log(day.icon)
         const options = { weekday: 'long' };
         const formattedDate = new Date(day.datetime).toLocaleDateString(undefined, options);
         
@@ -42,22 +43,25 @@ function ForecastDetails() {
               <div className="forecastWeekday">
                 {formattedDate}
               </div>
-               <div className="windSpeed">
+               <div className="forecastWindSpeed">
+               <img src="../src/assets/forecastIcons/windspeed.svg" alt="Wind Speed" />
                     {windSpeedUnit == "km/h" ? (
-                    <p>Wind Speed: {(day.windspeed* 1.609344).toFixed(1)} km/h</p>
+                    <p>{(day.windspeed* 1.609344).toFixed(1)} km/h</p>
                     ) : (
-                        <p>Wind Speed: {day.windspeed} mph</p>
+                        <p>{day.windspeed} mph</p>
                     )}
                 </div>
-                <div className="precipitation">
+                <div className="forecastPrecipitation">
+                  <img src="../src/assets/forecastIcons/precipitation.svg" alt="Precipitation" />
                     { precipitationUnit == "mm" ? (
-                    <p>Precipitation: {day.precip} mm</p>
+                    <p>{day.precip} mm</p>
                     ) : (
-                    <p>Precipitation: {(day.precip/25.4).toFixed(1)} in</p>
+                    <p>{(day.precip/25.4).toFixed(1)} in</p>
                     )}
                 </div>
-                <div>
-                    <p>Humidity: {day.humidity}%</p>
+                <div className="forecastHumidity">
+                  <img src="../src/assets/forecastIcons/humidity.svg" alt="Humidity" />
+                  <p>{day.humidity}%</p>
                 </div>
                 <div className="forecast">
                     <img className="forecastIcon" src={day.icon} alt="" />
