@@ -33,18 +33,20 @@
 // export default Settings
 
 
-import React, {useState } from 'react';
+import React, {useState, useEffect} from 'react';
 import SettingsItem from '../components/SettingsItem';
 import { ThemeContext } from '../App';
 import { useContext } from 'react';
 
 function Settings() {
 
-    const { toggleTheme } = useContext(ThemeContext)
+    const { toggleTheme, theme } = useContext(ThemeContext)
 
     const handleThemeToggle = () => {
         toggleTheme(); // Use the toggleTheme function from the ThemeContext
-      };
+        localStorage.setItem('theme', theme === 'lightTheme' ? 'darkTheme' : 'lightTheme');
+    };
+
 
     return (
         <div className="settings">

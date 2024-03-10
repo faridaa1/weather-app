@@ -1,4 +1,4 @@
-import {  Routes, Route} from 'react-router-dom'
+import {Routes, Route} from 'react-router-dom'
 import './App.css'
 import Home from './pages/Home'
 import MoreWeather from './pages/MoreWeather'
@@ -7,7 +7,7 @@ import Forecast from './pages/Forecast'
 import Settings from './pages/Settings'
 import Navbar from './components/Navbar'
 import WindSpeedMap from './components/WindSpeedMap'
-import { createContext, useState } from 'react'
+import { createContext, useState, useEffect } from 'react'
 
 export const ThemeContext = createContext(null);
 
@@ -19,6 +19,13 @@ function App() {
     setTheme((currentTheme) => (
       currentTheme === "lightTheme" ? "darkTheme" : "lightTheme"))
   };
+
+  useEffect(() => {
+    const storedTheme = localStorage.getItem('theme');
+    if (storedTheme) {
+      setTheme(storedTheme);
+    }
+  }, []);
 
   return (
     <>
