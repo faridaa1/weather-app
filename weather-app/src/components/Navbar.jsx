@@ -1,25 +1,32 @@
 import { Link } from "react-router-dom"
 import Button from "./Button"
+import { useContext } from "react"
+import { ThemeContext } from "../App"
 
 function Navbar() {
+
+  const { theme, toggleTheme } = useContext(ThemeContext)
+
   return (
-    <div>
-      <ul className="navbar-container">
-        <Link className="navbar-link"  to="/">
-          <Button iconPath={"../src/assets/buttonIcons/home-dark.svg"} text={"Home"}/>
-        </Link>
-        <CustomLink className="navbar-link" to="/locations">
-          <Button iconPath={"../src/assets/buttonIcons/location-dark.svg"} text={"Locations"}/>
-        </CustomLink>
-        <CustomLink className="navbar-link"  to="/forecast">
-          <Button iconPath={"../src/assets/buttonIcons/forcast-dark.svg"} text={"Forecast"}/>
-        </CustomLink>
-        <CustomLink className="navbar-link"  to="/settings">
-          <Button iconPath={"../src/assets/buttonIcons/settings-dark.svg"} text={"Settings"}/>
-        </CustomLink>
-        
-      </ul>  
-    </div>
+    <ThemeContext.Provider value = {{theme, toggleTheme}}>
+      <div id = {theme}>
+        <ul className="navbar-container">
+          <Link className="navbar-link"  to="/">
+            <Button iconPath={"../src/assets/buttonIcons/home-dark.svg"} text={"Home"}/>
+          </Link>
+          <CustomLink className="navbar-link" to="/locations">
+            <Button iconPath={"../src/assets/buttonIcons/location-dark.svg"} text={"Locations"}/>
+          </CustomLink>
+          <CustomLink className="navbar-link"  to="/forecast">
+            <Button iconPath={"../src/assets/buttonIcons/forcast-dark.svg"} text={"Forecast"}/>
+          </CustomLink>
+          <CustomLink className="navbar-link"  to="/settings">
+            <Button iconPath={"../src/assets/buttonIcons/settings-dark.svg"} text={"Settings"}/>
+          </CustomLink>
+          
+        </ul>  
+      </div>
+    </ThemeContext.Provider>
 
   )
 }

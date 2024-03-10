@@ -7,23 +7,35 @@ import Forecast from './pages/Forecast'
 import Settings from './pages/Settings'
 import Navbar from './components/Navbar'
 import WindSpeedMap from './components/WindSpeedMap'
+import { createContext, useState } from 'react'
+
+export const ThemeContext = createContext(null);
 
 function App() {
 
+  const [theme, setTheme] = useState("lightTheme")
+
+  const toggleTheme = () => {
+    setTheme((currentTheme) => (
+      currentTheme === "lightTheme" ? "darkTheme" : "lightTheme"))
+  };
+
   return (
     <>
-      <div>
-          <Routes>
-            {/* <Route index element={<Home />} /> */}
-            <Route path="/" element={<Home />} />
-            <Route path="/windspeedmap" element={<WindSpeedMap />} />
-            <Route path="/moreWeather" element={<MoreWeather />} />
-            <Route path="/locations" element={<Locations />} />
-            <Route path="/forecast" element={<Forecast />} />
-            <Route path="/settings" element={<Settings />} />
-          </Routes>
-      </div>
+      <ThemeContext.Provider value = {{theme, toggleTheme}}>
+        <div id = {theme}>
+            <Routes>
+              {/* <Route index element={<Home />} /> */}
+              <Route path="/" element={<Home />} />
+              <Route path="/windspeedmap" element={<WindSpeedMap />} />
+              <Route path="/moreWeather" element={<MoreWeather />} />
+              <Route path="/locations" element={<Locations />} />
+              <Route path="/forecast" element={<Forecast />} />
+              <Route path="/settings" element={<Settings />} />
+            </Routes>
+        </div>
       <Navbar />
+      </ThemeContext.Provider>
     </>
   )
 }
