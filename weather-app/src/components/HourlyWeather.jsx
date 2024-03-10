@@ -13,7 +13,7 @@ function HourlyWeather({location}) {
 
     async function getWeather(location)  {
       try {
-        const res = await axios.get(baseURL, {params: {q:"sweden", days:1, alert:'no'}})
+        const res = await axios.get(baseURL, {params: {q:location, days:1, alert:'no'}})
         setWeatherData(res.data)
         console.log(res.data)
       }catch(error) {

@@ -45,9 +45,9 @@ function ForecastDetails() {
                <div className="forecastWindSpeed">
                <img src="../src/assets/forecastIcons/windspeed.svg" alt="Wind Speed" />
                     {windSpeedUnit == "km/h" ? (
-                    <p>{(day.windspeed* 1.609344).toFixed(1)} km/h</p>
+                    <p>{day.windspeed} km/h</p>
                     ) : (
-                        <p>{day.windspeed} mph</p>
+                        <p>{(day.windspeed * 0.621371).toFixed(1)} mph</p>
                     )}
                 </div>
                 <div className="forecastPrecipitation">
