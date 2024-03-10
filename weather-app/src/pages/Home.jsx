@@ -54,7 +54,7 @@ function Home() {
       if (loc) {
         console.log("Location updated:", loc);
         getWeather(loc)
-        localStorage.setItem('location',loc)
+        sessionStorage.setItem('location',loc)
       }
     }, [loc]);
 

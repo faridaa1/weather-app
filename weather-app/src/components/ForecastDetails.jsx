@@ -3,7 +3,7 @@ import axios from "axios"
 
 function ForecastDetails() {
     const [weatherData, setWeatherData] = useState()
-    const location = localStorage.getItem('location')
+    const location = sessionStorage.getItem('location')
     const [latitude, longitude] = location.split(',');
     // const baseURL = 'https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/london?unitGroup=us&key=UNCZW366LC78U9FRJG55E2H6Q&contentType=json'
 
