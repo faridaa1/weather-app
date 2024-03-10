@@ -257,6 +257,11 @@ body{
   @apply flex flex-row  bg-white rounded-2xl mt-5 w-4/6
 }
 
+.location-search
+{
+  color: #111A36;
+}
+
 .location-searchbar{
   @apply shadow-searchbar rounded-3xl h-12 border-none flex-grow  font-Fredoka text-lg p-3
 }
