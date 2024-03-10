@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 import LocationMainWeather from '../components/LocationMainWeather'
+import PinButton from '../components/PinButton'
 
 // let nextLocationID = 0
 
@@ -91,11 +92,13 @@ function Locations() {
         <p>{currentWeather?.current?.temp_c}°</p>
         <img src={`https:${currentWeather?.current?.condition?.icon}`} alt="" /> */}
         <button onClick={()=>handlePinLocation()}>
-          Pin
+          <PinButton iconPath="../src/assets/buttonIcons/pin-dark.svg" text="Pin Location"/>
         </button>
-        <ul>
+        <ul className='pinned-locations'>
           {pinnedLocations.map((item)=>(
-            <li key={item.id}>{item.name}</li>
+            <li className='pinned-locations-item' key={item.id}>
+              {item.name}
+            </li>
           ))}
         </ul>
       </div>

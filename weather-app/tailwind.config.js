@@ -8,6 +8,7 @@ export default {
     extend: {
       colors: {
         darkblue: '#101935',
+        darkerblue: '#111A36',
         lighterblue: '#E4F4FF',
         lightblue: '#A1C2DA',
         lightblue2 : '#B2CBDD',
