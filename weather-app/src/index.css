@@ -502,11 +502,14 @@ border-radius: 20px; */
   display: flex;
   flex-direction: column;
   margin-left: 10px;
+  width: 90px;
+  text-align: center;
 }
 
 .forecastTemperature
 {
   font-size: 24px;
+  width: 40px;
 }
 
 /* scroll bar styling */
