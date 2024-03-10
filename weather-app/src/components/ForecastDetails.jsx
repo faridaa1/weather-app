@@ -1,5 +1,6 @@
 import { useState, useEffect, useContext } from "react"
 import axios from "axios"
+import getIconPath from '../helpers/getIconPath'
 
 function ForecastDetails() {
     const [weatherData, setWeatherData] = useState()
@@ -62,7 +63,7 @@ function ForecastDetails() {
                   <p>{day.humidity}%</p>
                 </div>
                 <div className="forecast">
-                    <img className="forecastIcon" src={day.icon} alt="" />
+                    <img className="forecastIcon" src={getIconPath(day.icon)} alt="" />
                 </div>
                 <div className="forecastTemperature">
                     {temperatureUnit === "Celcius" ? (
