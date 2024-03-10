@@ -303,7 +303,7 @@ body{
 
 #darkTheme .search-button-icon
 {
-  filter: invert(89%) sepia(20%) saturate(226%) hue-rotate(166deg) brightness(97%) contrast(94%);
+  filter: invert(79%) sepia(3%) saturate(4562%) hue-rotate(191deg) brightness(119%) contrast(88%);
 }
 
 /* Rectangle 4004 */
@@ -564,7 +564,7 @@ border-radius: 20px; */
 
 #darkTheme .forecastItem img
 {
-  filter: invert(89%) sepia(20%) saturate(226%) hue-rotate(166deg) brightness(97%) contrast(94%);
+  filter: invert(79%) sepia(3%) saturate(4562%) hue-rotate(191deg) brightness(119%) contrast(88%);
 }
 
 
