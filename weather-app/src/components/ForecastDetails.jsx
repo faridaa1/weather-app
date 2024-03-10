@@ -66,7 +66,7 @@ function ForecastDetails() {
                 <div className="forecast">
                     <img className="forecastIcon" src={day.icon} alt="" />
                 </div>
-                <div className="temp">
+                <div className="forecastTemperature">
                     {temperatureUnit === "Celcius" ? (
                     <p>{day.temp}°</p>
                     ) : (
