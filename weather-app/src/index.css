@@ -175,6 +175,16 @@ body{
   @apply font-normal text-2xl m-6
 }
 
+ #safetyInfoBox
+{
+  outline: 4px solid #111A36;
+}
+
+#darkTheme #safetyInfoBox
+{
+  outline: 4px solid rgba(178, 203, 221, 1);
+}
+
 /* button styling */
 .button{
   @apply flex flex-col mr-14 ml-14 mt-5 mb-5 font-Fredoka 
