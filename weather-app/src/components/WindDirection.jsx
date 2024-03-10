@@ -1,14 +1,11 @@
 import React from 'react';
+import WindDirectionSVG from './WindDirectionSVG';
 
 function WindDirection({direction}) {
 
   return (
     <div>
-        <img className = "windDirectionIcon" src="./src/assets/windDirection.svg" alt="" 
-        style={{
-            transform: `rotate(${direction}deg)`, }}
-        />
-        <p className="windDirectionText">{direction}°</p>
+        <WindDirectionSVG direction={direction}/>
     </div>
   )
 
