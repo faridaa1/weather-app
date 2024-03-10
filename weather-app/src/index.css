@@ -96,21 +96,21 @@ body{
 }
 
 /* scroll bar styling */
-.hourly-weather-container::-webkit-scrollbar, .hourlyWeather::-webkit-scrollbar {
+.hourly-weather-container::-webkit-scrollbar, .hourlyWeather::-webkit-scrollbar, .pinned-locations::-webkit-scrollbar{
   @apply w-1.5 h-1.5 bg-transparent
 }
 
 
-.hourly-weather-container::-webkit-scrollbar-track, .hourlyWeather::-webkit-scrollbar-track {
+.hourly-weather-container::-webkit-scrollbar-track, .hourlyWeather::-webkit-scrollbar-track, .pinned-locations::-webkit-scrollbar-track{
   @apply bg-transparent
 }
 
-.hourly-weather-container::-webkit-scrollbar-thumb {
+.hourly-weather-container::-webkit-scrollbar-thumb, .pinned-locations::-webkit-scrollbar-thumb, .hourlyWeather::-webkit-scrollbar-thumb{
   @apply bg-gray rounded
 
 }
 
-.hourly-weather-container::-webkit-scrollbar-thumb:hover, .hourlyWeather::-webkit-scrollbar-thumb:hover {
+.hourly-weather-container::-webkit-scrollbar-thumb:hover, .hourlyWeather::-webkit-scrollbar-thumb:hover, .pinned-locations::-webkit-scrollbar-thumb:hover {
   @apply bg-lightgray
 }
 
@@ -119,16 +119,16 @@ body{
   border-radius: 10px;
 }
 
-.hourlyWeather::-webkit-scrollbar-thumb:hover {
+.hourlyWeather::-webkit-scrollbar-thumb:hover{
   background-color: #101935;
 }
 
-#darkTheme .hourlyWeather::-webkit-scrollbar-thumb {
+#darkTheme .hourlyWeather::-webkit-scrollbar-thumb{
   background-color: rgb(192, 195, 197);
 
 }
 
-#darkTheme .hourlyWeather::-webkit-scrollbar-thumb:hover {
+#darkTheme .hourlyWeather::-webkit-scrollbar-thumb:hover{
   background-color: #CCE2F0;
 }
 
@@ -236,13 +236,10 @@ body{
 }
 
 /* Location page styling */
-
-
 .location-weather{
   @apply font-Fredoka flex flex-col justify-center items-center pt-6 pb-1 mt-2
 }
 
-/* Main weather and more weather*/
 .location-weather-location-date{
   @apply flex flex-col items-center 
 }
@@ -281,7 +278,7 @@ body{
 
 .location-search
 {
-  @apply text-darkerblue
+  @apply text-darkerblue 
 }
 
 .pin-button{
@@ -289,11 +286,15 @@ body{
 }
 
 .pin-button-text{
-  @apply font-medium ml-1 
+  @apply font-bold ml-1 text-sm
 }
 
 .pinned-locations{
-  @apply mt-6 flex flex-col 
+  @apply flex flex-col w-4/6  whitespace-nowrap overflow-y-auto px-2 h-96 my-10 pt-10
+}
+
+.pinned-locations{
+  padding: 0px 60px;
 }
 
 .location-searchbar{
@@ -309,12 +310,42 @@ body{
 }
 
 .location-page{
-  @apply flex flex-col items-center max-h-dvh min-h-dvh
+  @apply flex flex-col items-center max-h-dvh min-h-dvh 
 }
 
 .location-search-button{
   @apply bg-bluegray text-white rounded-2xl m-1
 }
+
+.location-weather-box{
+  @apply flex flex-row justify-between font-Fredoka my-4 rounded-lg items-center shadow-custom p-3
+}
+
+.location-weather-loc-info{
+  @apply flex flex-col self-end 
+}
+
+.location-weather-info{
+  @apply flex flex-col text-right
+
+}
+
+.location-weather-item-temp{
+  @apply text-3xl font-medium
+}
+
+.location-weather-item-text{
+  @apply text-base font-medium
+}
+
+.location-weather-city{
+  @apply text-2xl font-medium
+}
+
+.location-weather-item-country{
+  @apply text-xl font-normal
+}
+
 
 #darkTheme .location-search-button
 {
@@ -329,16 +360,6 @@ body{
 {
   filter: invert(79%) sepia(3%) saturate(4562%) hue-rotate(191deg) brightness(119%) contrast(88%);
 }
-
-/* Rectangle 4004 */
-/* 
-position: absolute;
-width: 64px;
-height: 39px;
-
-background: #B2CBDD;
-box-shadow: 0px 4px 60px rgba(0, 0, 0, 0.05);
-border-radius: 20px; */
 
 /* More Weather Page */
 .moreWeatherHeading

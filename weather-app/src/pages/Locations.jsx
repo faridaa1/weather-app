@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
-import LocationMainWeather from '../components/LocationMainWeather'
+import LocationWeather from '../components/LocationWeather'
 import PinButton from '../components/PinButton'
+import LocationMainWeather from '../components/LocationMainWeather'
 
 // let nextLocationID = 0
 
 function Locations() {
   const [currentWeather, setCurrentWeather] = useState(0)
-  const [location, setLocation] = useState("London")
+  const [location, setLocation] = useState(localStorage.getItem('location') || 'London') //default location is 'London
   const [pinnedLocations, setPinnedLocations] = useState([])
 
   const baseURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
@@ -97,7 +98,7 @@ function Locations() {
         <ul className='pinned-locations'>
           {pinnedLocations.map((item)=>(
             <li className='pinned-locations-item' key={item.id}>
-              {item.name}
+              <LocationWeather location={item.name}/>
             </li>
           ))}
         </ul>
