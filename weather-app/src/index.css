@@ -646,13 +646,19 @@ body{
   font-size: 24px;
 }
 
-.forecastWindSpeed img, .forecastPrecipitation img, .forecastHumidity img
+.forecastWindSpeed img, .forecastPrecipitation img, .forecastHumidity img, .forecastSun img
 {
-  height: 30px;
+  height: 47px;
   width: auto;
+  margin-bottom: 9px;
 }
 
-.forecastWindSpeed, .forecastPrecipitation, .forecastHumidity
+.forecastSun img
+{
+  object-fit: cover;
+}
+
+.forecastWindSpeed, .forecastPrecipitation, .forecastHumidity, .forecastSun
 {
   display: flex;
   flex-direction: column;
@@ -666,6 +672,15 @@ body{
   font-size: 24px;
   width: 40px;
   text-align: center;
+}
+
+.forecastSun {
+  margin-right: 10px;
+}
+
+#forecastSunrise
+{
+  margin-right: 10px;
 }
 
 /* scroll bar styling */

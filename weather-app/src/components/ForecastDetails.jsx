@@ -42,36 +42,44 @@ function ForecastDetails() {
               <div className="forecastWeekday">
                 {formattedDate}
               </div>
-               <div className="forecastWindSpeed">
-               <img src="../src/assets/forecastIcons/windspeed.svg" alt="Wind Speed" />
-                    {windSpeedUnit == "km/h" ? (
-                    <p>{day.windspeed} km/h</p>
-                    ) : (
-                        <p>{(day.windspeed * 0.621371).toFixed(1)} mph</p>
-                    )}
-                </div>
-                <div className="forecastPrecipitation">
-                  <img src="../src/assets/forecastIcons/precipitation.svg" alt="Precipitation" />
-                    { precipitationUnit == "mm" ? (
-                    <p>{day.precip} mm</p>
-                    ) : (
-                    <p>{(day.precip/25.4).toFixed(1)} in</p>
-                    )}
-                </div>
-                <div className="forecastHumidity">
-                  <img src="../src/assets/forecastIcons/humidity.svg" alt="Humidity" />
-                  <p>{day.humidity}%</p>
-                </div>
-                <div className="forecast">
-                    <img className="forecastIcon" src={getIconPath(day.icon)} alt="" />
-                </div>
-                <div className="forecastTemperature">
-                    {temperatureUnit === "Celcius" ? (
-                    <p>{day.temp}°</p>
-                    ) : (
-                    <p>{((day.temp * 1.8) + 32).toFixed(1)}°</p>
-                    )}
-                </div>
+              <div className="forecastSun">
+                <img src="/src/assets/sunrise.svg" alt="" />
+                {day.sunrise.slice(0,5)}
+              </div>
+              <div id = "forecastSunrise" className="forecastSun">
+                <img src="/src/assets/sunset.svg" alt="" />
+                {day.sunset.slice(0,5)}
+              </div>
+              <div className="forecastWindSpeed">
+              <img src="../src/assets/forecastIcons/windspeed.svg" alt="Wind Speed" />
+                  {windSpeedUnit == "km/h" ? (
+                  <p>{day.windspeed} km/h</p>
+                  ) : (
+                      <p>{(day.windspeed * 0.621371).toFixed(1)} mph</p>
+                  )}
+              </div>
+              <div className="forecastPrecipitation">
+                <img src="../src/assets/forecastIcons/precipitation.svg" alt="Precipitation" />
+                  { precipitationUnit == "mm" ? (
+                  <p>{day.precip} mm</p>
+                  ) : (
+                  <p>{(day.precip/25.4).toFixed(1)} in</p>
+                  )}
+              </div>
+              <div className="forecastHumidity">
+                <img src="../src/assets/forecastIcons/humidity.svg" alt="Humidity" />
+                <p>{day.humidity}%</p>
+              </div>
+              <div className="forecast">
+                  <img className="forecastIcon" src={getIconPath(day.icon)} alt="" />
+              </div>
+              <div className="forecastTemperature">
+                  {temperatureUnit === "Celcius" ? (
+                  <p>{day.temp}°</p>
+                  ) : (
+                  <p>{((day.temp * 1.8) + 32).toFixed(1)}°</p>
+                  )}
+              </div>
         </div>
         );});
 
