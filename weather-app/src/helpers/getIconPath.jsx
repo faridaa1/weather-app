@@ -6,6 +6,7 @@ const IconPaths = new Map([
   ['Overcast','../src/assets/weatherIcons/slightly_cloudy.svg'],
   ['Mist','../src/assets/weatherIcons/slightly_cloudy.svg'],
   ['Patchy rain possible','../src/assets/weatherIcons/slightly_cloudy.svg'],
+  ['Patchy rain nearby','../src/assets/weatherIcons/slightly_cloudy.svg'],
   ['Patchy snow possible','../src/assets/weatherIcons/slightly_cloudy.svg'],
   ['Patchy sleet possible','../src/assets/weatherIcons/slightly_cloudy.svg'],
   ['Patchy freezing drizzle possible','../src/assets/weatherIcons/slightly_cloudy.svg'],

@@ -1,5 +1,4 @@
 import StatusBar from "./StatusBar"
-import WindDirection from "./WindDirection"
 import { Link } from "react-router-dom";
 
 
@@ -18,9 +17,6 @@ function WindInfo({weatherData}) {
           ) : (
           <p className="info-box-value">{weatherData?.current?.wind_mph}mph</p>
           )}
-        </div>
-        <div className="windDirectionContainer">
-            {<WindDirection direction={weatherData?.current?.wind_degree}/>} 
         </div>
       </div>
       <StatusBar value={windSpeedUnit == "km/h" ? (weatherData?.current?.wind_kph) : (weatherData?.current?.wind_mph) } maxValue={windSpeedUnit == "km/h" ? (93) : (58)} />
