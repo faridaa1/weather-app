@@ -2,27 +2,7 @@ import { useState, useEffect, useContext } from "react"
 import axios from "axios"
 import getIconPath from '../helpers/getIconPath'
 
-function ForecastDetails() {
-    const [weatherData, setWeatherData] = useState()
-    const location = sessionStorage.getItem('location')
-    const [latitude, longitude] = location.split(',');
-    // const baseURL = 'https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/london?unitGroup=us&key=UNCZW366LC78U9FRJG55E2H6Q&contentType=json'
-
-    const baseURL = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${latitude},${longitude}?unitGroup=uk&key=UNCZW366LC78U9FRJG55E2H6Q&contentType=json`;
-
-    async function getWeather(location)  {
-      try {
-        const res = await axios.get(baseURL)
-        setWeatherData(res.data)
-        console.log(res.data)
-      }catch(error) {
-        console.error(error)
-      }
-    }
-
-    useEffect(() => {getWeather(location)},[location]) 
-
-    
+function ForecastDetails({weatherData}) {
     let temperatureUnit = localStorage.getItem("Temperature");
     let windSpeedUnit = localStorage.getItem("Wind Speed");
     let precipitationUnit = localStorage.getItem("Precipitation");

@@ -1,7 +1,7 @@
 import getIconPath from '../helpers/getIconPath'
 import '../index.css'
 
-function MainWeather({weatherData}) {
+function MainWeather({weatherData, AQIData}) {
   
   let date = new Date(weatherData?.location?.localtime)
   
@@ -30,6 +30,11 @@ function MainWeather({weatherData}) {
           <p className='main-weather-feelslike'>Feels like {weatherData?.current?.feelslike_f}°</p>)}
           <p>Sunrise: {weatherData?.forecast?.forecastday[0]?.astro?.sunrise}</p>
           <p>Sunset: {weatherData?.forecast?.forecastday[0]?.astro?.sunset}</p>
+          <p>UV: {weatherData?.current?.uv}</p>
+          if (AQIData)
+          {
+            <p>AQI:{AQIData.currentConditions.aqieur}</p>
+          }
         </div>
         </div>
         
