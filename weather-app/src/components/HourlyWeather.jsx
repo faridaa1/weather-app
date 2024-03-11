@@ -45,11 +45,7 @@ function HourlyWeather({location}) {
             <p className="hourlyWeatherTime">{formattedTime}</p>
             <div className="hourlyWeatherBody">
               <div className="hourlyWeatherCondition">
-                  {getIconPath(hourlyWeather[hour].condition.text) !== "../src/assets/react.svg" ? (
-                    <img src={getIconPath(hourlyWeather[hour].condition.text)} alt="" /> 
-                    ) : (
-                    <img src={hourlyWeather[hour].condition.icon} alt="" /> 
-                    )}
+                  <img src={getIconPath(String(hourlyWeather[hour].condition.text).trim())} alt="" /> 
               </div>
               <div className="hourlyDescription">
                   {temperatureUnit === "Celcius" ? (
