@@ -17,7 +17,7 @@ function WindInfo({weatherData}) {
           <p className="info-box-value">{weatherData?.current?.wind_mph}mph</p>
           )}
         </div>
-      </div>
+
       <StatusBar value={windSpeedUnit == "km/h" ? (weatherData?.current?.wind_kph) : (weatherData?.current?.wind_mph) } maxValue={windSpeedUnit == "km/h" ? (93) : (58)} />
     </div>
     </Link>
