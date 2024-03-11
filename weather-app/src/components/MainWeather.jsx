@@ -28,8 +28,8 @@ function MainWeather({weatherData, AQIData}) {
           <p className='main-weather-feelslike'>Feels like {weatherData?.current?.feelslike_c}°</p>
           ) : (
           <p className='main-weather-feelslike'>Feels like {weatherData?.current?.feelslike_f}°</p>)}
-          <p>Sunrise: {weatherData?.forecast?.forecastday[0]?.astro?.sunrise}</p>
-          <p>Sunset: {weatherData?.forecast?.forecastday[0]?.astro?.sunset}</p>
+          <p>Sunrise: {weatherData?.forecast?.forecastday[0]?.astro?.sunrise.slice(0,5)}</p>
+          <p>Sunset: {weatherData?.forecast?.forecastday[0]?.astro?.sunset.slice(0,5)}</p>
           <p>UV: {weatherData?.current?.uv}</p>
           {AQIData && (<p>AQI:{AQIData.currentConditions.aqieur}</p> )}
         </div>
