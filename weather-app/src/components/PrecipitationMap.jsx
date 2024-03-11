@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import MapComponent from "./MapComponent";
 
-function PrecepitaionMap() {
+function PrecepitationMap() {
   const [searchParams] = useSearchParams();
   const [latitude] = useState(searchParams.get("latitude"));
   const [longitude] = useState(searchParams.get("longitude"));
@@ -10,14 +10,14 @@ function PrecepitaionMap() {
   console.log(latitude);
   console.log(longitude);
 
-  const precipitaion_URL =
+  const precipitation_URL =
     "https://tile.openweathermap.org/map/precipitation_new/0/0/0.png?appid=92d4e1d9e4593238ea606746ee60bf13";
 
   return (
     <>
-        <MapComponent url = {precipitaion_URL} />
+        <MapComponent url = {precipitation_URL} />
     </>
   );
 }
 
-export default PrecepitaionMap;
+export default PrecepitationMap;

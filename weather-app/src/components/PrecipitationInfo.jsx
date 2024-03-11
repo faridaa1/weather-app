@@ -7,7 +7,7 @@ function PrecipitationInfo({ weatherData }) {
   return (
     <>
       <Link
-        to={`/precipitaionmap?latitude=${weatherData?.location?.lat}&longitude=${weatherData?.location?.lon}`}
+        to={`/precipitationmap?latitude=${weatherData?.location?.lat}&longitude=${weatherData?.location?.lon}`}
       >
         <div className="info-box">
           <div className="info-box-text">
