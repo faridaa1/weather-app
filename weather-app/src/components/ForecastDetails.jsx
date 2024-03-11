@@ -1,5 +1,3 @@
-import { useState, useEffect, useContext } from "react"
-import axios from "axios"
 import getIconPath from '../helpers/getIconPath'
 
 function ForecastDetails({weatherData}) {
@@ -55,9 +53,17 @@ function ForecastDetails({weatherData}) {
               </div>
               <div className="forecastTemperature">
                   {temperatureUnit === "Celcius" ? (
+                  <div>
                   <p>{day.temp}°</p>
+                  <p className='forecastTemp'>H: {day.tempmax}°</p>
+                  <p className='forecastTemp'>L: {day.tempmin}°</p>
+                  </div>
                   ) : (
+                  <div>
                   <p>{((day.temp * 1.8) + 32).toFixed(1)}°</p>
+                  <p className='forecastTemp'>H: {((day.temp * 1.8) + 32).toFixed(1)}°</p>
+                  <p className='forecastTemp'>L: {((day.temp * 1.8) + 32).toFixed(1)}°</p>
+                  </div>
                   )}
               </div>
         </div>

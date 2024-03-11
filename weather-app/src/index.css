@@ -627,6 +627,7 @@ body{
   box-shadow: 0px 0px 60px 0px rgba(0, 0, 0, 0.06);
   align-items: center;
   margin-right: 7px;
+  white-space: nowrap;
 }
 
 #darkTheme .forecastItem img
@@ -672,6 +673,14 @@ body{
   font-size: 24px;
   width: 40px;
   text-align: center;
+  display: flex;
+  justify-content: center;
+  margin-left: 1rem;
+}
+
+.forecastTemp
+{
+  font-size: 1rem;
 }
 
 .forecastSun {
@@ -714,3 +723,4 @@ body{
 #darkTheme .forecastItems::-webkit-scrollbar-thumb:hover {
   background-color: #CCE2F0;
 }
+
