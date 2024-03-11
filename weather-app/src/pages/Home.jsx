@@ -66,7 +66,7 @@ function Home({AQIData}) {
             <WindInfo weatherData={ weatherData }/>
             <HumidityInfo weatherData={ weatherData }/>
             <PrecipitationInfo weatherData={ weatherData }/>
-            <SafetyInfo weatherData={ weatherData }/>
+            <SafetyInfo weatherData={ weatherData }  AQIData = { AQIData }/>
           </div>
       </div>
     )
