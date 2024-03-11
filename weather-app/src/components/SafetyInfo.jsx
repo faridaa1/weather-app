@@ -25,10 +25,10 @@ function SafetyInfo({weatherData, AQIData}) {
   let weatherCondition = hour.condition.text.toLowerCase()
     if (weatherCondition.includes('cloudy') || weatherCondition.includes('overcast') || weatherCondition.includes('fog') || weatherCondition.includes('mist')){
       message = 'Weather may cause visibility issues'
-      if (!allSafetyMessages.some((element) => element.props.children.includes(message)))
-      {
+      // if (!allSafetyMessages.some((element) => element.props.children.includes(message)))
+      // {
       allSafetyMessages.push(<li>{message}</li>)
-    }
+    // }
     }
     else if (weatherCondition.includes('sunny')){
       message = 'Wear light clothing & sunglasses'
