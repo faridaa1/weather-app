@@ -3,7 +3,7 @@ function SafetyMessages({safetyMessages}) {
   return (
     <>
     <div className="safetyMessagesBox">
-      Safety Messages:
+      <p className="safetyHeader">Safety Messages:</p>
       {safetyMessages}
     </div>
     </>
