@@ -31,10 +31,7 @@ function MainWeather({weatherData, AQIData}) {
           <p>Sunrise: {weatherData?.forecast?.forecastday[0]?.astro?.sunrise}</p>
           <p>Sunset: {weatherData?.forecast?.forecastday[0]?.astro?.sunset}</p>
           <p>UV: {weatherData?.current?.uv}</p>
-          if (AQIData)
-          {
-            <p>AQI:{AQIData.currentConditions.aqieur}</p>
-          }
+          {AQIData && (<p>AQI:{AQIData.currentConditions.aqieur}</p> )}
         </div>
         </div>
         
