@@ -17,7 +17,6 @@ function MainWeather({weatherData}) {
         <div className='main-weather-info-container'>
         <img className='main-weather-icon' src={getIconPath(weatherData?.current?.condition?.text)} alt=""/>
         <div className='main-weather-info'>
-
           {temperatureUnit === "Celcius" ? (
           <p className='main-weather-temp'>{weatherData?.current?.temp_c}°</p>
           ) : (
@@ -29,6 +28,8 @@ function MainWeather({weatherData}) {
           <p className='main-weather-feelslike'>Feels like {weatherData?.current?.feelslike_c}°</p>
           ) : (
           <p className='main-weather-feelslike'>Feels like {weatherData?.current?.feelslike_f}°</p>)}
+          <p>Sunrise: {weatherData?.forecast?.forecastday[0]?.astro?.sunrise}</p>
+          <p>Sunset: {weatherData?.forecast?.forecastday[0]?.astro?.sunset}</p>
         </div>
         </div>
         
