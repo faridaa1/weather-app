@@ -2,12 +2,15 @@ function SafetyMessages({safetyMessages}) {
 
   return (
     <>
-    <div id="safetyMessagesBox" className="info-box">
+    <div className="safetyMessagesBox">
+      Safety Messages:
       {safetyMessages}
     </div>
     </>
   )
 
 }
+
+
 
 export default SafetyMessages
