@@ -48,7 +48,24 @@ const IconPaths = new Map([
   ['Patchy light rain with thunder','../src/assets/weatherIcons/slightly_cloudy.svg'],
   ['Moderate or heavy rain with thunder','../src/assets/weatherIcons/slightly_cloudy.svg'],
   ['Patchy light snow with thunder','../src/assets/weatherIcons/slightly_cloudy.svg'],
-  ['Moderate or heavy snow with thunder','../src/assets/weatherIcons/slightly_cloudy.svg']
+  ['Moderate or heavy snow with thunder','../src/assets/weatherIcons/slightly_cloudy.svg'],
+  ['snow','../src/assets/weatherIcons/slightly_cloudy.svg'],
+  ['rain','../src/assets/weatherIcons/slightly_cloudy.svg'],   
+  ['fog','../src/assets/weatherIcons/slightly_cloudy.svg'],   
+  ['wind','../src/assets/weatherIcons/slightly_cloudy.svg'],   
+  ['cloudy','../src/assets/weatherIcons/slightly_cloudy.svg'],   
+  ['partly-cloudy-day','../src/assets/weatherIcons/slightly_cloudy.svg'],   
+  ['partly-cloudy-night','../src/assets/weatherIcons/slightly_cloudy.svg'],   
+  ['clear-day','../src/assets/weatherIcons/slightly_cloudy.svg'],
+  ['clear-night','../src/assets/weatherIcons/slightly_cloudy.svg'],   
+  ['snow','../src/assets/weatherIcons/slightly_cloudy.svg'],
+  ['snow-showers-day','../src/assets/weatherIcons/slightly_cloudy.svg'],   
+  ['snow-showers-night','../src/assets/weatherIcons/slightly_cloudy.svg'],
+  ['thunder-rain','../src/assets/weatherIcons/slightly_cloudy.svg'],
+  ['thunder-showers-day','../src/assets/weatherIcons/slightly_cloudy.svg'],
+  ['thunder-showers-night','../src/assets/weatherIcons/slightly_cloudy.svg'],
+  ['showers-day','../src/assets/weatherIcons/slightly_cloudy.svg'],
+  ['showers-night','../src/assets/weatherIcons/slightly_cloudy.svg']
 ])
 
 function getIconPath(text) {
