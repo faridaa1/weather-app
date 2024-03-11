@@ -8,6 +8,7 @@ import Settings from './pages/Settings'
 import Navbar from './components/Navbar'
 import WindSpeedMap from './components/WindSpeedMap'
 import { createContext, useState, useEffect } from 'react'
+import PrecepitaionMap from './components/PrecipitaionMap'
 
 export const ThemeContext = createContext(null);
 
@@ -35,6 +36,7 @@ function App() {
               {/* <Route index element={<Home />} /> */}
               <Route path="/" element={<Home />} />
               <Route path="/windspeedmap" element={<WindSpeedMap />} />
+              <Route path="/precipitaionmap" element={<PrecepitaionMap />}/>
               <Route path="/moreWeather" element={<MoreWeather />} />
               <Route path="/locations" element={<Locations />} />
               <Route path="/forecast" element={<Forecast />} />
