@@ -21,7 +21,7 @@ function SimpleHourlyWeather({weatherData}) {
       let date = new Date(hourlyWeatherCombined[i]?.time)
       hourlyWeatherList.push(<li className="hourly-weather-item" key={`hour-${i}`}>
         <div className="hourly-weather-item-container">
-          <img className="hourly-weather-item-icon" src={getIconPath(hourlyWeatherCombined[i]?.condition?.text)} alt=""/>
+          <img className="hourly-weather-item-icon" src={getIconPath(String(hourlyWeatherCombined[i]?.condition?.text).trim())} alt=""/>
           <div className="hourly-weather-item-text">
             {<p className="hourly-weather-item-hour">{`${date.getHours()}:00`}</p>}
             {<p className="hourly-weather-item-info">{hourlyWeatherCombined[i]?.condition?.text}</p>}
