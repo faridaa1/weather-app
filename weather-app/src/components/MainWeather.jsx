@@ -31,7 +31,10 @@ function MainWeather({weatherData, AQIData}) {
           <p>Sunrise: {weatherData?.forecast?.forecastday[0]?.astro?.sunrise.slice(0,5)}</p>
           <p>Sunset: {weatherData?.forecast?.forecastday[0]?.astro?.sunset.slice(0,5)}</p>
           <p>UV: {weatherData?.current?.uv}</p>
-          {AQIData && (<p>AQI:{AQIData.currentConditions.aqieur}</p> )}
+          {AQIData && (<p>AQI:{AQIData.currentConditions.aqieur}</p>)}
+          {AQIData && (<p>H:{AQIData.days[0].tempmax}</p>)}
+          {AQIData && (<p>L:{AQIData.days[0].tempmin}</p>)}
+
         </div>
         </div>
         
