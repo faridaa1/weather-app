@@ -15,7 +15,8 @@ export const ThemeContext = createContext(null);
 function App() {
 
   const [weatherData, setWeatherData] = useState()
-    const location = sessionStorage.getItem('location')
+    // const location = sessionStorage.getItem('location')
+    const location = '51.509865,-0.118092';
     const [latitude, longitude] = location.split(',');
 
     const baseURL = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${latitude},${longitude}?unitGroup=uk&key=UNCZW366LC78U9FRJG55E2H6Q&contentType=json&elements=%2Baqieur`;
