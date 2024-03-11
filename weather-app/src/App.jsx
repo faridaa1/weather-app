@@ -1,48 +1,51 @@
-import axios from 'axios';
-import {Routes, Route} from 'react-router-dom'
-import './App.css'
-import Home from './pages/Home'
-import MoreWeather from './pages/MoreWeather'
-import Locations from './pages/Locations'
-import Forecast from './pages/Forecast'
-import Settings from './pages/Settings'
-import Navbar from './components/Navbar'
-import WindSpeedMap from './components/WindSpeedMap'
-import { createContext, useState, useEffect } from 'react'
-import PrecepitationMap from './components/PrecipitationMap'
+import axios from "axios";
+import { Routes, Route } from "react-router-dom";
+import "./App.css";
+import Home from "./pages/Home";
+import MoreWeather from "./pages/MoreWeather";
+import Locations from "./pages/Locations";
+import Forecast from "./pages/Forecast";
+import Settings from "./pages/Settings";
+import Navbar from "./components/Navbar";
+import SimpleWeatherMap from "./components/SimpleWeatherMap";
+import WindSpeedMap from "./components/WindSpeedMap";
+import { createContext, useState, useEffect } from "react";
+import PrecepitationMap from "./components/PrecipitationMap";
 
 export const ThemeContext = createContext(null);
 
 function App() {
+  const [weatherData, setWeatherData] = useState();
+  // const location = sessionStorage.getItem('location')
+  const location = "51.509865,-0.118092";
+  const [latitude, longitude] = location.split(",");
 
-  const [weatherData, setWeatherData] = useState()
-    // const location = sessionStorage.getItem('location')
-    const location = '51.509865,-0.118092';
-    const [latitude, longitude] = location.split(',');
+  const baseURL = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${latitude},${longitude}?unitGroup=uk&key=UNCZW366LC78U9FRJG55E2H6Q&contentType=json&elements=%2Baqieur`;
 
-    const baseURL = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${latitude},${longitude}?unitGroup=uk&key=UNCZW366LC78U9FRJG55E2H6Q&contentType=json&elements=%2Baqieur`;
-
-    async function getWeather(location)  {
-      try {
-        const res = await axios.get(baseURL)
-        setWeatherData(res.data)
-        console.log(res.data)
-      }catch(error) {
-        console.error(error)
-      }
+  async function getWeather(location) {
+    try {
+      const res = await axios.get(baseURL);
+      setWeatherData(res.data);
+      console.log(res.data);
+    } catch (error) {
+      console.error(error);
     }
+  }
 
-    useEffect(() => {getWeather(location)},[location]) 
+  useEffect(() => {
+    getWeather(location);
+  }, [location]);
 
-  const [theme, setTheme] = useState("lightTheme")
+  const [theme, setTheme] = useState("lightTheme");
 
   const toggleTheme = () => {
-    setTheme((currentTheme) => (
-      currentTheme === "lightTheme" ? "darkTheme" : "lightTheme"))
+    setTheme((currentTheme) =>
+      currentTheme === "lightTheme" ? "darkTheme" : "lightTheme"
+    );
   };
 
   useEffect(() => {
-    const storedTheme = localStorage.getItem('theme');
+    const storedTheme = localStorage.getItem("theme");
     if (storedTheme) {
       setTheme(storedTheme);
     }
@@ -50,23 +53,27 @@ function App() {
 
   return (
     <>
-      <ThemeContext.Provider value = {{theme, toggleTheme}}>
-        <div id = {theme}>
-            <Routes>
-              {/* <Route index element={<Home />} /> */}
-              <Route path="/" element={<Home AQIData = {weatherData} />} />
-              <Route path="/windspeedmap" element={<WindSpeedMap />} />
-              <Route path="/precipitationmap" element={<PrecepitationMap />}/>
-              <Route path="/moreWeather" element={<MoreWeather />} />
-              <Route path="/locations" element={<Locations />} />
-              <Route path="/forecast" element={<Forecast weatherData = { weatherData }/>} />
-              <Route path="/settings" element={<Settings />} />
-            </Routes>
+      <ThemeContext.Provider value={{ theme, toggleTheme }}>
+        <div id={theme}>
+          <Routes>
+            {/* <Route index element={<Home />} /> */}
+            <Route path="/" element={<Home AQIData={weatherData} />} />
+            <Route path="/simpleweathermap" element={<SimpleWeatherMap />} />
+            <Route path="/windspeedmap" element={<WindSpeedMap />} />
+            <Route path="/precipitationmap" element={<PrecepitationMap />} />
+            <Route path="/moreWeather" element={<MoreWeather />} />
+            <Route path="/locations" element={<Locations />} />
+            <Route
+              path="/forecast"
+              element={<Forecast weatherData={weatherData} />}
+            />
+            <Route path="/settings" element={<Settings />} />
+          </Routes>
         </div>
-      <Navbar />
+        <Navbar />
       </ThemeContext.Provider>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
