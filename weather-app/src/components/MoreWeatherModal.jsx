@@ -25,11 +25,10 @@ function MoreWeatherModal({time, closeModalHour, hourlyWeather}) {
                     )}
                     
                     {windSpeedUnit == "km/h" ? (
-                    <p>Wind Speed: {hourlyWeather.wind_kph} km/h</p>
+                    <p>Wind Speed: {hourlyWeather.wind_kph} km/h ({hourlyWeather.wind_dir})</p>
                     ) : (
-                        <p>Wind Speed: {hourlyWeather.wind_mph} mph</p>
+                        <p>Wind Speed: {hourlyWeather.wind_mph} mph ({hourlyWeather.wind_dir})</p>
                     )}
-                    <p>Wind Direction: {hourlyWeather.wind_dir}</p>
 
                     { precipitationUnit == "mm" ? (
                     <p>Precipitation: {hourlyWeather.precip_mm} mm</p>
