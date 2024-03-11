@@ -1,3 +1,4 @@
+import axios from 'axios';
 import {Routes, Route} from 'react-router-dom'
 import './App.css'
 import Home from './pages/Home'
@@ -13,6 +14,25 @@ import PrecepitaionMap from './components/PrecipitaionMap'
 export const ThemeContext = createContext(null);
 
 function App() {
+
+  const [weatherData, setWeatherData] = useState()
+    // const location = sessionStorage.getItem('location')
+    const location = '51.509865,-0.118092';
+    const [latitude, longitude] = location.split(',');
+
+    const baseURL = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${latitude},${longitude}?unitGroup=uk&key=UNCZW366LC78U9FRJG55E2H6Q&contentType=json&elements=%2Baqieur`;
+
+    async function getWeather(location)  {
+      try {
+        const res = await axios.get(baseURL)
+        setWeatherData(res.data)
+        console.log(res.data)
+      }catch(error) {
+        console.error(error)
+      }
+    }
+
+    useEffect(() => {getWeather(location)},[location]) 
 
   const [theme, setTheme] = useState("lightTheme")
 
@@ -34,12 +54,12 @@ function App() {
         <div id = {theme}>
             <Routes>
               {/* <Route index element={<Home />} /> */}
-              <Route path="/" element={<Home />} />
+              <Route path="/" element={<Home AQIData = {weatherData} />} />
               <Route path="/windspeedmap" element={<WindSpeedMap />} />
               <Route path="/precipitaionmap" element={<PrecepitaionMap />}/>
               <Route path="/moreWeather" element={<MoreWeather />} />
               <Route path="/locations" element={<Locations />} />
-              <Route path="/forecast" element={<Forecast />} />
+              <Route path="/forecast" element={<Forecast weatherData = { weatherData }/>} />
               <Route path="/settings" element={<Settings />} />
             </Routes>
         </div>

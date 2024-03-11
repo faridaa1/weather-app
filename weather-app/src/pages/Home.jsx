@@ -10,7 +10,7 @@ import SafetyInfo from '../components/SafetyInfo';
 
 export const LocationContext = React.createContext();
 
-function Home() {
+function Home({AQIData}) {
 
     const [loc, setLoc] = useState(null)
     const [isLoading, setIsLoading] = useState(false)
@@ -20,7 +20,7 @@ function Home() {
   
     async function getWeather(location)  {
       try {
-        const res = await axios.get(baseURL, {params: {q:location, days:2, alert:'no'}})
+        const res = await axios.get(baseURL, {params: {q:location, days:2, alert:'no', aqi:'yes'}})
         setWeatherData(res.data)
         console.log(res.data)
       }catch(error) {
@@ -60,7 +60,7 @@ function Home() {
 
     return (
       <div className='home-page'>
-          {isLoading ? <p>Loading...</p> : <MainWeather weatherData={ weatherData } />}
+          {isLoading ? <p>Loading...</p> : <MainWeather weatherData={ weatherData } AQIData = { AQIData } />}
             <SimpleHourlyWeather weatherData={ weatherData }/>
           <div className='home-additional-info'>
             <WindInfo weatherData={ weatherData }/>

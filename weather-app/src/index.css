@@ -627,6 +627,7 @@ body{
   box-shadow: 0px 0px 60px 0px rgba(0, 0, 0, 0.06);
   align-items: center;
   margin-right: 7px;
+  white-space: nowrap;
 }
 
 #darkTheme .forecastItem img
@@ -646,13 +647,19 @@ body{
   font-size: 24px;
 }
 
-.forecastWindSpeed img, .forecastPrecipitation img, .forecastHumidity img
+.forecastWindSpeed img, .forecastPrecipitation img, .forecastHumidity img, .forecastSun img
 {
-  height: 30px;
+  height: 47px;
   width: auto;
+  margin-bottom: 9px;
 }
 
-.forecastWindSpeed, .forecastPrecipitation, .forecastHumidity
+.forecastSun img
+{
+  object-fit: cover;
+}
+
+.forecastWindSpeed, .forecastPrecipitation, .forecastHumidity, .forecastSun
 {
   display: flex;
   flex-direction: column;
@@ -666,6 +673,23 @@ body{
   font-size: 24px;
   width: 40px;
   text-align: center;
+  display: flex;
+  justify-content: center;
+  margin-left: 1rem;
+}
+
+.forecastTemp
+{
+  font-size: 1rem;
+}
+
+.forecastSun {
+  margin-right: 10px;
+}
+
+#forecastSunrise
+{
+  margin-right: 10px;
 }
 
 /* scroll bar styling */
@@ -700,50 +724,3 @@ body{
   background-color: #CCE2F0;
 }
 
-.wind-container
-{
-  display: flex;
-  align-items: center;
-}
-
-#wind-info {
-  margin-right: 40px;
-}
-
-.windDirectionIcon
-{
-  filter: invert(9%) sepia(13%) saturate(5385%) hue-rotate(200deg) brightness(91%) contrast(98%);
-  width: 40px;
-}
-
-.wind-container .windDirectionText
-{
-  position: relative;
-  top: -35px;
-  left: 2px;
-  font-weight: 500;
-  color: #101935;
-}
-
-.wind-container .windDirectionContainer {
-  margin-top: 20px;
-  margin-right: 40px;
-}
-
-.modalWindDirection {
-  display: flex;
-  gap: 20px;
-}
-
-.modalWindDirection .windDirectionText{
-  position: relative;
-  top: -30px;
-  left: 1px;
-  font-weight: 500;
-  color: #101935;
-  font-size: xx-small;
-}
-
-.modalWindDirection .windDirectionIcon {
-  width: 20px;
-}

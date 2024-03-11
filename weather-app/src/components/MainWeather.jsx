@@ -1,7 +1,7 @@
 import getIconPath from '../helpers/getIconPath'
 import '../index.css'
 
-function MainWeather({weatherData}) {
+function MainWeather({weatherData, AQIData}) {
   
   let date = new Date(weatherData?.location?.localtime)
   
@@ -17,7 +17,6 @@ function MainWeather({weatherData}) {
         <div className='main-weather-info-container'>
         <img className='main-weather-icon' src={getIconPath(weatherData?.current?.condition?.text)} alt=""/>
         <div className='main-weather-info'>
-
           {temperatureUnit === "Celcius" ? (
           <p className='main-weather-temp'>{weatherData?.current?.temp_c}°</p>
           ) : (
@@ -29,6 +28,21 @@ function MainWeather({weatherData}) {
           <p className='main-weather-feelslike'>Feels like {weatherData?.current?.feelslike_c}°</p>
           ) : (
           <p className='main-weather-feelslike'>Feels like {weatherData?.current?.feelslike_f}°</p>)}
+          <p>Sunrise: {weatherData?.forecast?.forecastday[0]?.astro?.sunrise.slice(0,5)}</p>
+          <p>Sunset: {weatherData?.forecast?.forecastday[0]?.astro?.sunset.slice(0,5)}</p>
+          <p>UV: {weatherData?.current?.uv}</p>
+          {AQIData && (<p>AQI:{AQIData.currentConditions.aqieur}</p>)}
+          
+          {temperatureUnit === "Celcius" ? (
+            <div>
+          {AQIData && (<p>H:{AQIData.days[0].tempmax}°</p>)} 
+          {AQIData && (<p>L:{AQIData.days[0].tempmin}°</p>)}
+          </div>
+          ) : (
+            <div>
+            {AQIData && (<p>L:{((AQIData.days[0].tempmin * 1.8) + 32).toFixed(1)}°</p>)}
+            {AQIData && (<p>L:{((AQIData.days[0].tempmin * 1.8) + 32).toFixed(1)}°</p>)}
+            </div>)}
         </div>
         </div>
         
