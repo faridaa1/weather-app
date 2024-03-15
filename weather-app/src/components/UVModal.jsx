@@ -25,23 +25,23 @@ function UVModal({weatherData,aqiData, open, onClose}) {
 
               <div className="modal-temp-info">
               <div className="modal-text-container">
-                <p className="modal-text-title">Highest: </p>
+                <p className="modal-text-title">Highest Temp: </p>
                 <p className="modal-text-value">{aqiData?.days[0]?.tempmax}°</p>
               </div>
               <div className="modal-text-container">
-                <p className="modal-text-title">Lowest: </p>
+                <p className="modal-text-title">Lowest Temp: </p>
                 <p className="modal-text-value">{aqiData?.days[0]?.tempmin}°</p>
               </div>
               </div>
             ) : (
               <div className="modal-temp-info">
               <div className="modal-text-container">
-                <p className="modal-text-title">Highest: </p>
+                <p className="modal-text-title">Highest Temp: </p>
                 <p className="modal-text-value">{aqiData?.days[0]?.tempmax * 1.8 + 32}°</p>
               </div>
 
               <div className="modal-text-container">
-                <p className="modal-text-title">Lowest: </p>
+                <p className="modal-text-title">Lowest Temp: </p>
                 <p className="modal-text-value">{aqiData?.days[0]?.tempmin * 1.8 + 32}°</p>
               </div>
               </div>

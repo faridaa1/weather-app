@@ -8,6 +8,7 @@ import PrecipitationInfo from '../components/PrecipitationInfo';
 import '../index.css'
 import SafetyInfo from '../components/SafetyInfo';
 import UVModal from '../components/UVModal.jsx';
+import AlertModal from '../components/AlertModal.jsx';
 
 export const LocationContext = React.createContext();
 
@@ -17,12 +18,13 @@ function Home({AQIData}) {
     const [isLoading, setIsLoading] = useState(false)
     const [weatherData, setWeatherData] = useState(null)
     const [openUVModal, setOpenUVModal] = useState(false)
+    const [openAlertModal, setOpenAlertModal] = useState(false)
 
     const baseURL = "https://api.weatherapi.com/v1/forecast.json?key=5f021a62c670420fac0160738241902&aqi=no"
   
     async function getWeather(location)  {
       try {
-        const res = await axios.get(baseURL, {params: {q:location, days:2, alert:'no', aqi:'yes'}})
+        const res = await axios.get(baseURL, {params: {q:location, days:2, alerts:'yes', aqi:'yes'}})
         setWeatherData(res.data)
         console.log(res.data)
       }catch(error) {
@@ -51,6 +53,10 @@ function Home({AQIData}) {
       setOpenUVModal(!openUVModal)
     }
 
+    function handleAlertButtonClick() {
+      setOpenAlertModal(!openAlertModal)
+    }
+
     useEffect(() => {
       getLocation();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -71,10 +77,11 @@ function Home({AQIData}) {
           <button onClick={handleUVButtonClick}>
             <img  className="uv-button-icon" src="../src/assets/buttonIcons/uv-info.svg" alt=""/>
           </button>
-          <button>
+          <button onClick={handleAlertButtonClick}>
             <img  className="warning-button-icon" src="../src/assets/buttonIcons/warning.svg" alt=""/>
           </button>
           <UVModal weatherData={weatherData} aqiData={AQIData} open={openUVModal} onClose={() => setOpenUVModal(false)}/>
+          <AlertModal weatherData={weatherData} aqiData={AQIData} open={openAlertModal} onClose={() => setOpenAlertModal(false)}/>
         </div>
         
 
