@@ -384,6 +384,37 @@ body{
   filter: invert(79%) sepia(3%) saturate(4562%) hue-rotate(191deg) brightness(119%) contrast(88%);
 }
 
+.home-page-top{
+  @apply relative w-9/12
+}
+
+
+.uv-button-icon{
+  @apply absolute right-7 top-10
+}
+
+.warning-button-icon{
+  @apply absolute right-7 top-24
+}
+
+.uv-modal-container{
+  @apply justify-center bg-lightblue rounded-3xl p-5 w-3/5 h-3/6 border-darkerblue border-4 
+}
+
+.uv-modal-text-container{
+  @apply flex flex-col items-center justify-center my-5
+
+}
+
+.uv-modal-overlay{
+  @apply fixed flex top-0 left-0 w-full h-full bg-black bg-opacity-30 z-10 m-auto items-center justify-center
+
+}
+
+.closeButton {
+  @apply text-right right-0 
+}
+
 /* More Weather Page */
 .moreWeatherHeading
 {

@@ -7,6 +7,7 @@ import HumidityInfo from '../components/HumidityInfo';
 import PrecipitationInfo from '../components/PrecipitationInfo';
 import '../index.css'
 import SafetyInfo from '../components/SafetyInfo';
+import UVModal from '../components/UVModal.jsx';
 
 export const LocationContext = React.createContext();
 
@@ -15,6 +16,7 @@ function Home({AQIData}) {
     const [loc, setLoc] = useState(null)
     const [isLoading, setIsLoading] = useState(false)
     const [weatherData, setWeatherData] = useState(null)
+    const [openUVModal, setOpenUVModal] = useState(false)
 
     const baseURL = "https://api.weatherapi.com/v1/forecast.json?key=5f021a62c670420fac0160738241902&aqi=no"
   
@@ -45,6 +47,10 @@ function Home({AQIData}) {
       navigator.geolocation.getCurrentPosition(onLocationSucess,noLocationError)
     }
 
+    function handleUVButtonClick() {
+      setOpenUVModal(!openUVModal)
+    }
+
     useEffect(() => {
       getLocation();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -60,7 +66,18 @@ function Home({AQIData}) {
 
     return (
       <div className='home-page'>
-          {isLoading ? <p>Loading...</p> : <MainWeather weatherData={ weatherData } AQIData = { AQIData } />}
+        <div className='home-page-top'>
+          {isLoading ? <p>Loading...</p> : <MainWeather className='home-page-top-weather' weatherData={ weatherData } AQIData = { AQIData } />}
+          <button onClick={handleUVButtonClick}>
+            <img  className="uv-button-icon" src="../src/assets/buttonIcons/uv-info.svg" alt=""/>
+          </button>
+          <button>
+            <img  className="warning-button-icon" src="../src/assets/buttonIcons/warning.svg" alt=""/>
+          </button>
+          <UVModal weatherData={weatherData} aqiData={AQIData} open={openUVModal} onClose={() => setOpenUVModal(false)}/>
+        </div>
+        
+
             <SimpleHourlyWeather weatherData={ weatherData }/>
           <div className='home-additional-info'>
             <WindInfo weatherData={ weatherData }/>
