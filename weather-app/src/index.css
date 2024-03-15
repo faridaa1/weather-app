@@ -309,12 +309,12 @@ body{
 }
 
 .pinned-locations{
-  @apply flex flex-col w-4/6  whitespace-nowrap overflow-y-auto px-2 h-96 my-10 pt-10
+  @apply flex flex-col w-4/6  whitespace-nowrap overflow-y-auto px-2 h-96 my-10
 }
 
-.pinned-locations{
+/* .pinned-locations{
   padding: 0px 60px;
-}
+} */
 
 .location-searchbar{
   @apply shadow-searchbar rounded-3xl h-12 border-none flex-grow  font-Fredoka text-lg p-3
@@ -337,7 +337,7 @@ body{
 }
 
 .location-weather-box{
-  @apply flex flex-row justify-between font-Fredoka my-4 rounded-lg items-center shadow-custom p-3
+  @apply flex flex-row justify-between font-Fredoka my-4 rounded-lg items-center p-3 bg-boxColour
 }
 
 #darkTheme .location-weather-box{
@@ -402,7 +402,7 @@ body{
 }
 
 .uv-modal-text-container{
-  @apply flex flex-col items-center justify-center my-5
+  @apply flex flex-row items-center justify-evenly my-5
 
 }
 
@@ -414,6 +414,28 @@ body{
 .closeButton {
   @apply text-right right-0 
 }
+
+.modal-text-container{
+  @apply flex flex-col items-center justify-center font-Fredoka my-10
+}
+
+.modal-text-title{
+  @apply text-3xl font-medium
+}
+
+.modal-text-value{
+  @apply text-3xl font-normal my-2
+}
+
+.modal-temp-info{
+  @apply flex flex-col items-center justify-center
+}
+
+.modal-uv-air-info{
+  @apply flex flex-col items-center justify-center 
+
+}
+
 
 /* More Weather Page */
 .moreWeatherHeading
@@ -442,14 +464,16 @@ body{
   padding-left: 20px;
   margin-left: 20px;
   margin-right: 20px;
+  padding-top: 10px;
+  padding-bottom: 15px;
 }
 
 .hourlyWeatherItem
 {
   padding: 4%;
   border-radius: 10px;
-  background-color: #B2CBDD;
-  box-shadow: 0px 0px 60px 0px rgba(0, 0, 0, 0.09);
+  background-color: #E4F4FF;
+
   font-weight: 500;
   margin-right: 70px;
   font-size:x-large;

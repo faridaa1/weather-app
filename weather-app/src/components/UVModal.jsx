@@ -7,22 +7,43 @@ function UVModal({weatherData,aqiData, open, onClose}) {
 
           <p onClick={onClose} className="closeButton">X</p>
           <div className="uv-modal-text-container">
-            <p>UV Radiation: {weatherData?.current?.uv}</p>
-            {aqiData && <p>Air Quality:{aqiData.currentConditions.aqieur}</p>}
+            <div className="modal-uv-air-info"> 
+
+            
+            <div className="modal-text-container">
+                <p className="modal-text-title">UV Radiation:</p>
+                <p className="modal-text-value">{weatherData?.current?.uv}</p>
+              </div>
+              <div className="modal-text-container">
+                <p className="modal-text-title">Air Quality:</p>
+                <p className="modal-text-value">{aqiData?.currentConditions?.aqieur}</p>
+              </div>
+            </div>
+
 
             {temperatureUnit === "Celcius" ? (
-              <div>
-                {aqiData && <p>Highest:{aqiData.days[0].tempmax}°</p>}
-                {aqiData && <p>Lowest:{aqiData.days[0].tempmin}°</p>}
+
+              <div className="modal-temp-info">
+              <div className="modal-text-container">
+                <p className="modal-text-title">Highest: </p>
+                <p className="modal-text-value">{aqiData?.days[0]?.tempmax}°</p>
+              </div>
+              <div className="modal-text-container">
+                <p className="modal-text-title">Lowest: </p>
+                <p className="modal-text-value">{aqiData?.days[0]?.tempmin}°</p>
+              </div>
               </div>
             ) : (
-              <div>
-                {aqiData && (
-                  <p>Highest:{(aqiData.days[0].tempmax * 1.8 + 32).toFixed(1)}°</p>
-                )}
-                {aqiData && (
-                  <p>Lowest:{(aqiData.days[0].tempmin * 1.8 + 32).toFixed(1)}°</p>
-                )}
+              <div className="modal-temp-info">
+              <div className="modal-text-container">
+                <p className="modal-text-title">Highest: </p>
+                <p className="modal-text-value">{aqiData?.days[0]?.tempmax * 1.8 + 32}°</p>
+              </div>
+
+              <div className="modal-text-container">
+                <p className="modal-text-title">Lowest: </p>
+                <p className="modal-text-value">{aqiData?.days[0]?.tempmin * 1.8 + 32}°</p>
+              </div>
               </div>
             )}
           </div>

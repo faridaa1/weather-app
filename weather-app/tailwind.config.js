@@ -14,7 +14,8 @@ export default {
         lightblue2 : '#B2CBDD',
         gray: '#a8a8a82f',
         lightgray: '#adadad63',
-        bluegray: '#B2CBDD'
+        bluegray: '#B2CBDD',
+        boxColour: '#f0f9ff',
       },
       fontFamily: {
         'Fredoka': ['Fredoka', 'sans-serif']
