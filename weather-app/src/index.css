@@ -451,11 +451,11 @@ body{
 }
 
 .uv-modal-container{
-  @apply justify-center bg-lightblue rounded-3xl p-5 w-3/5 h-3/6 border-darkerblue border-4 
+  @apply font-Fredoka justify-center bg-lightblue rounded-3xl p-5 w-3/5 h-3/6 border-darkerblue border-4 
 }
 
 .alert-modal-container{
-  @apply justify-center bg-lightblue rounded-3xl p-5 w-3/5 h-3/6 border-darkerblue border-4 
+  @apply font-Fredoka justify-center bg-lightblue rounded-3xl p-5 w-3/5 h-3/6 border-darkerblue border-4 
 }
 
 .uv-modal-text-container{
@@ -473,11 +473,21 @@ body{
 }
 
 .closeButton {
-  @apply text-right right-0 
+  font-size: 2rem;
+  text-align: right;
+  margin-left: auto;
+}
+
+.closeButton:hover {
+  color: #101935aa;
 }
 
 .modal-text-container{
   @apply flex flex-col items-center justify-center font-Fredoka my-10
+}
+
+.modal-text-container {
+  margin-top: 1rem;
 }
 
 .modal-text-title{
