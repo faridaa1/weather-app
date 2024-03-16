@@ -17,7 +17,7 @@ function SafetyInfo({weatherData, AQIData}) {
   {let UV = weatherData.current.uv
     if (UV > 3)
     {
-      allSafetyMessages.push(<p>Wear sun protection</p>)
+      allSafetyMessages.push(<li>Wear sun protection</li>)
     }
     let weatherConditionArray = weatherData.forecast.forecastday[0].hour;
 
@@ -25,10 +25,9 @@ function SafetyInfo({weatherData, AQIData}) {
   let weatherCondition = hour.condition.text.toLowerCase()
     if (weatherCondition.includes('cloudy') || weatherCondition.includes('overcast') || weatherCondition.includes('fog') || weatherCondition.includes('mist')){
       message = 'Weather may cause visibility issues'
-      // if (!allSafetyMessages.some((element) => element.props.children.includes(message)))
-      // {
-      allSafetyMessages.push(<li>{message}</li>)
-    // }
+      if (!allSafetyMessages.some((element) => element.props.children.includes(message)))
+      {
+      allSafetyMessages.push(<li>{message}</li>) }
     }
     else if (weatherCondition.includes('sunny')){
       message = 'Wear light clothing & sunglasses'
@@ -109,7 +108,7 @@ else
       <button className="info-box-details" onClick={handleClick}>
         {safetyMessage}
         </button>
-        {allSafetyMessages.length > 1 && showSafetyMessages && <SafetyMessages safetyMessages={allSafetyMessages}/>}
+        {allSafetyMessages.length > 1 && showSafetyMessages && <SafetyMessages safetyMessages={allSafetyMessages} handleClick={handleClick}/>}
         </>)}
     </div>
     </>
