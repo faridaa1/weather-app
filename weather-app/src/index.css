@@ -197,8 +197,13 @@ body{
 }
 
 .safetyMessagesContent {
-    @apply justify-center fixed bg-lightblue rounded-3xl p-5 w-3/5 h-3/6 border-darkerblue border-4  
+    @apply justify-center fixed bg-lightblue rounded-3xl p-5 border-darkerblue border-4  
 }
+
+.safetyMessagesContent {
+  max-height: 25rem;
+}
+
 
 .safetyMessagesBox{
   @apply fixed flex top-0 left-0 w-full h-full bg-black bg-opacity-30 z-10 m-auto items-center justify-center
@@ -207,7 +212,6 @@ body{
 .safetyMessagesContent {
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
 }
 
 .safetyMessages {
@@ -219,7 +223,6 @@ body{
 .safetyMessages::-webkit-scrollbar {
   @apply w-1.5 h-1.5 bg-transparent
 }
-
 
 .safetyMessages::-webkit-scrollbar-track{
   @apply bg-transparent
@@ -254,6 +257,7 @@ body{
   font-weight: 500;
   margin-bottom: 1rem;
   display: flex;
+  justify-self: flex-start;
 }
 
 .safetyMessagesHeading {
