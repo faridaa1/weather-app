@@ -31,7 +31,7 @@ function MoreWeatherHeading({location}) {
       <>
         <div className = 'moreWeatherHeading'>
           <div>
-            <img className = 'moreWeatherIcon' src={getIconPath(weatherData?.current?.condition?.text)} alt="" />
+            <img className = 'moreWeatherIcon' src={getIconPath(weatherData?.current?.condition?.text.toLowerCase().trim())} alt="" />
             </div>
           <div>
             {temperatureUnit === "Celcius" ? (

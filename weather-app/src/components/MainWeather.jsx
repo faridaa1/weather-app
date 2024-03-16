@@ -25,7 +25,7 @@ function MainWeather({ weatherData, AQIData }) {
           <div className="main-weather-info-container">
             <img
               className="main-weather-icon"
-              src={getIconPath(weatherData?.current?.condition?.text)}
+              src={getIconPath(weatherData?.current?.condition?.text.toLowerCase().trim())}
               alt=""
             />
             <div className="main-weather-info">
