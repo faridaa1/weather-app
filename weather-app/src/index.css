@@ -200,6 +200,11 @@ body{
     @apply justify-center fixed bg-lightblue rounded-3xl p-5 border-darkerblue border-4  
 }
 
+#darkTheme .safetyMessagesContent {
+  background: #111A36;
+  border-color: #CCE2F0;
+}
+
 .safetyMessagesContent {
   max-height: 25rem;
 }
@@ -207,6 +212,11 @@ body{
 
 .safetyMessagesBox{
   @apply fixed flex top-0 left-0 w-full h-full bg-black bg-opacity-30 z-10 m-auto items-center justify-center
+}
+
+#darkTheme .safetyMessagesBox{
+  background: rgba(255, 255, 255, 0.3);
+
 }
 
 .safetyMessagesContent {
@@ -266,6 +276,10 @@ body{
 
 .safetyMessagesCloseButton:hover {
   color: #101935aa;
+}
+
+#darkTheme .safetyMessagesCloseButton:hover {
+  color: #8e9ea7;
 }
 
 /* button styling */
@@ -462,6 +476,16 @@ body{
   @apply font-Fredoka justify-center bg-lightblue rounded-3xl p-5 w-3/5 h-3/6 border-darkerblue border-4 
 }
 
+#darkTheme .uv-modal-container {
+  background: #111A36;
+  border-color: #CCE2F0;
+}
+
+#darkTheme .alert-modal-container {
+  background: #111A36;
+  border-color: #CCE2F0;
+}
+
 .uv-modal-text-container{
   @apply flex flex-row items-center justify-evenly my-5
 
@@ -476,6 +500,16 @@ body{
   @apply fixed flex top-0 left-0 w-full h-full bg-black bg-opacity-30 z-10 m-auto items-center justify-center
 }
 
+#darkTheme .uv-modal-overlay{
+  background: rgba(255, 255, 255, 0.3);
+
+}
+
+#darkTheme .alert-modal-overlay{
+  background: rgba(255, 255, 255, 0.3);
+
+}
+
 .closeButton {
   font-size: 2rem;
   text-align: right;
@@ -484,6 +518,10 @@ body{
 
 .closeButton:hover {
   color: #101935aa;
+}
+
+#darkTheme .closeButton:hover {
+  color: #8e9ea7;
 }
 
 .modal-text-container{
