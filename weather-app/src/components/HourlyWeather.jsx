@@ -45,7 +45,7 @@ function HourlyWeather({location}) {
             <p className="hourlyWeatherTime">{formattedTime}</p>
             <div className="hourlyWeatherBody">
               <div className="hourlyWeatherCondition">
-                  <img src={getIconPath(String(hourlyWeather[hour].condition.text).trim())} alt="" /> 
+                  <img src={getIconPath(String(hourlyWeather[hour].condition.text).toLowerCase().trim())} alt="" /> 
               </div>
               <div className="hourlyDescription">
                   {temperatureUnit === "Celcius" ? (

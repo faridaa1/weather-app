@@ -49,7 +49,7 @@ function ForecastDetails({weatherData}) {
                 <p>{day.humidity}%</p>
               </div>
               <div className="forecast">
-                  <img className="forecastIcon" src={getIconPath(day.icon)} alt="" />
+                  <img className="forecastIcon" src={getIconPath(day.icon).toLowerCase().trim()} alt="" />
               </div>
               <div className="forecastTemperature">
                   {temperatureUnit === "Celcius" ? (
