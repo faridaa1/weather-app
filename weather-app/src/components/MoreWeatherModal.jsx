@@ -16,7 +16,7 @@ function MoreWeatherModal({time, closeModalHour, hourlyWeather}) {
                 <button className = 'closeModal' onClick={() => closeModalHour(false)}>X</button>
             </div>
             <div className='modalBody'>
-                <img className = "weatherImage" src={getIconPath(hourlyWeather.condition.text)} alt="" />
+                <img className = "weatherImage" src={getIconPath(hourlyWeather.condition.text.toLowerCase().trim())} alt="" />
                 <div>
                     {temperatureUnit === "Celcius" ? (
                     <p>Temperature: {hourlyWeather.temp_c}°</p> 
