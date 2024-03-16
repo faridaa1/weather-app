@@ -15,7 +15,7 @@ function LocationMainWeather({weatherData}) {
           <p className='location-weather-country'>{weatherData?.location?.country}</p>
         </div>
         <div className='location-weather-info-container'>
-          <img className='location-weather-icon' src={getIconPath(weatherData?.current?.condition?.text)} alt=""/>
+          <img className='location-weather-icon' src={getIconPath(weatherData?.current?.condition?.text.toLowerCase().trim())} alt=""/>
           <div className='location-weather-info'>
 
             {temperatureUnit === "Celcius" ? (
