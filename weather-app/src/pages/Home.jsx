@@ -57,8 +57,16 @@ function Home({AQIData}) {
       setOpenAlertModal(!openAlertModal)
     }
 
+    function handleCurrentLocation() {
+      getLocation()
+    }
+
     useEffect(() => {
-      getLocation();
+      if (sessionStorage.getItem('location')) {
+        setLoc(sessionStorage.getItem('location'))
+      }else {
+        getLocation();}
+     
     // eslint-disable-next-line react-hooks/exhaustive-deps
     },[])
     
@@ -75,10 +83,13 @@ function Home({AQIData}) {
         <div className='home-page-top'>
           {isLoading ? <p>Loading...</p> : <MainWeather className='home-page-top-weather' weatherData={ weatherData } AQIData = { AQIData } />}
           <button onClick={handleUVButtonClick}>
-            <img  className="uv-button-icon" src="../src/assets/buttonIcons/uv-info.svg" alt=""/>
+            <img  className="uv-button-icon" src="../src/assets/buttonIcons/more-info.svg" alt=""/>
           </button>
           <button onClick={handleAlertButtonClick}>
             <img  className="warning-button-icon" src="../src/assets/buttonIcons/warning.svg" alt=""/>
+          </button>
+          <button onClick={handleCurrentLocation}>
+            <img  className="currentloc-button-icon" src="../src/assets/buttonIcons/current_loc.svg" alt=""/>
           </button>
           <UVModal weatherData={weatherData} aqiData={AQIData} open={openUVModal} onClose={() => setOpenUVModal(false)}/>
           <AlertModal weatherData={weatherData} aqiData={AQIData} open={openAlertModal} onClose={() => setOpenAlertModal(false)}/>

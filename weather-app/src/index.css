@@ -414,6 +414,11 @@ body{
   @apply absolute right-7 top-24
 }
 
+.currentloc-button-icon{
+  @apply absolute right-7 top-40
+}
+
+
 .uv-modal-container{
   @apply font-Fredoka justify-center bg-lightblue rounded-3xl p-5 w-3/5 h-3/6 border-darkerblue border-4 
 }

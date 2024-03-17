@@ -3,7 +3,7 @@ import axios from 'axios'
 import LocationWeather from '../components/LocationWeather'
 import PinButton from '../components/PinButton'
 import LocationMainWeather from '../components/LocationMainWeather'
-
+import { Link } from "react-router-dom"
 // let nextLocationID = 0
 
 function Locations() {
@@ -71,6 +71,13 @@ function Locations() {
     return false
   }
 
+  //changes the location to the pinned location
+  function changeLocation(location){
+    console.log("changing location")
+    setLocation(location)
+    sessionStorage.setItem('location', location)
+  }
+
   //ensures that localStorage is updated with the latest update of pinned locations array
   useEffect(() => {
     if (pinnedLocations.length > 0) {
@@ -92,14 +99,17 @@ function Locations() {
         <p>{currentWeather?.current?.condition?.text}</p>
         <p>{currentWeather?.current?.temp_c}°</p>
         <img src={`https:${currentWeather?.current?.condition?.icon}`} alt="" /> */}
-        <button onClick={()=>handlePinLocation()}>
+        <button onClick={handlePinLocation}>
           <PinButton iconPath="../src/assets/buttonIcons/pin-dark.svg" text="Pin Location"/>
         </button>
         <ul className='pinned-locations'>
           {pinnedLocations.map((item)=>(
-            <li className='pinned-locations-item' key={item.id}>
+            <Link to="/">
+              <li onClick={()=>changeLocation(item.name)} className='pinned-locations-item' key={item.id}>
               <LocationWeather location={item.name}/>
             </li>
+            </Link>
+            
           ))}
         </ul>
       </div>
