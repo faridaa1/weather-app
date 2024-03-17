@@ -6,10 +6,11 @@ import SettingAlert from '../components/SettingAlert';
 
 /* Used for creating a settings item, consisting of the name of the setting and the options avaialble to
    change its unit */
-export default function SettingItem({settingName, options, message1Needed, format, alertItemName, onSelect}) {
-    /* settingName:- Used to determine what to show to the user as the title of the setting
+export default function SettingItem({settingName, options, minimumThresholdNeeded, format, alertItemName, onSelect}) {
+    /* Prop Reasonings:
+       settingName:- Used to determine what to show to the user as the title of the setting
        options:- Possible setting values i.e. the units of temperature
-       message1Needed:- This is mainly for an alert system. Users can be indicated whether certain setting item 
+       minimumThresholdNeeded:- For the AlertItem component. Users can be indicated whether certain setting item 
                         values are above or below specified thresholds; message1 allows users to enter a minimum 
                         value they should be alerted of. This prop is a boolean as it is not needed for 
                         Precipitation and Humdity SettingItems as there is not typically a problem with e.g. wind 
@@ -37,7 +38,7 @@ export default function SettingItem({settingName, options, message1Needed, forma
     // Returns div with settings name and a dropdown menu for its options
     return(
         <>
-            <div className="settingItem">
+            <div className="setting-item">
                 <p>{settingName}</p>
 
                 {/* Option dropdown menu */}
@@ -53,7 +54,7 @@ export default function SettingItem({settingName, options, message1Needed, forma
             <SettingAlert
             alertName={settingName} 
             unit={selectedItem} 
-            message1Needed={message1Needed} 
+            minimumThresholdNeeded={minimumThresholdNeeded} 
             format={format} 
             alertItemName={alertItemName}/>
         </>

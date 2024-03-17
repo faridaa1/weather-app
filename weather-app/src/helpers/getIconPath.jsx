@@ -1,6 +1,6 @@
 const IconPaths = new Map([
   ['sunny', '../src/assets/weatherIcons/slightly_cloudy.svg'],
-  ['slear','../src/assets/weatherIcons/slightly_cloudy.svg'],
+  ['clear','../src/assets/weatherIcons/slightly_cloudy.svg'],
   ['partly cloudy','../src/assets/weatherIcons/slightly_cloudy.svg'],
   ['cloudy','../src/assets/weatherIcons/slightly_cloudy.svg'],
   ['overcast','../src/assets/weatherIcons/slightly_cloudy.svg'],
