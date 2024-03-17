@@ -47,7 +47,7 @@ function App() {
   useEffect(() => {
     const storedTheme = localStorage.getItem("theme");
     if (storedTheme) {
-      setTheme(storedTheme);
+      toggleTheme(storedTheme);
     }
   }, []);
 

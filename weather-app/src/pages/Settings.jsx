@@ -1,56 +1,85 @@
+// Importing dependencies
 import React, {useContext} from 'react';
 import { ThemeContext } from '../App';
+
+// Importing components
 import SettingsAlert from '../components/SettingsAlert';
 import SettingsItem from '../components/SettingsItem';
 
-function Settings() {
+export default function Settings() {
 
-    const { toggleTheme, theme } = useContext(ThemeContext)
+    // Function used to store the theme variable, as well as the function that manages it, from the App.jsx file, so that it can be changed in the settings
+    const { theme, toggleTheme } = useContext(ThemeContext)
 
+    // Function toggles theme each time the toggle button is selected
     const handleThemeToggle = () => {
-        toggleTheme(); // Use the toggleTheme function from the ThemeContext
+        toggleTheme()
+
+        // Value of theme stored in local storage to maintain user's preference when reloading the page
         localStorage.setItem('theme', theme === 'lightTheme' ? 'darkTheme' : 'lightTheme');
     };
 
 
+    // General structure of page
     return (
         <div className="settings">
             <h1 className="settingsHeader">Settings</h1>
+
+            {/* Container for 'Theme' text, along with the toggle button */}
             <div className="settingsContainer">
                 <div className="settingsItem themeToggle">
                     <p>Theme</p>
+
+                    {/* Button created for toggle, with additional div created to mimic toggleThumb */}
                     <button className="toggle" onClick={handleThemeToggle}>
-                    <div className='toggleThumb'></div>
+                        <div className='toggleThumb'></div>
                     </button>
                 </div>
 
-                <SettingsItem item={"Temperature"} 
+                {/* Following section consists of a series of 'SettingsItem components
+                Each SettingsItem will have a separate line on the Settings page
+                
+                Different props passed to SettingsItem
+                settingName:- Used to determine what to show to the user as the title of the setting
+                options:- Possible setting values i.e. the units of temperature
+                message1Needed:- This is mainly for an alert system. Users can be indicated whether certain setting item 
+                                values are above or below specified thresholds; message1 allows users to enter a 
+                                minimum value they should be alerted of. This prop is a boolean as it is not needed for 
+                                Precipitation and Humdity SettingItems as there is not typically a problem with e.g. wind 
+                                speeds being lower than 10000mph, thus construction workers do not require notification of this.
+                format:- Once again, this is mainly for the AlertSetting prop. As users enter their specified thresholds, the values
+                         allowed must be validated against - provided by this prop.
+                alertalertItemName:- This is provided so that the AlertItem component can add the minimum/maximum SettingsItem threshold
+                                into a database, using the name provided.
+                between, */}
+                <SettingsItem settingName={"Temperature"} 
                 options={["Celcius","Farenheit"]} 
                 message1Needed={true}
                 format={/^-?\d+(\.\d)?$/}
-                itemName={"temperature"}
+                alertItemName={"temperature"}
                 onSelect = {(selectedItem) => {localStorage.setItem("temperature", selectedItem)}}/>
 
-                <SettingsItem item={"Wind Speed"} 
+                <SettingsItem settingName={"Wind Speed"} 
                 options={["km/h","mph"]} 
                 message1Needed={false}
                 format={/^\d+(\.\d)?$/}
-                itemName={"windSpeed"}
+                alertItemName={"windSpeed"}
                 onSelect = {(selectedItem) => {localStorage.setItem("windSpeed", selectedItem)}}/>
                 
-                <SettingsItem item={"Precipitation"} 
+                <SettingsItem settingName={"Precipitation"} 
                 options={["mm","in"]} 
                 message1Needed={false}
-                itemName={"precipitation"}
+                alertItemName={"precipitation"}
                 format={/^\d+(\.\d)?$/}
                 onSelect = {(selectedItem) => {localStorage.setItem("precipitation", selectedItem)}}/>
 
 
-                <SettingsAlert alertName={"Humidity"} 
+                <SettingsAlert 
+                alertName={"Humidity"} 
                 unit={"%"} 
                 message1Needed={false} 
                 format={/^\d+(\.\d)?$/} 
-                itemName={"humidity"}/>
+                alertItemName={"humidity"}/>
 
             </div>
         </div>
@@ -58,5 +87,3 @@ function Settings() {
     )
 
 }   
-
-export default Settings

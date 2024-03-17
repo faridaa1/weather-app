@@ -5,10 +5,10 @@ import { ThemeContext } from "../App"
 
 function Navbar() {
 
-  const { theme, toggleTheme } = useContext(ThemeContext)
+  const { theme, setTheme } = useContext(ThemeContext)
 
   return (
-    <ThemeContext.Provider value = {{theme, toggleTheme}}>
+    <ThemeContext.Provider value = {{theme, setTheme}}>
       <div id = {theme}>
         <ul className="navbar-container">
           <Link className="navbar-link"  to="/">

@@ -63,7 +63,7 @@ function MoreWeatherHeading({location}) {
             { temperatureUnit === "Celcius" ? (
               
               <p className='moreWeatherFeelsLike'>
-                Feels like l
+                Feels like
               <WeatherData
               messageBefore = {" "}
               alertToGet = {"temperatureAlert"} 

@@ -1,13 +1,13 @@
 import SettingsAlert from "./SettingsAlert";
 
-export default function AlertSettings({alertName, errorMessage1, errorMessage2, setErrorMessage1, setErrorMessage2, unit, format, message1Needed, itemName}) {
+export default function AlertSettings({alertName, errorMessage1, errorMessage2, setErrorMessage1, setErrorMessage2, unit, format, message1Needed, alertItemName}) {
 
     let alertMinimumName;
     if(message1Needed)
     {
-        alertMinimumName = itemName+"Minimum"
+        alertMinimumName = alertItemName+"Minimum"
     }
-    let alertMaximumName = itemName+"Maximum"
+    let alertMaximumName = alertItemName+"Maximum"
     // console.log(alertMinimumName, alertMaximumName)
 
     function validateAlertInput(event, setErrorMessage, messageType) {
@@ -17,7 +17,7 @@ export default function AlertSettings({alertName, errorMessage1, errorMessage2, 
             setErrorMessage("Enter a valid number")
             return
         } 
-        if (itemName === "temperature"){
+        if (alertItemName === "temperature"){
             if (localStorage.getItem(alertMinimumName) !== null && 
             messageType === "message2") {
                 if (parseFloat(event.target.value) <= parseFloat(localStorage.getItem("temperatureMinimum"))) {

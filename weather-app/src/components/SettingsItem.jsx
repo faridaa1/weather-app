@@ -2,9 +2,9 @@ import React, {useState, useEffect} from 'react';
 import SettingsAlert from '../components/SettingsAlert';
 
 
-function SettingsItem({item, options, onSelect, message1Needed, format, itemName}) {
+function SettingsItem({settingName, options, onSelect, message1Needed, format, alertItemName}) {
 
-    const [selectedItem, setSelectedItem] = useState(() =>localStorage.getItem(item) || options[0]);
+    const [selectedItem, setSelectedItem] = useState(() =>localStorage.getItem(settingName) || options[0]);
 
     const selected = (event) => {
         const selectedValue = event.target.value;
@@ -15,13 +15,13 @@ function SettingsItem({item, options, onSelect, message1Needed, format, itemName
     const defaultSelected = () => {onSelect(selectedItem)};
 
     useEffect (() => {
-        localStorage.setItem(item,selectedItem);
+        localStorage.setItem(settingName,selectedItem);
     }, [selectedItem])
 
     return(
         <>
         <div className="settingsItem">
-            <p>{item}</p>
+            <p>{settingName}</p>
             <select value={selectedItem} onChange={selected} onBlur={defaultSelected}>
                 {options.map((option) => (
                     <option value={option} key={option}>
@@ -30,7 +30,7 @@ function SettingsItem({item, options, onSelect, message1Needed, format, itemName
                 ))}
             </select>
         </div>
-        <SettingsAlert alertName={item} unit={selectedItem} message1Needed={message1Needed} format={format} itemName={itemName}/>
+        <SettingsAlert alertName={settingName} unit={selectedItem} message1Needed={message1Needed} format={format} alertItemName={alertItemName}/>
         </>
     )
 }
