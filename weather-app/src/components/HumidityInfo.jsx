@@ -1,10 +1,12 @@
 import StatusBar from "./StatusBar"
 import WeatherData from "./WeatherData"
+import { Link } from "react-router-dom";
 
 function HumidityInfo({weatherData}) {
 //max status at 100%
   return (
     <>
+    <Link to={`/humiditymap?latitude=${weatherData?.location?.lat}&longitude=${weatherData?.location?.lon}`}>
     <div className="info-box">
       <div className="info-box-text">
         <p className="info-box-title">Humidity</p>
@@ -21,6 +23,7 @@ function HumidityInfo({weatherData}) {
       
       <StatusBar value={weatherData?.current?.humidity} maxValue={100} />
     </div>
+    </Link>
     </>
   )
 

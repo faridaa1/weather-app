@@ -11,11 +11,11 @@ function PrecepitationMap() {
   console.log(longitude);
 
   const precipitation_URL =
-    "https://tile.openweathermap.org/map/precipitation_new/0/0/0.png?appid=92d4e1d9e4593238ea606746ee60bf13";
+    "https://tile.openweathermap.org/map/precipitation_new/{z}/{x}/{y}.png?appid=92d4e1d9e4593238ea606746ee60bf13";
 
   return (
     <>
-        <MapComponent url = {precipitation_URL} />
+        <MapComponent longitude = {longitude} latitude= {latitude} url = {precipitation_URL} />
     </>
   );
 }

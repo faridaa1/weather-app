@@ -301,6 +301,18 @@ body{
   @apply flex flex-row absolute bottom-0 left-1/2 transform -translate-x-1/2
 }
 
+.navbar-container {
+  z-index: 1000;
+}
+
+#darkTheme .leaflet-layer,
+/* #darkTheme .leaflet-control-zoom-in, */
+/* #darkTheme .leaflet-control-zoom-out, */
+#darkTheme .leaflet-control-attribution
+ {
+  filter: invert(100%) hue-rotate(200deg) ;
+}
+
 #darkTheme .navbar-container
 {
   @apply text-lighterblue

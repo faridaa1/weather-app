@@ -11,11 +11,11 @@ function WindSpeedMap() {
   console.log(longitude);
 
   const wind_speed_URL =
-    "https://tile.openweathermap.org/map/wind_new/0/0/0.png?appid=92d4e1d9e4593238ea606746ee60bf13";
+    "https://tile.openweathermap.org/map/wind_new/{z}/{x}/{y}.png?appid=92d4e1d9e4593238ea606746ee60bf13";
 
   return (
     <>
-      <MapComponent url = {wind_speed_URL}/>
+      <MapComponent latitude={latitude} longitude={longitude} url = {wind_speed_URL}/>
     </>
   );
 }

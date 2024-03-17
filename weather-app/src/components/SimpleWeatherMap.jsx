@@ -11,11 +11,11 @@ function SimpleWeatherMap() {
   console.log(longitude);
 
   const temp_URL =
-    "https://tile.openweathermap.org/map/temp_new/0/0/0.png?appid=92d4e1d9e4593238ea606746ee60bf13";
+    "https://tile.openweathermap.org/map/temp_new/{z}/{x}/{y}.png?appid=92d4e1d9e4593238ea606746ee60bf13";
 
   return (
     <>
-      <MapComponent url={temp_URL} />
+      <MapComponent longitude = {longitude} latitude= {latitude} url={temp_URL} />
     </>
   );
 }

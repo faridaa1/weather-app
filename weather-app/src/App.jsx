@@ -11,6 +11,7 @@ import SimpleWeatherMap from "./components/SimpleWeatherMap";
 import WindSpeedMap from "./components/WindSpeedMap";
 import { createContext, useState, useEffect } from "react";
 import PrecepitationMap from "./components/PrecipitationMap";
+import HumidityMap from "./components/HumidityMap";
 
 export const ThemeContext = createContext(null);
 
@@ -60,6 +61,7 @@ function App() {
             <Route path="/" element={<Home AQIData={weatherData} />} />
             <Route path="/simpleweathermap" element={<SimpleWeatherMap />} />
             <Route path="/windspeedmap" element={<WindSpeedMap />} />
+            <Route path="/humiditymap" element={<HumidityMap />} />
             <Route path="/precipitationmap" element={<PrecepitationMap />} />
             <Route path="/moreWeather" element={<MoreWeather />} />
             <Route path="/locations" element={<Locations />} />
