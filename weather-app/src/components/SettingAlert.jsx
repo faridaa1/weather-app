@@ -30,7 +30,7 @@ export default function SettingsAlert({alertName, unit, format, message1Needed, 
     console.log(alert)
     return(
     <>
-        <div className='settingsItem'>
+        <div className='settingItem'>
                 <p>{alertName} Alerts</p>
                 <button className={`toggle ${localStorage.getItem(itemName+"Alert") === "true" ? 'alertActive' : ''}`} onClick={handleAlertToggle}>
                 <div className='toggleThumb'></div>

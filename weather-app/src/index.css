@@ -972,28 +972,26 @@ font-size: 1rem;
 
 /**********************************/
 
-/***** Styles for  Component ******/ 
+/***** Styles for SettingItem Component ******/ 
 
-
-.settingsItem {
+/* Styling SettingItem div */
+.settingItem {
   font-weight: 450;
   display: flex;
   justify-content: space-between;
   margin-right: 1rem;
 }
 
-.settingsItem select {
+/* Styling select tags to ensure consistency */
+.settingItem select {
   border-radius: 0.625rem;
   padding-left: 0.313rem;
   width: 8.75rem;
   text-align: center;
 }
 
-#darkTheme .settingsItem select {
-  background-color: #111A36;
-}
-
-#darkTheme .settingsItem input {
+/* Setting dark theme select,and input background colours */
+#darkTheme .settingItem select, #darkTheme .settingItem input {
   background-color: #111A36;
 }
 
