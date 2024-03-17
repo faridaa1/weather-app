@@ -4,9 +4,7 @@ import '../index.css';
 import getIconPath from '../helpers/getIconPath'
 import WeatherData from './WeatherData';
 
-
-
-function MoreWeatherHeading({location}) {
+export default function MoreWeatherHeading({location}) {
     const [weatherData, setWeatherData] = useState()
     // const [location, setLocation] = useState('London')
   
@@ -30,7 +28,7 @@ function MoreWeatherHeading({location}) {
   
     return (
       <>
-        <div className = 'moreWeatherHeading'>
+        <div className = 'more-weather-heading'>
           <div>
             <img className = 'moreWeatherIcon' src={getIconPath(weatherData?.current?.condition?.text.toLowerCase().trim())} alt="" />
             </div>
@@ -92,5 +90,3 @@ function MoreWeatherHeading({location}) {
       </>
     )
 }   
-
-export default MoreWeatherHeading

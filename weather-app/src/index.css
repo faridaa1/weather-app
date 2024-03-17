@@ -94,19 +94,19 @@ body{
   @apply h-14 mr-3
 }
 
-.main-weather-temp, .moreWeatherTemp{
+.main-weather-temp, .more-weatherTemp{
   @apply text-9xl font-medium my-0 p-0
 }
 
-.main-weather-text, .moreWeatherCondition{
+.main-weather-text, .more-weatherCondition{
   @apply font-medium text-2xl 
 }
 
-.main-weather-feelslike, .moreWeatherFeelsLike{
+.main-weather-feelslike, .more-weatherFeelsLike{
   @apply font-normal text-xl
 }
 
-.main-weather-info-container, .moreWeatherHeading{
+.main-weather-info-container, .more-weather-heading{
   @apply flex items-center my-5
 }
 
@@ -114,7 +114,7 @@ body{
   @apply mx-10 h-56
 }
 
-.moreWeatherIcon{
+.more-weatherIcon{
   @apply mx-10 h-44
 }
 
@@ -512,7 +512,7 @@ body{
 }
 
 /* More Weather Page */
-.moreWeatherHeading
+.more-weather-heading
 {
   font-family: Fredoka;
   display: flex;
@@ -522,7 +522,7 @@ body{
   text-transform: capitalize;
 }
 
-.moreWeather{
+.more-weather{
   min-height: 100vh;
 }
 
@@ -678,7 +678,7 @@ body{
   height: 50px;
 }
 
-.forecastHeader
+.forecast-header
 {
   margin-bottom: 15px;
 }
@@ -830,19 +830,7 @@ font-size: 1rem;
 
 }
 
-.forecastContainer
-{
-  padding-left: 3rem;
-  padding-right: 3rem;
-  min-height: 100vh;
-}
 
-.forecastHeader
-{
-  font-size: 4rem;
-  font-weight: 500;
-  margin-bottom: 2.4rem;
-}
 
 /***** Styles for Scrollbar ******/ 
 
@@ -996,7 +984,7 @@ font-size: 1rem;
 
 /**********************************/
 
-/***** Styles for setting-item Component ******/ 
+/***** Styles for SettingItem Component ******/ 
 
 /* Styling setting-item div */
 .setting-item {
@@ -1061,8 +1049,8 @@ font-size: 1rem;
     }
 
 }
-
 /**********************************/
+
 
 /***** Styles for AlertItem Component ******/ 
 
@@ -1108,43 +1096,56 @@ font-size: 1rem;
   }
 
   /* Styling input box */
-.alert-input {
+  .alert-input {
   width: 7.5rem;
   text-align: center;
+  }
 }
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for Forecast Component ******/ 
+
+/* Defines styling of overall container */
+.forecast-container {
+  padding-left: 3rem;
+  padding-right: 3rem;
+  min-height: 100vh;
 }
 
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
+/* Defines header styling */
+.forecast-header {
+  font-size: 4rem;
+  font-weight: 500;
+  margin-bottom: 2.4rem;
+}
 
 /**********************************/
 
