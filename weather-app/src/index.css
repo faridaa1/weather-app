@@ -957,6 +957,42 @@ font-size: 1rem;
   left: calc(73px - 39px);
 }
 
+/* Mobile View */
+@media screen and (max-width: 768px) {
+  /* Styling error message */
+  .alert-container p {
+  }
+
+  /* Styling settings header */
+.settings-header {
+  font-size: 3rem;
+  font-weight: 500;
+  padding-top: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* Styling settings container, which contains the settings items */
+.settings-container {
+  font-size: 1.3rem;
+  gap: 1.2rem;
+  overflow-y: auto; /* Overflow allows custom scrollbar to be designed*/
+}
+
+/* Styling toggle container */
+.toggle {
+  width: 4rem;
+  height: 2rem;
+}
+
+/* Styling toggle thumb */
+.toggle-thumb {
+  background-color: white;
+  height: 1.5rem;
+  width: 1.5rem;
+}
+
+}
+
 /**********************************/
 
 /***** Styles for setting-item Component ******/ 
@@ -992,6 +1028,17 @@ font-size: 1rem;
 #darkTheme .setting-item select:hover, #darkTheme .setting-item input:hover {
   background-color: #1b2a56aa;
 }
+
+@media screen and (max-width: 768px) {
+
+
+/* Styling select tags to ensure consistency */
+.setting-item select {
+  width: 7.5rem;
+}
+
+}
+
 
 /**********************************/
 
@@ -1039,6 +1086,22 @@ font-size: 1rem;
 .orange-text {
   color: orange;
 }
+
+
+/* Mobile View */
+@media screen and (max-width: 768px) {
+  /* Styling error message */
+  .alert-container p {
+    font-size: 1rem;
+  }
+
+  /* Styling input box */
+.alert-input {
+  width: 7.5rem;
+  text-align: center;
+}
+}
+
 /**********************************/
 
 /***** Styles for  Component ******/ 

@@ -13,12 +13,20 @@ export default function AlertItem({alertName, minimumThresholdErrorMessage, maxi
        minimumThresholdNeeded:- Used to determine if AlertItem requires a minimum threshold
        alertItemName:- Used to determine the alert minimum/maximum key stored in localStorage */
 
+      
+       const [minimumThresholdErrorMessage, setMinimumThresholdErrorMessage] = useState(null);
+       const [maximumThresholdErrorMessage, setMaximumThresholdErrorMessage] = useState(null);
+
+       setMinimumThresholdErrorMessage(null) 
+       setMaximumThresholdErrorMessage(null)
+    
 
     let alertMinimumName;
     if(minimumThresholdNeeded) {
         alertMinimumName = alertItemName+"Minimum" /* Stores name of alertMinimum key */
     }
     let alertMaximumName = alertItemName+"Maximum" /* Stores name of alertMaximum key */
+
 
     // Used to store the inputs before setting in local storage
     const[minimumValue, setMinimumValue] = useState(localStorage.getItem(alertMinimumName))
@@ -32,7 +40,15 @@ export default function AlertItem({alertName, minimumThresholdErrorMessage, maxi
 
         // Tests input against provided format
         if (!(format).test(input)) {
-            setErrorMessage("Enter a valid number")
+            console.log(input)
+            if (input === "") {
+                setErrorMessage("Enter a value") 
+            }
+            else if (alertItemName === "windSpeed" || alertItemName === "precipitation" || alertItemName === "humidity") {
+                setErrorMessage("Number cannot be negative")
+            } else {
+                setErrorMessage("Enter a valid number") 
+            }
             return
         } 
 
@@ -45,7 +61,7 @@ export default function AlertItem({alertName, minimumThresholdErrorMessage, maxi
 
                 // Checks if maximum is less than minimum
                 if (parseFloat(input) <= parseFloat(minimumValue)) {
-                    setErrorMessage("Maximum temperature must be more than Minimum temperature")
+                    setErrorMessage("Must be more than minimum temperature")
                     return
                 } else {
                     /* In the event that the minimumValue was not stored in localStorage previosuly (as it was invalid), it can now be 
@@ -59,7 +75,7 @@ export default function AlertItem({alertName, minimumThresholdErrorMessage, maxi
 
                 // Checks if minimum is more than maximum
                 if (parseFloat(input) >= parseFloat(maximumValue)) {
-                    setErrorMessage("Minimum temperature must be less than Minimum temperature")
+                    setErrorMessage("Must be less than maximum temperature")
                     return
                 } else {
                     /* In the event that the maximumValue was not stored in localStorage previosuly (as it was invalid), it can now be 
@@ -106,7 +122,7 @@ export default function AlertItem({alertName, minimumThresholdErrorMessage, maxi
             </div> 
             }
 
-            // Designing div
+            {/* Designing div */}
             <div className='setting-item'>    
                 <p>{alertName} in <span className='red-text'>RED</span> When Above</p>
                 <div className='alert-container'>
