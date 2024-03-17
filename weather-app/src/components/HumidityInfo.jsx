@@ -6,7 +6,7 @@ function HumidityInfo({weatherData}) {
 //max status at 100%
   return (
     <>
-    <Link to={`/humiditymap?latitude=${weatherData?.location?.lat}&longitude=${weatherData?.location?.lon}`}>
+    <Link to={`/humiditymap?latitude=${weatherData?.location?.lat}&longitude=${weatherData?.location?.lon}&weatherData=${encodeURIComponent(JSON.stringify(weatherData))}`}>
     <div className="info-box">
       <div className="info-box-text">
         <p className="info-box-title">Humidity</p>

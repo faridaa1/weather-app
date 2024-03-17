@@ -995,3 +995,69 @@ body{
 .orangeText {
   color: orange;
 }
+
+.mapInfoBox .info-box{
+  z-index: 1000;
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  background: linear-gradient(180deg, #E4F4FF 0%, #A1C2DA 100%);
+  
+}
+
+#darkTheme .mapInfoBox .info-box{
+  background: linear-gradient(180deg, #0C1224 0%, #0C1227 100%);
+}
+
+
+.simpleWeatherInfoBoxWeather {
+  display: flex; 
+  padding-left: 0.9rem;
+  flex-direction: column;
+}
+
+.simpleWeatherInfoBoxContainer {
+  display: flex;
+  padding-bottom: 2.5rem;
+}
+
+.simpleWeatherInfoBox{
+  flex-direction: column;
+  padding-top: 2rem;
+}
+
+.simpleWeatherInfoBox img {
+  height: 3rem;
+  width: auto;
+  align-self: center;
+}
+
+.simpleWeatherInfoBoxText {
+  font-size: 1.8rem;
+  font-weight: 500;
+  text-align: left;
+  align-self: flex-start;
+  padding-left: 0.9rem;
+  padding-bottom: 0;
+}
+
+.simpleWeatherInfoBoxValue{
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.simpleWeatherInfoBoxCondition {
+font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.mapInfoBox .info-box {
+  border: 4px solid #101935;
+
+}
+
+#darkTheme .mapInfoBox .info-box {
+  border: 4px solid #CCE2F0;
+
+}

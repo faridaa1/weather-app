@@ -8,7 +8,7 @@ function WindInfo({weatherData}) {
 
   return (
     <>
-    <Link to={`/windspeedmap?latitude=${weatherData?.location?.lat}&longitude=${weatherData?.location?.lon}`}>
+    <Link to={`/windspeedmap?latitude=${weatherData?.location?.lat}&longitude=${weatherData?.location?.lon}&weatherData=${encodeURIComponent(JSON.stringify(weatherData))}`}>
     <div className="info-box">
         <div id = "wind-info" className="info-box-text">
           <p className="info-box-title">Wind</p>

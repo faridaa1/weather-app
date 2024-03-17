@@ -1,11 +1,13 @@
-import { useEffect, useState } from "react";
+import {  useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import MapComponent from "./MapComponent";
+import PrecipitationInfo from "./PrecipitationInfo";
 
 function PrecepitationMap() {
   const [searchParams] = useSearchParams();
   const [latitude] = useState(searchParams.get("latitude"));
   const [longitude] = useState(searchParams.get("longitude"));
+  const weatherData = JSON.parse(decodeURIComponent(searchParams.get("weatherData")))
 
   console.log(latitude);
   console.log(longitude);
@@ -16,6 +18,7 @@ function PrecepitationMap() {
   return (
     <>
         <MapComponent longitude = {longitude} latitude= {latitude} url = {precipitation_URL} />
+    <div className="mapInfoBox"><PrecipitationInfo weatherData={weatherData}/></div>
     </>
   );
 }
