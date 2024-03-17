@@ -1,4 +1,3 @@
-import SettingsAlert from "./SettingsAlert";
 
 export default function AlertSettings({alertName, errorMessage1, errorMessage2, setErrorMessage1, setErrorMessage2, unit, format, message1Needed, alertItemName}) {
 

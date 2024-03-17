@@ -86,7 +86,11 @@ export default function Settings() {
                     SettingsAlert call made so users can select notification for when Humidity is above a certain level
                     
                     Different props passed to SettingsAlert:
-                    alertName:- */}
+                    alertName:- Displays the Alert name users are potentially selecting
+                    unit:- When a user enters an input, the unit will be placeholder in the input field
+                           to ensure their data entered is in accordance with the unit 
+                    * message1Needed, format, alertItemName explained above */}
+                    
                 <SettingsAlert 
                 alertName={"Humidity"} 
                 unit={"%"} 
@@ -94,7 +98,6 @@ export default function Settings() {
                 format={/^\d+(\.\d)?$/} 
                 alertItemName={"humidity"}
                 />
-
             </div>
         </div>
 
