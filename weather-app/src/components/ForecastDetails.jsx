@@ -40,7 +40,6 @@ function ForecastDetails({weatherData}) {
                     comparedAgainst = {"windSpeed"}
                     extraMessage = {" km/h"}
                     />
-                     km/h
                         </p>
 
                   ) : (
