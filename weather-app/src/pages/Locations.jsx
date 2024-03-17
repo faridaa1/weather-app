@@ -78,6 +78,13 @@ function Locations() {
     sessionStorage.setItem('location', location)
   }
 
+  //removes the pinned location from the pinned locations array
+  function removePinnedLocation(id){
+    console.log("removing location")
+    let newPinnedLocations = pinnedLocations.filter((item)=>item.id !== id)
+    setPinnedLocations(newPinnedLocations)
+  }
+
   //ensures that localStorage is updated with the latest update of pinned locations array
   useEffect(() => {
     if (pinnedLocations.length > 0) {
@@ -104,11 +111,15 @@ function Locations() {
         </button>
         <ul className='pinned-locations'>
           {pinnedLocations.map((item)=>(
-            <Link to="/">
-              <li onClick={()=>changeLocation(item.name)} className='pinned-locations-item' key={item.id}>
-              <LocationWeather location={item.name}/>
-            </li>
-            </Link>
+              <li  className='pinned-locations-item' key={item.id}>
+                <button className='remove-pin-button' onClick={()=>removePinnedLocation(item.id)}>
+                  <img src="../src/assets/buttonIcons/remove-pin.svg" alt="" />
+                </button>
+                  <Link className='location-weather-box-container' to="/">
+                    <LocationWeather onClick={()=>changeLocation(item.name)} location={item.name} />
+                  </Link>
+              </li>
+            
             
           ))}
         </ul>
