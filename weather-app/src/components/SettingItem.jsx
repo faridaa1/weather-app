@@ -6,7 +6,20 @@ import SettingAlert from '../components/SettingAlert';
 
 /* Used for creating a settings item, consisting of the name of the setting and the options avaialble to
    change its unit */
-export default function SettingItem({settingName, options, onSelect, message1Needed, format, alertItemName}) {
+export default function SettingItem({settingName, options, message1Needed, format, alertItemName, onSelect}) {
+    /* settingName:- Used to determine what to show to the user as the title of the setting
+       options:- Possible setting values i.e. the units of temperature
+       message1Needed:- This is mainly for an alert system. Users can be indicated whether certain setting item 
+                        values are above or below specified thresholds; message1 allows users to enter a minimum 
+                        value they should be alerted of. This prop is a boolean as it is not needed for 
+                        Precipitation and Humdity SettingItems as there is not typically a problem with e.g. wind 
+                        speeds being lower than 10000mph, thus construction workers do not require notification of this
+        format:- For the AlertItem component. As users enter their specified thresholds, the values allowed must be 
+                validated against - provided by this prop
+        alertItemName:- This is provided so that the AlertItem component can add the minimum/maximum SettingItem threshold
+                        into a database, using the name provided
+        onSelect:- Function used to upade the value in local storage when the user selects a new unit */
+
 
     /* Used to keep track of the user's selected setting
        Sets settings option to first item in the optiosn array if it hasn't been set in local storage
@@ -35,19 +48,7 @@ export default function SettingItem({settingName, options, onSelect, message1Nee
                 </select>
             </div>
 
-            {/* SettingAlert called so each SettingItem can have a corresponding alert system
-            
-                Different props passed to SettingAlert:
-                alertName:- Used to determine what to show to the user as the title of the alert
-                unit:- When a user enters an input, the unit will be placeholder in the input field
-                       to ensure their data entered is in accordance with the unit 
-                message1Needed:- Users can be indicated whether certain setting item values are above or below specified thresholds; 
-                                message1 allows users to enter a minimum value they should be alerted of. This prop is a boolean as 
-                                it is not needed for Precipitation and Humdity SettingItems as there is not typically a problem with 
-                                e.g. wind speeds being lower than 100mph, thus construction workers do not require notification of this
-                format:- As users enter their specified thresholds, the values allowed must be validated against - provided by this prop
-                alertItemName:- This is provided so that the AlertItem component can add the minimum/maximum SettingItem threshold
-                                into a database, using the name provided */}
+            {/* SettingAlert called so each SettingItem can have a corresponding alert system */}
                                 
             <SettingAlert
             alertName={settingName} 

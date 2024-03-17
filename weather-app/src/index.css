@@ -639,12 +639,6 @@ body{
 }
 
 
-
-.alertActive .toggleThumb
-{
-  left: calc(73px - 39px);
-}
-
 .alertInput {
   width: 8.75rem;
   border-radius: 0.625rem;
@@ -997,7 +991,13 @@ font-size: 1rem;
 
 /**********************************/
 
-/***** Styles for  Component ******/ 
+/***** Styles for SettingAlert Component ******/ 
+
+/* Moves toggle thumb when alert is toggled */
+.alertActive .toggleThumb
+{
+  left: calc(73px - 39px);
+}
 
 /**********************************/
 

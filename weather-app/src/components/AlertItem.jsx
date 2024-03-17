@@ -1,5 +1,5 @@
 
-export default function AlertSettings({alertName, errorMessage1, errorMessage2, setErrorMessage1, setErrorMessage2, unit, format, message1Needed, alertItemName}) {
+export default function AlertItem({alertName, errorMessage1, errorMessage2, setErrorMessage1, setErrorMessage2, unit, format, message1Needed, alertItemName}) {
 
     let alertMinimumName;
     if(message1Needed)
@@ -43,7 +43,7 @@ export default function AlertSettings({alertName, errorMessage1, errorMessage2, 
         <>
             {message1Needed && 
 
-            <div className='settingsItem'>
+            <div className='settingItem'>
                 <p>{alertName} in <span className='orangeText'>ORANGE</span> When Below</p>
                 <div className='alertContainer'>
                     <input className= "alertInput" 
@@ -54,7 +54,7 @@ export default function AlertSettings({alertName, errorMessage1, errorMessage2, 
                 </div>
             </div> }
 
-            <div className='settingsItem'>    
+            <div className='settingItem'>    
                 <p>{alertName} in <span className='redText'>RED</span> When Above</p>
                 <div className='alertContainer'>
                     <input className= "alertInput" 

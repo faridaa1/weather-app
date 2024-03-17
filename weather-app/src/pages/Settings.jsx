@@ -40,21 +40,7 @@ export default function Settings() {
                 </div>
 
                 {/* Following section consists of a series of 'SettingItem components
-                Each SettingItem will have a separate line on the Settings page
-                
-                Different props passed to SettingItem:
-                settingName:- Used to determine what to show to the user as the title of the setting
-                options:- Possible setting values i.e. the units of temperature
-                message1Needed:- This is mainly for an alert system. Users can be indicated whether certain setting item 
-                                values are above or below specified thresholds; message1 allows users to enter a 
-                                minimum value they should be alerted of. This prop is a boolean as it is not needed for 
-                                Precipitation and Humdity SettingItems as there is not typically a problem with e.g. wind 
-                                speeds being lower than 10000mph, thus construction workers do not require notification of this
-                format:- Once again, this is mainly for the AlertItem prop. As users enter their specified thresholds, the values
-                         allowed must be validated against - provided by this prop
-                alertItemName:- This is provided so that the AlertItem component can add the minimum/maximum SettingItem threshold
-                                into a database, using the name provided
-                onSelect:- Function used to upade the value in local storage when the user selects a new unit */}
+                Each SettingItem will have a separate line on the Settings page */}
 
                 <SettingItem 
                 settingName={"Temperature"} 
