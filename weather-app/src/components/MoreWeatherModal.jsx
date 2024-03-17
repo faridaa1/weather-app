@@ -4,9 +4,9 @@ import WeatherData from './WeatherData';
 
 function MoreWeatherModal({time, closeModalHour, hourlyWeather}) {
   
-    let temperatureUnit = localStorage.getItem("Temperature");
-    let windSpeedUnit = localStorage.getItem("Wind Speed");
-    let precipitationUnit = localStorage.getItem("Precipitation");
+    let temperatureUnit = localStorage.getItem("temperature");
+    let windSpeedUnit = localStorage.getItem("windSpeed");
+    let precipitationUnit = localStorage.getItem("precipitation");
     
 
     return (

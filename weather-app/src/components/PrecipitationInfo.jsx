@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import WeatherData from "./WeatherData";
 
 function PrecipitationInfo({ weatherData }) {
-  let precipitationUnit = localStorage.getItem("Precipitation");
+  let precipitationUnit = localStorage.getItem("precipitation");
 
   return (
     <>

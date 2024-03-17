@@ -1,6 +1,6 @@
 import WeatherData from "./WeatherData";
 function UVModal({weatherData,aqiData, open, onClose}) {
-  let temperatureUnit = localStorage.getItem("Temperature");
+  let temperatureUnit = localStorage.getItem("temperature");
   if(!open) return null
   return (
       <div onClick={onClose} className="uv-modal-overlay">

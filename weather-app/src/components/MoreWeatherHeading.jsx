@@ -26,7 +26,7 @@ function MoreWeatherHeading({location}) {
       getWeather(location);
     },[]) 
     
-    let temperatureUnit = localStorage.getItem("Temperature");
+    let temperatureUnit = localStorage.getItem("temperature");
   
     return (
       <>

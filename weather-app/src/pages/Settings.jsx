@@ -15,7 +15,7 @@ export default function Settings() {
     const handleThemeToggle = () => {
         toggleTheme()
 
-        // Value of theme stored in local storage to maintain user's preference when reloading the page
+        // Theme stored in local storage to maintain user's preference when reloading the page
         localStorage.setItem('theme', theme === 'lightTheme' ? 'darkTheme' : 'lightTheme');
     };
 
@@ -39,7 +39,7 @@ export default function Settings() {
                 {/* Following section consists of a series of 'SettingsItem components
                 Each SettingsItem will have a separate line on the Settings page
                 
-                Different props passed to SettingsItem
+                Different props passed to SettingsItem:
                 settingName:- Used to determine what to show to the user as the title of the setting
                 options:- Possible setting values i.e. the units of temperature
                 message1Needed:- This is mainly for an alert system. Users can be indicated whether certain setting item 
@@ -49,37 +49,51 @@ export default function Settings() {
                                 speeds being lower than 10000mph, thus construction workers do not require notification of this.
                 format:- Once again, this is mainly for the AlertSetting prop. As users enter their specified thresholds, the values
                          allowed must be validated against - provided by this prop.
-                alertalertItemName:- This is provided so that the AlertItem component can add the minimum/maximum SettingsItem threshold
+                alertItemName:- This is provided so that the AlertItem component can add the minimum/maximum SettingsItem threshold
                                 into a database, using the name provided.
-                between, */}
-                <SettingsItem settingName={"Temperature"} 
+                onSelect:- Function used to upade the value in local storage when the user selects a new unit */}
+
+                <SettingsItem 
+                settingName={"Temperature"} 
                 options={["Celcius","Farenheit"]} 
                 message1Needed={true}
                 format={/^-?\d+(\.\d)?$/}
                 alertItemName={"temperature"}
-                onSelect = {(selectedItem) => {localStorage.setItem("temperature", selectedItem)}}/>
+                onSelect = {(selectedItem) => {localStorage.setItem("temperature", selectedItem)}
+                }/>
 
-                <SettingsItem settingName={"Wind Speed"} 
+                <SettingsItem 
+                settingName={"Wind Speed"} 
                 options={["km/h","mph"]} 
                 message1Needed={false}
                 format={/^\d+(\.\d)?$/}
                 alertItemName={"windSpeed"}
-                onSelect = {(selectedItem) => {localStorage.setItem("windSpeed", selectedItem)}}/>
+                onSelect = {(selectedItem) => {localStorage.setItem("windSpeed", selectedItem)}
+                }/>
                 
-                <SettingsItem settingName={"Precipitation"} 
+                <SettingsItem 
+                settingName={"Precipitation"} 
                 options={["mm","in"]} 
                 message1Needed={false}
                 alertItemName={"precipitation"}
                 format={/^\d+(\.\d)?$/}
-                onSelect = {(selectedItem) => {localStorage.setItem("precipitation", selectedItem)}}/>
+                onSelect = {(selectedItem) => {localStorage.setItem("precipitation", selectedItem)}
+                }/>
 
-
+                {/* Direct Component call made for Humdity as it doesnt have varying units, so isn't stored in
+                    localStorage (unlike the SettingItems)
+                    
+                    SettingsAlert call made so users can select notification for when Humidity is above a certain level
+                    
+                    Different props passed to SettingsAlert:
+                    alertName:- */}
                 <SettingsAlert 
                 alertName={"Humidity"} 
                 unit={"%"} 
                 message1Needed={false} 
                 format={/^\d+(\.\d)?$/} 
-                alertItemName={"humidity"}/>
+                alertItemName={"humidity"}
+                />
 
             </div>
         </div>

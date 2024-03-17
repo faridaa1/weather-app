@@ -5,7 +5,7 @@ function LocationMainWeather({weatherData}) {
   
   let date = new Date(weatherData?.location?.localtime)
   
-  let temperatureUnit = localStorage.getItem("Temperature");
+  let temperatureUnit = localStorage.getItem("temperature");
 
   return (
     <>

@@ -1,10 +1,9 @@
 import React, {useState, useEffect} from 'react';
 import SettingsAlert from '../components/SettingsAlert';
 
-
 function SettingsItem({settingName, options, onSelect, message1Needed, format, alertItemName}) {
 
-    const [selectedItem, setSelectedItem] = useState(() =>localStorage.getItem(settingName) || options[0]);
+    const [selectedItem, setSelectedItem] = useState(() =>localStorage.getItem(alertItemName) || options[0]);
 
     const selected = (event) => {
         const selectedValue = event.target.value;
@@ -15,7 +14,7 @@ function SettingsItem({settingName, options, onSelect, message1Needed, format, a
     const defaultSelected = () => {onSelect(selectedItem)};
 
     useEffect (() => {
-        localStorage.setItem(settingName,selectedItem);
+        localStorage.setItem(alertItemName,selectedItem);
     }, [selectedItem])
 
     return(

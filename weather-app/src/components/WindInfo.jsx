@@ -4,7 +4,7 @@ import WeatherData from "./WeatherData";
 
 
 function WindInfo({weatherData}) {
-  let windSpeedUnit = localStorage.getItem("Wind Speed");
+  let windSpeedUnit = localStorage.getItem("windSpeed");
 
   return (
     <>

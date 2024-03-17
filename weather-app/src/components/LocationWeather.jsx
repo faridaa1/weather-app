@@ -4,7 +4,7 @@ import axios from 'axios'
 function LocationWeather({location}) {
   
   const [weatherData, setWeatherData] = useState(null)
-  let temperatureUnit = localStorage.getItem("Temperature");
+  let temperatureUnit = localStorage.getItem("temperature");
 
   const baseURL = "https://api.weatherapi.com/v1/forecast.json?key=5f021a62c670420fac0160738241902&aqi=no"
 
