@@ -1,8 +1,9 @@
 import getIconPath from "../helpers/getIconPath";
 import "../index.css";
 import { Link } from "react-router-dom";
+import WeatherData from "./WeatherData";
 
-function MainWeather({ weatherData, AQIData }) {
+function MainWeather({ weatherData }) {
   let date = new Date(weatherData?.location?.localtime);
 
   let temperatureUnit = localStorage.getItem("Temperature");
@@ -31,11 +32,23 @@ function MainWeather({ weatherData, AQIData }) {
             <div className="main-weather-info">
               {temperatureUnit === "Celcius" ? (
                 <p className="main-weather-temp">
-                  {weatherData?.current?.temp_c}°
+                   <WeatherData
+                         messageBefore={""}
+                         alertToGet = {"temperatureAlert"} 
+                         comparator = {weatherData?.current?.temp_c}
+                         comparedAgainst = {"temperature"}
+                         extraMessage = {"°"}
+                         />
                 </p>
               ) : (
                 <p className="main-weather-temp">
-                  {weatherData?.current?.temp_f}°
+                  <WeatherData
+                         messageBefore={""}
+                         alertToGet = {"temperatureAlert"} 
+                         comparator = {weatherData?.current?.temp_f}
+                         comparedAgainst = {"temperature"}
+                         extraMessage = {"°"}
+                         />
                 </p>
               )}
 
@@ -44,12 +57,24 @@ function MainWeather({ weatherData, AQIData }) {
               </p>
 
               {temperatureUnit === "Celcius" ? (
-                <p className="main-weather-feelslike">
-                  Feels like {weatherData?.current?.feelslike_c}°
+                <p className="main-weather-feelslike"> Feels like 
+                  <WeatherData
+                         messageBefore={" "}
+                         alertToGet = {"temperatureAlert"} 
+                         comparator = {weatherData?.current?.feelslike_c}
+                         comparedAgainst = {"temperature"}
+                         extraMessage = {"°"}
+                         />
                 </p>
               ) : (
                 <p className="main-weather-feelslike">
-                  Feels like {weatherData?.current?.feelslike_f}°
+                  Feels like <WeatherData
+                         messageBefore={" "}
+                         alertToGet = {"temperatureAlert"} 
+                         comparator = {weatherData?.current?.feelslike_f}
+                         comparedAgainst = {"temperature"}
+                         extraMessage = {"°"}
+                         />
                 </p>
               )}
               <p>

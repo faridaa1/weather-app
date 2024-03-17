@@ -2,6 +2,7 @@ import { useState, useEffect } from "react"
 import axios from "axios"
 import MoreWeatherModal from '../components/MoreWeatherModal';
 import getIconPath from '../helpers/getIconPath'
+import WeatherData from "./WeatherData";
 
 
 function HourlyWeather({location}) {
@@ -35,8 +36,11 @@ function HourlyWeather({location}) {
 
     const hourlyWeatherList = []
 
+
+
     if (weatherData){
       let hourlyWeather = weatherData.forecast.forecastday[0].hour 
+
       for (let hour = 0; hour < 24; hour++){
         let formattedTime = hour.toString().padStart(2,'0')+":00" // Adds leading 0 to time
         hourlyWeatherList.push(
@@ -48,12 +52,33 @@ function HourlyWeather({location}) {
                   <img src={getIconPath(String(hourlyWeather[hour].condition.text).toLowerCase().trim())} alt="" /> 
               </div>
               <div className="hourlyDescription">
-                  {temperatureUnit === "Celcius" ? (
-                  <p>{hourlyWeather[hour].temp_c}°</p>
-                  ) : (
-                  <p>{hourlyWeather[hour].temp_f}°</p>
-                  )}
-                                  
+                
+
+                {
+              temperatureUnit === "Celcius" ? (
+                <p>
+                <WeatherData
+                messageBefore={""}
+                alertToGet = {"temperatureAlert"} 
+                comparator = {hourlyWeather[hour].temp_c}
+                comparedAgainst = {"temperature"}
+                extraMessage = {"°"}
+                />
+                </p>
+
+                ) : (
+
+                  <p>
+                <WeatherData
+                messageBefore={""}
+                alertToGet = {"temperatureAlert"} 
+                comparator = {hourlyWeather[hour].temp_f}
+                comparedAgainst = {"temperature"}
+                extraMessage = {"°"}
+                />
+                </p>
+                ) }
+                                                
                   <div className="hourlyWeatherText">
                       <p>{hourlyWeather[hour].condition.text}</p>
                   </div>

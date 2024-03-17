@@ -1,7 +1,8 @@
 import React, {useState, useEffect} from 'react';
+import SettingsAlert from '../components/SettingsAlert';
 
 
-function SettingsItem({item, options, onSelect}) {
+function SettingsItem({item, options, onSelect, message1Needed, format, itemName}) {
 
     const [selectedItem, setSelectedItem] = useState(() =>localStorage.getItem(item) || options[0]);
 
@@ -15,8 +16,10 @@ function SettingsItem({item, options, onSelect}) {
 
     useEffect (() => {
         localStorage.setItem(item,selectedItem);
-    }, [item, selectedItem])
+    }, [selectedItem])
+
     return(
+        <>
         <div className="settingsItem">
             <p>{item}</p>
             <select value={selectedItem} onChange={selected} onBlur={defaultSelected}>
@@ -27,6 +30,8 @@ function SettingsItem({item, options, onSelect}) {
                 ))}
             </select>
         </div>
+        <SettingsAlert alertName={item} unit={selectedItem} message1Needed={message1Needed} format={format} itemName={itemName}/>
+        </>
     )
 }
 

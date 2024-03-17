@@ -1,42 +1,7 @@
-// import React, {useState } from 'react';
-// import SettingsItem from '../components/SettingsItem';
-
-// function Settings() {
-//     const [toggled, setToggled] = useState(false);
-
-//     return (
-//         <div className="settings">
-//             <h1 className="settingsHeader">Settings</h1>
-//             <div className="settingsContainer">
-//                 <div className="settingsItem">
-//                     <p>Theme</p>
-//                     <button className={`themeToggle ${toggled ? "toggled" : ""}`} onClick={() => setToggled(!toggled)}>
-//                     <div className='toggleThumb'></div>
-//                     </button>
-//                 </div>
-
-//                 <SettingsItem item={"Temperature"} options={["Celcius","Farenheit"]} 
-//                 onSelect = {(selectedItem) => {localStorage.setItem("Temperature", selectedItem)}}/>
-
-//                 <SettingsItem item={"Wind Speed"} options={["km/h","mph"]}
-//                 onSelect = {(selectedItem) => {localStorage.setItem("Wind Speed", selectedItem)}}/>
-//                 <SettingsItem item={"Precipitation"} options={["mm","in"]}
-//                 onSelect = {(selectedItem) => {localStorage.setItem("Precipitation", selectedItem)}}/>
-
-//             </div>
-//         </div>
-
-//     )
-
-// }   
-
-// export default Settings
-
-
-import React, {useState, useEffect} from 'react';
-import SettingsItem from '../components/SettingsItem';
+import React, {useContext} from 'react';
 import { ThemeContext } from '../App';
-import { useContext } from 'react';
+import SettingsAlert from '../components/SettingsAlert';
+import SettingsItem from '../components/SettingsItem';
 
 function Settings() {
 
@@ -52,20 +17,40 @@ function Settings() {
         <div className="settings">
             <h1 className="settingsHeader">Settings</h1>
             <div className="settingsContainer">
-                <div className="settingsItem">
+                <div className="settingsItem themeToggle">
                     <p>Theme</p>
-                    <button className="themeToggle" onClick={handleThemeToggle}>
+                    <button className="toggle" onClick={handleThemeToggle}>
                     <div className='toggleThumb'></div>
                     </button>
                 </div>
 
-                <SettingsItem item={"Temperature"} options={["Celcius","Farenheit"]} 
-                onSelect = {(selectedItem) => {localStorage.setItem("Temperature", selectedItem)}}/>
+                <SettingsItem item={"Temperature"} 
+                options={["Celcius","Farenheit"]} 
+                message1Needed={true}
+                format={/^-?\d+(\.\d)?$/}
+                itemName={"temperature"}
+                onSelect = {(selectedItem) => {localStorage.setItem("temperature", selectedItem)}}/>
 
-                <SettingsItem item={"Wind Speed"} options={["km/h","mph"]}
-                onSelect = {(selectedItem) => {localStorage.setItem("Wind Speed", selectedItem)}}/>
-                <SettingsItem item={"Precipitation"} options={["mm","in"]}
-                onSelect = {(selectedItem) => {localStorage.setItem("Precipitation", selectedItem)}}/>
+                <SettingsItem item={"Wind Speed"} 
+                options={["km/h","mph"]} 
+                message1Needed={false}
+                format={/^\d+(\.\d)?$/}
+                itemName={"windSpeed"}
+                onSelect = {(selectedItem) => {localStorage.setItem("windSpeed", selectedItem)}}/>
+                
+                <SettingsItem item={"Precipitation"} 
+                options={["mm","in"]} 
+                message1Needed={false}
+                itemName={"precipitation"}
+                format={/^\d+(\.\d)?$/}
+                onSelect = {(selectedItem) => {localStorage.setItem("precipitation", selectedItem)}}/>
+
+
+                <SettingsAlert alertName={"Humidity"} 
+                unit={"%"} 
+                message1Needed={false} 
+                format={/^\d+(\.\d)?$/} 
+                itemName={"humidity"}/>
 
             </div>
         </div>

@@ -1,5 +1,6 @@
 import StatusBar from "./StatusBar";
 import { Link } from "react-router-dom";
+import WeatherData from "./WeatherData";
 
 function PrecipitationInfo({ weatherData }) {
   let precipitationUnit = localStorage.getItem("Precipitation");
@@ -14,11 +15,22 @@ function PrecipitationInfo({ weatherData }) {
             <p className="info-box-title">Precipitation</p>
             {precipitationUnit == "mm" ? (
               <p className="info-box-value">
-                {weatherData?.current?.precip_mm}mm
-              </p>
+              <WeatherData
+            messageBefore={""}
+            alertToGet = {"precipitationAlert"} 
+            comparator = {weatherData?.current?.precip_mm}
+            comparedAgainst = {"precipitation"}
+            extraMessage = {"mm"}
+            />
+            </p>
             ) : (
               <p className="info-box-value">
-                {weatherData?.current?.precip_in}in
+                <WeatherData
+            messageBefore={""}
+            alertToGet = {"precipitationAlert"} 
+            comparator = {weatherData?.current?.precip_in}
+            comparedAgainst = {"precipitation"}
+            extraMessage = {"in"}/>
               </p>
             )}
           </div>

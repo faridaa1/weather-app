@@ -1,4 +1,5 @@
 import getIconPath from '../helpers/getIconPath'
+import WeatherData from './WeatherData';
 
 function ForecastDetails({weatherData}) {
     let temperatureUnit = localStorage.getItem("Temperature");
@@ -31,22 +32,67 @@ function ForecastDetails({weatherData}) {
               <div className="forecastWindSpeed">
               <img src="../src/assets/forecastIcons/windspeed.svg" alt="Wind Speed" />
                   {windSpeedUnit == "km/h" ? (
-                  <p>{day.windspeed} km/h</p>
+                    <p> 
+                    <WeatherData
+                    messageBefore={""}
+                    alertToGet = {"windSpeedAlert"} 
+                    comparator = {day.windspeed}
+                    comparedAgainst = {"windSpeed"}
+                    extraMessage = {" km/h"}
+                    />
+                     km/h
+                        </p>
+
                   ) : (
-                      <p>{(day.windspeed * 0.621371).toFixed(1)} mph</p>
+
+                    <p>
+                    <WeatherData
+                    messageBefore={""}
+                    alertToGet = {"windSpeedAlert"} 
+                    comparator = {(day.windspeed * 0.621371).toFixed(1)}
+                    comparedAgainst = {"windSpeed"}
+                    extraMessage = {" mph"}
+                    />
+                        </p>
+
                   )}
               </div>
               <div className="forecastPrecipitation">
                 <img src="../src/assets/forecastIcons/precipitation.svg" alt="Precipitation" />
                   { precipitationUnit == "mm" ? (
-                  <p>{day.precip} mm</p>
+
+                  <p>
+                  <WeatherData
+                  messageBefore={""}
+                  alertToGet = {"precipitationAlert"} 
+                  comparator = {day.precip}
+                  comparedAgainst = {"precipitation"}
+                  extraMessage = {" mm"}
+                  />
+                      </p>
                   ) : (
-                  <p>{(day.precip/25.4).toFixed(1)} in</p>
+                  <p>
+                  <WeatherData
+                  messageBefore={""}
+                  alertToGet = {"precipitationAlert"} 
+                  comparator = {(day.precip/25.4).toFixed(1)}
+                  comparedAgainst = {"precipitation"}
+                  extraMessage = {" in"}
+                  />
+                      </p>
                   )}
               </div>
               <div className="forecastHumidity">
                 <img src="../src/assets/forecastIcons/humidity.svg" alt="Humidity" />
-                <p>{day.humidity}%</p>
+                <p>
+                <WeatherData
+                  messageBefore={""}
+                  alertToGet = {"humidityAlert"} 
+                  comparator = {day.humidity}
+                  comparedAgainst = {"humidity"}
+                  extraMessage = {"%"}
+                  />
+                      </p>
               </div>
               <div className="forecast">
                   <img className="forecastIcon" src={getIconPath(day.icon).toLowerCase().trim()} alt="" />
@@ -54,15 +100,63 @@ function ForecastDetails({weatherData}) {
               <div className="forecastTemperature">
                   {temperatureUnit === "Celcius" ? (
                   <div>
-                  <p>{day.temp}°</p>
-                  <p className='forecastTemp'>H: {day.tempmax}°</p>
-                  <p className='forecastTemp'>L: {day.tempmin}°</p>
+                    <p>
+                  <WeatherData
+                    messageBefore={""}
+                    alertToGet = {"temperatureAlert"} 
+                    comparator = {day.temp}
+                    comparedAgainst = {"temperature"}
+                    extraMessage = {"°"}
+                    />
+                      </p>
+                      <p className='forecastTemp'> H:
+                      <WeatherData
+                    messageBefore={" "}
+                    alertToGet = {"temperatureAlert"} 
+                    comparator = {day.tempmax}
+                    comparedAgainst = {"temperature"}
+                    extraMessage = {"°"}
+                    />
+                      </p>
+                      <p className='forecastTemp'> L:
+                      <WeatherData
+                    messageBefore={" "}
+                    alertToGet = {"temperatureAlert"} 
+                    comparator = {day.tempmin}
+                    comparedAgainst = {"temperature"}
+                    extraMessage = {"°"}
+                    />
+                      </p>
                   </div>
                   ) : (
                   <div>
-                  <p>{((day.temp * 1.8) + 32).toFixed(1)}°</p>
-                  <p className='forecastTemp'>H: {((day.temp * 1.8) + 32).toFixed(1)}°</p>
-                  <p className='forecastTemp'>L: {((day.temp * 1.8) + 32).toFixed(1)}°</p>
+                    <p>
+                  <WeatherData
+                    messageBefore={""}
+                    alertToGet = {"temperatureAlert"} 
+                    comparator = {((day.temp * 1.8) + 32).toFixed(1)}
+                    comparedAgainst = {"temperature"}
+                    extraMessage = {"°"}
+                    />
+                      </p>
+                      <p className='forecastTemp'> H:
+                      <WeatherData
+                    messageBefore={" "}
+                    alertToGet = {"temperatureAlert"} 
+                    comparator = {((day.tempmax * 1.8) + 32).toFixed(1)}
+                    comparedAgainst = {"temperature"}
+                    extraMessage = {"°"}
+                    />
+                      </p>
+                      <p className='forecastTemp'> L:
+                      <WeatherData
+                    messageBefore={" "}
+                    alertToGet = {"temperatureAlert"} 
+                    comparator = {((day.tempmin * 1.8) + 32).toFixed(1)}
+                    comparedAgainst = {"temperature"}
+                    extraMessage = {"°"}
+                    />
+                      </p>
                   </div>
                   )}
               </div>

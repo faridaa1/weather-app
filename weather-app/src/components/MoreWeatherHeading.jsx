@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import axios from 'axios'
 import '../index.css';
 import getIconPath from '../helpers/getIconPath'
+import WeatherData from './WeatherData';
 
 
 
@@ -35,16 +36,56 @@ function MoreWeatherHeading({location}) {
             </div>
           <div>
             {temperatureUnit === "Celcius" ? (
-              <p className='moreWeatherTemp'>{weatherData?.current?.temp_c}°</p>
-            ) : (
-              <p className='moreWeatherTemp'>{weatherData?.current?.temp_f}°</p>
+              <p className='moreWeatherTemp'>
+                <WeatherData
+                messageBefore = {""}
+                alertToGet = {"temperatureAlert"} 
+                comparator = {weatherData?.current?.temp_c}
+                comparedAgainst = {"temperature"}
+                extraMessage = {"°"}
+                />
+                </p>
+            ) : 
+            
+            (
+              <p className='moreWeatherTemp'>
+                <WeatherData
+              messageBefore = {""}
+              alertToGet = {"temperatureAlert"} 
+                comparator = {weatherData?.current?.temp_f}
+                comparedAgainst = {"temperature"}
+                extraMessage = {"°"}
+                />
+                </p>
             )}
             <p className='moreWeatherCondition'>{weatherData?.current?.condition?.text}</p>
 
             { temperatureUnit === "Celcius" ? (
-            <p className='moreWeatherFeelsLike'>Feels like {weatherData?.current?.feelslike_c}°</p> 
+              
+              <p className='moreWeatherFeelsLike'>
+                Feels like l
+              <WeatherData
+              messageBefore = {" "}
+              alertToGet = {"temperatureAlert"} 
+              comparator = {weatherData?.current?.feelslike_c}
+              comparedAgainst = {"temperature"}
+              extraMessage = {"°"}
+              />
+              </p>
+
             ) : (
-            <p className='moreWeatherFeelsLike'>Feels like {weatherData?.current?.feelslike_f}°</p> 
+
+              <p className='moreWeatherFeelsLike'>
+                Feels like
+              <WeatherData
+              messageBefore = {" "}
+              alertToGet = {"temperatureAlert"} 
+              comparator = {weatherData?.current?.feelslike_f}
+              comparedAgainst = {"temperature"}
+              extraMessage = {"°"}
+              />
+              </p>
+
             )}
           </div>
         </div>

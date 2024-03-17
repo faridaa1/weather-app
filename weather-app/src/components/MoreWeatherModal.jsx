@@ -1,5 +1,6 @@
 import '../index.css';
 import getIconPath from '../helpers/getIconPath'
+import WeatherData from './WeatherData';
 
 function MoreWeatherModal({time, closeModalHour, hourlyWeather}) {
   
@@ -19,23 +20,87 @@ function MoreWeatherModal({time, closeModalHour, hourlyWeather}) {
                 <img className = "weatherImage" src={getIconPath(hourlyWeather.condition.text.toLowerCase().trim())} alt="" />
                 <div>
                     {temperatureUnit === "Celcius" ? (
-                    <p>Temperature: {hourlyWeather.temp_c}°</p> 
+
+                    <p>Temperature: 
+                    <WeatherData
+                    messageBefore={" "}
+                    alertToGet = {"temperatureAlert"} 
+                    comparator = {hourlyWeather.temp_c}
+                    comparedAgainst = {"temperature"}
+                    extraMessage = {"°"}
+                    />
+                    </p>
+
                     ) : (
-                    <p>Temperature: {hourlyWeather.temp_f}°</p> 
+                        <p> Temperature: 
+                    <WeatherData
+                    messageBefore={" "}
+                    alertToGet = {"temperatureAlert"} 
+                    comparator = {hourlyWeather.temp_f}
+                    comparedAgainst = {"temperature"}
+                    extraMessage = {"°"}
+                    />
+                    </p>
                     )}
                     
                     {windSpeedUnit == "km/h" ? (
-                    <p>Wind Speed: {hourlyWeather.wind_kph} km/h ({hourlyWeather.wind_dir})</p>
+
+                    <p> Wind Speed: 
+                    <WeatherData
+                    messageBefore={" "}
+                    alertToGet = {"windSpeedAlert"} 
+                    comparator = {hourlyWeather.wind_kph}
+                    comparedAgainst = {"windSpeed"}
+                    extraMessage = {"km/h "}
+                    />
+                    {hourlyWeather.wind_dir}
+                    </p>
+
+
                     ) : (
-                        <p>Wind Speed: {hourlyWeather.wind_mph} mph ({hourlyWeather.wind_dir})</p>
+
+                    <p> Wind Speed: 
+                    <WeatherData
+                    messageBefore={" "}
+                    alertToGet = {"windSpeedAlert"} 
+                    comparator = {hourlyWeather.wind_mph}
+                    comparedAgainst = {"windSpeed"}
+                    extraMessage = {"mph "}
+                    />
+                    {hourlyWeather.wind_dir}
+                        </p>
                     )}
 
                     { precipitationUnit == "mm" ? (
-                    <p>Precipitation: {hourlyWeather.precip_mm} mm</p>
+                         <p> Precipitation: 
+                         <WeatherData
+                         messageBefore={" "}
+                         alertToGet = {"precipitationAlert"} 
+                         comparator = {hourlyWeather.precip_mm}
+                         comparedAgainst = {"precipitation"}
+                         extraMessage = {"mm"}
+                         />
+                             </p>
                     ) : (
-                    <p>Precipitation: {hourlyWeather.precip_in} in</p>
+                        <p> Precipitation: 
+                         <WeatherData
+                         messageBefore={" "}
+                         alertToGet = {"precipitationAlert"} 
+                         comparator = {hourlyWeather.precip_in}
+                         comparedAgainst = {"precipitation"}
+                         extraMessage = {"in"}
+                         />
+                             </p>
                     )}
-                    <p>Humidity: {hourlyWeather.humidity}%</p>
+                    
+                    <p> Humidity:
+                    <WeatherData
+                  messageBefore={" "}
+                  alertToGet = {"humidityAlert"} 
+                  comparator = {hourlyWeather.humidity}
+                  comparedAgainst = {"humidity"}
+                  extraMessage = {"%"}
+                  /></p>
                 </div>
             
             </div>
