@@ -24,18 +24,18 @@ export default function Settings() {
     // General structure of page
     return (
         <div className="settings">
-            <h1 className="settingsHeader">Settings</h1>
+            <h1 className="settings-header">Settings</h1>
 
             {/* Container for all settings items */}  
-            <div className="settingsContainer">
+            <div className="settings-container">
 
                 {/* Container for 'Theme' setting name, along with the toggle button */}
-                <div className="settingItem themeToggle">
+                <div className="setting-item theme-toggle">
                     <p>Theme</p>
 
                     {/* Button created for toggle, with additional div created to mimic toggleThumb */}
                     <button className="toggle" onClick={handleThemeToggle}>
-                        <div className='toggleThumb'></div>
+                        <div className='toggle-thumb'></div>
                     </button>
                 </div>
 
@@ -45,7 +45,7 @@ export default function Settings() {
                 <SettingItem 
                 settingName={"Temperature"} 
                 options={["Celcius","Farenheit"]} 
-                message1Needed={true}
+                minimumThresholdNeeded={true}
                 format={/^-?\d+(\.\d)?$/}
                 alertItemName={"temperature"}
                 onSelect = {(selectedItem) => {localStorage.setItem("temperature", selectedItem)}
@@ -54,7 +54,7 @@ export default function Settings() {
                 <SettingItem 
                 settingName={"Wind Speed"} 
                 options={["km/h","mph"]} 
-                message1Needed={false}
+                minimumThresholdNeeded={false}
                 format={/^\d+(\.\d)?$/}
                 alertItemName={"windSpeed"}
                 onSelect = {(selectedItem) => {localStorage.setItem("windSpeed", selectedItem)}
@@ -63,27 +63,21 @@ export default function Settings() {
                 <SettingItem 
                 settingName={"Precipitation"} 
                 options={["mm","in"]} 
-                message1Needed={false}
+                minimumThresholdNeeded={false}
                 alertItemName={"precipitation"}
                 format={/^\d+(\.\d)?$/}
                 onSelect = {(selectedItem) => {localStorage.setItem("precipitation", selectedItem)}
                 }/>
 
                 {/* Direct Component call made for Humdity as it doesnt have varying units, so isn't stored in
-                    localStorage (unlike the SettingItems)
+                    localStorage (unlike the SettingItems above)
                     
-                    SettingAlert call made so users can select notification for when Humidity is above a certain level
-                    
-                    Different props passed to SettingAlert:
-                    alertName:- Displays the Alert name users are potentially selecting
-                    unit:- When a user enters an input, the unit will be placeholder in the input field
-                           to ensure their data entered is in accordance with the unit 
-                    * message1Needed, format, alertItemName explained above */}
+                    SettingAlert call made so users can select notification for when Humidity is above a certain level  */}
                     
                 <SettingAlert 
                 alertName={"Humidity"} 
                 unit={"%"} 
-                message1Needed={false} 
+                minimumThresholdNeeded={false} 
                 format={/^\d+(\.\d)?$/} 
                 alertItemName={"humidity"}
                 />

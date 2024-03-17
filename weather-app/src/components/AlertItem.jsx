@@ -1,71 +1,126 @@
+import { useState } from "react";
 
-export default function AlertItem({alertName, errorMessage1, errorMessage2, setErrorMessage1, setErrorMessage2, unit, format, message1Needed, alertItemName}) {
+// Displays threshold inputs
+export default function AlertItem({alertName, minimumThresholdErrorMessage, maximumThresholdErrorMessage, setMinimumThresholdErrorMessage, setMaximumThresholdErrorMessage, unit, format, minimumThresholdNeeded, alertItemName}) {
+    /* Prop Reasonings:
+       alertName:- Used to display alert name 
+       minimumThresholdErrorMessage:- Stores state of error message of the minimum threshold input
+       maximumThresholdErrorMessage:- Stores state of error message of the maximum threshold input
+       setMinimumThresholdErrorMessage:- Calls function that sets error message of the minimum threshold
+       setMaximumThresholdErrorMessage- Calls function that sets error message of the maximum threshold
+       unit:- Used to determine what the placeholder text should be for the input
+       format:- Used to validate the inputs
+       minimumThresholdNeeded:- Used to determine if AlertItem requires a minimum threshold
+       alertItemName:- Used to determine the alert minimum/maximum key stored in localStorage */
+
 
     let alertMinimumName;
-    if(message1Needed)
-    {
-        alertMinimumName = alertItemName+"Minimum"
+    if(minimumThresholdNeeded) {
+        alertMinimumName = alertItemName+"Minimum" /* Stores name of alertMinimum key */
     }
-    let alertMaximumName = alertItemName+"Maximum"
-    // console.log(alertMinimumName, alertMaximumName)
+    let alertMaximumName = alertItemName+"Maximum" /* Stores name of alertMaximum key */
 
-    function validateAlertInput(event, setErrorMessage, messageType) {
+    // Used to store the inputs before setting in local storage
+    const[minimumValue, setMinimumValue] = useState(localStorage.getItem(alertMinimumName))
+    const[maximumValue, setMaximumValue] = useState(localStorage.getItem(alertMaximumName))
+
+    // Validates alert input 
+       
+    function validateAlertInput(event, setErrorMessage, messageType, setValue) {
         let input = event.target.value;
-        if (!(format).test(input))
-        {
+        setValue(input) // Updates value stored
+
+        // Tests input against provided format
+        if (!(format).test(input)) {
             setErrorMessage("Enter a valid number")
             return
         } 
-        if (alertItemName === "temperature"){
-            if (localStorage.getItem(alertMinimumName) !== null && 
-            messageType === "message2") {
-                if (parseFloat(event.target.value) <= parseFloat(localStorage.getItem("temperatureMinimum"))) {
-            setErrorMessage("Maximum temperature must be more than Minimum temperature")
-            return
+
+        /* Ensuring maximum value is above minimum value, and vice versa 
+           Only needed for temperature *alert name as it is the only one with minimum and maximum thresholds */
+        if (alertItemName === "temperature") {
+
+            // Checks maximum value input with minimum value if it exists in localStorage
+            if (minimumValue !== null && messageType === "maximumThresholdMessage") { 
+
+                // Checks if maximum is less than minimum
+                if (parseFloat(input) <= parseFloat(minimumValue)) {
+                    setErrorMessage("Maximum temperature must be more than Minimum temperature")
+                    return
+                } else {
+                    /* In the event that the minimumValue was not stored in localStorage previosuly (as it was invalid), it can now be 
+                    stored as it's less than the maximum value */
+                    localStorage.setItem(alertMinimumName, minimumValue)
                 }
-            } else if (localStorage.getItem(alertMaximumName) !== null && 
-            messageType === "message1") {
-                if (parseFloat(event.target.value) >= parseFloat(localStorage.getItem("temperatureMaximum"))) {
-            setErrorMessage("Minimum temperature must be less than Minimum temperature")
-            return
-                }}
+            } 
+            
+            // Checks minimum value input with maximum value if it exists in localStorage
+            else if (maximumValue !== null && messageType === "minimumThresholdMessage") {
+
+                // Checks if minimum is more than maximum
+                if (parseFloat(input) >= parseFloat(maximumValue)) {
+                    setErrorMessage("Minimum temperature must be less than Minimum temperature")
+                    return
+                } else {
+                    /* In the event that the maximumValue was not stored in localStorage previosuly (as it was invalid), it can now be 
+                    stored as it's more than the minimum value */
+                    localStorage.setItem(alertMaximumName, maximumValue)
+                }
+            }
             
         }
-        setErrorMessage(null) // Remove previous error message
-        if (messageType === "message1") {
+
+        // Remove previous error messages
+        setMinimumThresholdErrorMessage(null) 
+        setMaximumThresholdErrorMessage(null)
+        
+        // Updating values in localStorage when input is valid
+        if (messageType === "minimumThresholdMessage") {
             localStorage.setItem(alertMinimumName, input)
         } else {
             localStorage.setItem(alertMaximumName, input)
         }
     }
 
+    
+    // Displays div allowing users to configure the alert threshold(s)
     return (
         <>
-            {message1Needed && 
+            { // Only shows this message if a minimum threshold is needed 
+            minimumThresholdNeeded && 
 
-            <div className='settingItem'>
-                <p>{alertName} in <span className='orangeText'>ORANGE</span> When Below</p>
-                <div className='alertContainer'>
-                    <input className= "alertInput" 
+            // Designing div
+            <div className='setting-item'>
+                <p>{alertName} in <span className='orange-text'>ORANGE</span> When Below</p>
+                <div className='alert-container'>
+                    <input className= "alert-input" 
                     placeholder={unit}
-                    type="number" defaultValue={localStorage.getItem(alertMinimumName)} onChange={(event) => validateAlertInput(event, setErrorMessage1, "message1")}/> 
-                    {errorMessage1 !== null && (
-                    <p>{errorMessage1}</p>)}
+                    type="number" 
+                    // Storage of default value makes it easier for construction workers to retrieve previous values
+                    defaultValue={localStorage.getItem(alertMinimumName)} 
+                    onChange={(event) => validateAlertInput(event, setMinimumThresholdErrorMessage, "minimumThresholdMessage", setMinimumValue)}/> 
+
+                    {/* Display error message if it has a value */}
+                    {minimumThresholdErrorMessage !== null && (<p>{minimumThresholdErrorMessage}</p>)}
                 </div>
-            </div> }
+            </div> 
+            }
 
-            <div className='settingItem'>    
-                <p>{alertName} in <span className='redText'>RED</span> When Above</p>
-                <div className='alertContainer'>
-                    <input className= "alertInput" 
+            // Designing div
+            <div className='setting-item'>    
+                <p>{alertName} in <span className='red-text'>RED</span> When Above</p>
+                <div className='alert-container'>
+                    <input className= "alert-input" 
                     placeholder={unit}
+                    // Storage of default value makes it easier for construction workers to retrieve previous values
                     defaultValue={localStorage.getItem(alertMaximumName)}
-                    type="number" onChange={(event) => validateAlertInput(event, setErrorMessage2, "message2")}/> 
-                    {errorMessage2 !== null && (<p>{errorMessage2}</p>)}
+                    type="number" 
+                    onChange={(event) => validateAlertInput(event, setMaximumThresholdErrorMessage, "maximumThresholdMessage", setMaximumValue)}/> 
+
+                    {/* Display error message if it has a value */}
+                    {maximumThresholdErrorMessage !== null && (<p>{maximumThresholdErrorMessage}</p>)}
                 </div>
             </div>
         </>
     )
-
-
 }

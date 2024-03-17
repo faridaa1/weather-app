@@ -655,25 +655,9 @@ body{
 }
 
 
-.alertInput {
-  width: 8.75rem;
-  border-radius: 0.625rem;
-  padding-left: 0.313rem;
-  text-align: center;
-}
 
-.alertContainer {
-  display: flex;
-  flex-direction: column;
-  align-items: end;
-  justify-content: end;
-}
 
-.alertContainer p {
-  color: red;
-  font-size: 1rem;
-  margin-top: 0.1rem;
-}
+
 
 .degreesSymbol {
   position: absolute;
@@ -779,13 +763,6 @@ body{
 }
 
 
-.redText {
-  color: red;
-}
-
-.orangeText {
-  color: orange;
-}
 
 .mapInfoBox .info-box{
   z-index: 1000;
@@ -912,14 +889,14 @@ font-size: 1rem;
 }
 
 /* Styling settings header */
-.settingsHeader {
+.settings-header {
   font-size: 4rem;
   font-weight: 500;
   margin-bottom: 2.4rem;
 }
 
 /* Styling settings container, which contains the settings items */
-.settingsContainer {
+.settings-container {
   display: flex;
   flex-direction: column;
   font-size: 1.5rem;
@@ -955,7 +932,7 @@ font-size: 1rem;
 }
 
 /* Styling toggle thumb */
-.toggleThumb {
+.toggle-thumb {
   background-color: white;
   height: 1.75rem;
   width: 1.75rem;
@@ -963,7 +940,7 @@ font-size: 1rem;
   margin-left: 0.25rem;
   transition: left 0.15s ease; /* Adding smooth transition when toggled */
 
-  /* Placing toggleThumb within toggle */
+  /* Placing toggle-thumb within toggle */
   position: absolute;
   left: 3px;
   top: 50%;
@@ -971,21 +948,21 @@ font-size: 1rem;
 }
 
 /* Setting dark theme thumb colour */
-#darkTheme .toggleThumb {
+#darkTheme .toggle-thumb {
   background-color: #CCE2F0;
 }
 
 /* Moving toggle thumb when it enters dark theme to indicate that dark theme is switched on */
-#darkTheme .themeToggle .toggleThumb {
+#darkTheme .theme-toggle .toggle-thumb {
   left: calc(73px - 39px);
 }
 
 /**********************************/
 
-/***** Styles for SettingItem Component ******/ 
+/***** Styles for setting-item Component ******/ 
 
-/* Styling SettingItem div */
-.settingItem {
+/* Styling setting-item div */
+.setting-item {
   font-weight: 450;
   display: flex;
   justify-content: space-between;
@@ -993,7 +970,7 @@ font-size: 1rem;
 }
 
 /* Styling select tags to ensure consistency */
-.settingItem select {
+.setting-item select {
   border-radius: 0.625rem;
   padding-left: 0.313rem;
   width: 8.75rem;
@@ -1001,8 +978,19 @@ font-size: 1rem;
 }
 
 /* Setting dark theme select,and input background colours */
-#darkTheme .settingItem select, #darkTheme .settingItem input {
+#darkTheme .setting-item select, #darkTheme .setting-item input {
   background-color: #111A36;
+}
+
+
+/* Indicates to user that button is hovered over */
+.setting-item select:hover, .setting-item input:hover {
+  background: rgba(244, 249, 252, 0.698);
+}
+
+/* Setting dark theme hover colour */
+#darkTheme .setting-item select:hover, #darkTheme .setting-item input:hover {
+  background-color: #1b2a56aa;
 }
 
 /**********************************/
@@ -1010,15 +998,47 @@ font-size: 1rem;
 /***** Styles for SettingAlert Component ******/ 
 
 /* Moves toggle thumb when alert is toggled */
-.alertActive .toggleThumb
+.alert-active .toggle-thumb
 {
   left: calc(73px - 39px);
 }
 
 /**********************************/
 
-/***** Styles for  Component ******/ 
+/***** Styles for AlertItem Component ******/ 
 
+/* General styling of container */
+.alert-container {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  justify-content: end;
+}
+
+/* Styling error message */
+.alert-container p {
+  color: red;
+  font-size: 1rem;
+  margin-top: 0.1rem;
+}
+
+/* Styling input box */
+.alert-input {
+  width: 8.75rem;
+  border-radius: 0.625rem;
+  padding-left: 0.313rem;
+  text-align: center;
+}
+
+/* Adding red colour to elements within this class */
+.red-text {
+  color: red;
+}
+
+/* Adding orange colour to elements within this class */
+.orange-text {
+  color: orange;
+}
 /**********************************/
 
 /***** Styles for  Component ******/ 
