@@ -883,7 +883,6 @@ font-size: 1rem;
 /* Setting thumb colour for dark theme  */
 #darkTheme ::-webkit-scrollbar-thumb {
   background-color: rgb(192, 195, 197);
-  border-radius: 10px;
 }
 
 /* Setting hover colour for dark theme */
@@ -919,6 +918,61 @@ font-size: 1rem;
   overflow-y: auto; /* Overflow allows custom scrollbar to be designed*/
 }
 
+/* Styling toggle container */
+.toggle {
+  background: rgba(59, 117, 151, 0.5);
+  border-radius: 6.25rem;
+  width: 4.563rem;
+  height: 2.5rem;
+  transition: background-color 0.1s ease; /* Adding transition when background colour changes */
+  cursor: pointer; /* Lets user know toggle is clickable s*/
+  position: relative;
+}
+
+/* Setting dark theme colour */
+#darkTheme .toggle {
+  background-color: #111A36;
+}
+
+/* Indicates to user that button is hovered over */
+.toggle:hover {
+  background: rgba(59, 117, 151, 0.698);
+}
+
+/* Setting dark theme hover colour */
+#darkTheme .toggle:hover {
+  background-color: #1b2a56aa;
+}
+
+/* Styling toggle thumb */
+.toggleThumb {
+  background-color: white;
+  height: 1.75rem;
+  width: 1.75rem;
+  border-radius: 6.25rem;
+  margin-left: 0.25rem;
+  transition: left 0.15s ease; /* Adding smooth transition when toggled */
+
+  /* Placing toggleThumb within toggle */
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  transform: translate(0, -50%);
+}
+
+/* Setting dark theme thumb colour */
+#darkTheme .toggleThumb {
+  background-color: #CCE2F0;
+}
+
+/* Moving toggle thumb when it enters dark theme to indicate that dark theme is switched on */
+#darkTheme .themeToggle .toggleThumb {
+  left: calc(73px - 39px);
+}
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
 
 
 .settingsItem {
@@ -942,46 +996,6 @@ font-size: 1rem;
 #darkTheme .settingsItem input {
   background-color: #111A36;
 }
-
-.toggle {
-  background: rgba(59, 117, 151, 0.5);
-  border-radius: 100px;
-  width: 73px;
-  height: 40px;
-  transition: background-color 0.1s ease, border-color 0.2s ease;
-  cursor: pointer;
-  position: relative;
-  justify-self: center;
-}
-
-.toggleThumb {
-  background-color: white;
-  height: 28px;
-  width: 28px;
-  border-radius: 100px;
-  margin-left: 4px;
-  transition: left 0.15s ease;
-  position: absolute;
-  left: 3px;
-  top: 50%;
-  transform: translate(0, -50%);
-}
-
-#darkTheme .toggleThumb {
-  background-color: #CCE2F0;
-}
-
-#darkTheme .toggle {
-  background-color: #111A36;
-}
-
-#darkTheme .themeToggle .toggle .toggleThumb {
-  left: calc(73px - 39px);
-}
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
 
 /**********************************/
 
