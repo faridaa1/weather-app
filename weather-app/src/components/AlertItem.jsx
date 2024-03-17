@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 // Displays threshold inputs
 export default function AlertItem({alertName, minimumThresholdErrorMessage, maximumThresholdErrorMessage, setMinimumThresholdErrorMessage, setMaximumThresholdErrorMessage, unit, format, minimumThresholdNeeded, alertItemName}) {
@@ -14,12 +14,14 @@ export default function AlertItem({alertName, minimumThresholdErrorMessage, maxi
        alertItemName:- Used to determine the alert minimum/maximum key stored in localStorage */
 
       
-       const [minimumThresholdErrorMessage, setMinimumThresholdErrorMessage] = useState(null);
-       const [maximumThresholdErrorMessage, setMaximumThresholdErrorMessage] = useState(null);
+    //    const [minimumThresholdErrorMessage, setMinimumThresholdErrorMessage] = useState(null);
+    //    const [maximumThresholdErrorMessage, setMaximumThresholdErrorMessage] = useState(null);
 
-       setMinimumThresholdErrorMessage(null) 
-       setMaximumThresholdErrorMessage(null)
-    
+    // Clears previous error messages when component renders for the first time
+       useEffect(() => {
+        setMinimumThresholdErrorMessage(null);
+        setMaximumThresholdErrorMessage(null);
+    }, []); 
 
     let alertMinimumName;
     if(minimumThresholdNeeded) {
