@@ -1,33 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- (c) ammap.com | SVG weather icons -->
-<svg
-    version="1.1"
-    xmlns="http://www.w3.org/2000/svg"
-    xmlns:xlink="http://www.w3.org/1999/xlink"
-    width="64"
-    height="64"
-    viewbox="0 0 64 64">
-    <defs>
-        <filter id="blur" width="200%" height="200%">
-            <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
-            <feOffset dx="0" dy="4" result="offsetblur"/>
-            <feComponentTransfer>
-                <feFuncA type="linear" slope="0.05"/>
-            </feComponentTransfer>
-            <feMerge> 
-                <feMergeNode/>
-                <feMergeNode in="SourceGraphic"/> 
-            </feMerge>
-        </filter>
-    </defs>
-    <g filter="url(#blur)" id="cloudy">
-        <g transform="translate(20,10)">
-            <g class="am-weather-cloud-1">
-                <path d="M47.7,35.4     c0-4.6-3.7-8.2-8.2-8.2c-1,0-1.9,0.2-2.8,0.5c-0.3-3.4-3.1-6.2-6.6-6.2c-3.7,0-6.7,3-6.7,6.7c0,0.8,0.2,1.6,0.4,2.3     c-0.3-0.1-0.7-0.1-1-0.1c-3.7,0-6.7,3-6.7,6.7c0,3.6,2.9,6.6,6.5,6.7l17.2,0C44.2,43.3,47.7,39.8,47.7,35.4z" fill="#91C0F8" stroke="white" stroke-linejoin="round" stroke-width="1.2" transform="translate(-10,-8), scale(0.6)"/>
-            </g>
-            <g class="am-weather-cloud-2">
-                <path d="M47.7,35.4     c0-4.6-3.7-8.2-8.2-8.2c-1,0-1.9,0.2-2.8,0.5c-0.3-3.4-3.1-6.2-6.6-6.2c-3.7,0-6.7,3-6.7,6.7c0,0.8,0.2,1.6,0.4,2.3     c-0.3-0.1-0.7-0.1-1-0.1c-3.7,0-6.7,3-6.7,6.7c0,3.6,2.9,6.6,6.5,6.7l17.2,0C44.2,43.3,47.7,39.8,47.7,35.4z" fill="#57A0EE" stroke="#FFFFFF" stroke-linejoin="round" stroke-width="1.2" transform="translate(-20,-11)"/>
-            </g>
-        </g>
-    </g>
+<svg width="402" height="212" viewBox="0 0 402 212" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M215 105.846C215 125.813 198.82 142 178.854 142H48.06C21.519 142 0 120.479 0 93.9211C0 67.3708 21.519 45.8421 48.06 45.8421C50.4403 45.8421 52.78 46.0249 55.074 46.3575C65.9274 24.7959 88.2483 10 114.033 10C145.233 10 171.371 31.6708 178.237 60.7852C178.923 63.6921 179.417 66.6701 179.702 69.7039V69.7115C199.267 70.1583 215 86.1626 215 105.846Z" fill="url(#paint0_linear_676_494)"/>
+<path d="M401.35 153.371C401.35 185.323 375.436 211.225 343.458 211.225H133.974C91.4655 211.225 57 176.787 57 134.29C57 91.8041 91.4655 57.3542 133.974 57.3542C137.787 57.3542 141.534 57.6467 145.208 58.1789C162.591 23.6762 198.341 0 239.639 0C289.609 0 331.472 34.6774 342.47 81.266C343.567 85.9175 344.36 90.6828 344.815 95.5375V95.5497C376.151 96.2647 401.35 121.875 401.35 153.371Z" fill="url(#paint1_linear_676_494)"/>
+<defs>
+<linearGradient id="paint0_linear_676_494" x1="-7.46851e-08" y1="10.4395" x2="215.167" y2="10.4395" gradientUnits="userSpaceOnUse">
+<stop stop-color="#37C5F4"/>
+<stop offset="1" stop-color="#0D5167"/>
+</linearGradient>
+<linearGradient id="paint1_linear_676_494" x1="57" y1="0.703305" x2="401.618" y2="0.703303" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2EBBEA"/>
+<stop offset="1" stop-color="#0D82A9"/>
+</linearGradient>
+</defs>
 </svg>

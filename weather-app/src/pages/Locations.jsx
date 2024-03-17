@@ -102,10 +102,6 @@ function Locations() {
           </button>
         </div>
         <LocationMainWeather weatherData={currentWeather} />
-        {/* <p>{`${currentWeather?.location?.name}, ${currentWeather?.location?.country}`}</p>
-        <p>{currentWeather?.current?.condition?.text}</p>
-        <p>{currentWeather?.current?.temp_c}°</p>
-        <img src={`https:${currentWeather?.current?.condition?.icon}`} alt="" /> */}
         <button onClick={handlePinLocation}>
           <PinButton iconPath="../src/assets/buttonIcons/pin-dark.svg" text="Pin Location"/>
         </button>
@@ -115,8 +111,8 @@ function Locations() {
                 <button className='remove-pin-button' onClick={()=>removePinnedLocation(item.id)}>
                   <img src="../src/assets/buttonIcons/remove-pin.svg" alt="" />
                 </button>
-                  <Link className='location-weather-box-container' to="/">
-                    <LocationWeather onClick={()=>changeLocation(item.name)} location={item.name} />
+                  <Link onClick={()=>changeLocation(item.name)} className='location-weather-box-container' to="/">
+                    <LocationWeather  location={item.name} />
                   </Link>
               </li>
             

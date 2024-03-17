@@ -283,7 +283,7 @@ body{
 }
 
 .location-weather-info{
-  @apply flex flex-col items-start m-0 items-end
+  @apply flex flex-col  m-0 items-end
 }
 
 .location-weather-temp{
