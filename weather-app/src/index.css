@@ -5,6 +5,7 @@
 *{
   padding:0;
   margin:0;
+  font-family: Fredoka;
   }
 
 body{
@@ -93,43 +94,6 @@ body{
 
 .hourly-weather-item-icon{
   @apply h-14 mr-3
-}
-
-/* scroll bar styling */
-.hourly-weather-container::-webkit-scrollbar, .hourlyWeather::-webkit-scrollbar, .pinned-locations::-webkit-scrollbar{
-  @apply w-1.5 h-1.5 bg-transparent
-}
-
-
-.hourly-weather-container::-webkit-scrollbar-track, .hourlyWeather::-webkit-scrollbar-track, .pinned-locations::-webkit-scrollbar-track{
-  @apply bg-transparent
-}
-
-.hourly-weather-container::-webkit-scrollbar-thumb, .pinned-locations::-webkit-scrollbar-thumb, .hourlyWeather::-webkit-scrollbar-thumb{
-  @apply bg-gray rounded
-
-}
-
-.hourly-weather-container::-webkit-scrollbar-thumb:hover, .hourlyWeather::-webkit-scrollbar-thumb:hover, .pinned-locations::-webkit-scrollbar-thumb:hover {
-  @apply bg-lightgray
-}
-
-.hourlyWeather::-webkit-scrollbar-thumb {
-  background-color: #101935aa;
-  border-radius: 10px;
-}
-
-.hourlyWeather::-webkit-scrollbar-thumb:hover{
-  background-color: #101935;
-}
-
-#darkTheme .hourlyWeather::-webkit-scrollbar-thumb{
-  background-color: rgb(192, 195, 197);
-
-}
-
-#darkTheme .hourlyWeather::-webkit-scrollbar-thumb:hover{
-  background-color: #CCE2F0;
 }
 
 .main-weather-temp, .moreWeatherTemp{
@@ -229,36 +193,6 @@ body{
   font-size: 1.4rem;
 }
 
-/* scroll bar styling */
-.safetyMessages::-webkit-scrollbar {
-  @apply w-1.5 h-1.5 bg-transparent
-}
-
-.safetyMessages::-webkit-scrollbar-track{
-  @apply bg-transparent
-}
-
-.safetyMessages::-webkit-scrollbar-thumb:hover {
-  @apply bg-lightgray
-}
-
-.safetyMessages::-webkit-scrollbar-thumb {
-  background-color: #101935aa;
-  border-radius: 10px;
-}
-
-.safetyMessages::-webkit-scrollbar-thumb:hover {
-  background-color: #101935;
-}
-
-#darkTheme .safetyMessages::-webkit-scrollbar-thumb {
-  background-color: rgb(192, 195, 197);
-  border-radius: 10px;
-}
-
-#darkTheme .safetyMessages::-webkit-scrollbar-thumb:hover {
-  background-color: #CCE2F0;
-}
 
 .safetyHeader
 {
@@ -704,129 +638,7 @@ body{
   width: 100px;
 }
 
-.settings, .forecastContainer
-{
-  font-family: Fredoka;
-  padding: 20px;
-  min-height: 100vh;
-}
 
-.settingsHeader, .forecastHeader
-{
-  font-size: 64px;
-  font-weight: 500;
-  line-height: normal;
-  margin-bottom: 50px;
-}
-
-.settingsContainer
-{
-  display: flex;
-  flex-direction: column;
-  font-size: 24px;
-  gap: 20px;
-  max-height: 40.5rem;
-  overflow-y: auto;
-}
-
-
-/* scroll bar styling */
-.settingsContainer::-webkit-scrollbar {
-  @apply w-1.5 h-1.5 bg-transparent
-}
-
-
-.settingsContainer::-webkit-scrollbar-track{
-  @apply bg-transparent
-}
-
-.settingsContainer::-webkit-scrollbar-thumb:hover {
-  @apply bg-lightgray
-}
-
-.settingsContainer::-webkit-scrollbar-thumb {
-  background-color: #101935aa;
-  border-radius: 10px;
-}
-
-.settingsContainer::-webkit-scrollbar-thumb:hover {
-  background-color: #101935;
-}
-
-#darkTheme .settingsContainer::-webkit-scrollbar-thumb {
-  background-color: rgb(192, 195, 197);
-  border-radius: 10px;
-}
-
-#darkTheme .settingsContainer::-webkit-scrollbar-thumb:hover {
-  background-color: #CCE2F0;
-}
-
-.settingsItem
-{
-  font-weight: 450;
-  display: flex;
-  justify-content: space-between;
-  margin-right: 1rem;
-}
-
-.settingsItem select
-{
-  border-radius: 0.625rem;
-  padding-left: 0.313rem;
-  width: 8.75rem;
-  text-align: center;
-}
-
-#darkTheme .settingsItem select
-{
-  background-color: #111A36;
-}
-
-#darkTheme .settingsItem input
-{
-  background-color: #111A36;
-}
-
-.toggle
-{
-  background: rgba(59, 117, 151, 0.5);
-  border-radius: 100px;
-  width: 73px;
-  height: 40px;
-  transition: background-color 0.1s ease, border-color 0.2s ease;
-  cursor: pointer;
-  position: relative;
-  justify-self: center;
-}
-
-.toggleThumb {
-  background-color: white;
-  height: 28px;
-  width: 28px;
-  border-radius: 100px;
-  margin-left: 4px;
-  transition: left 0.15s ease;
-  position: absolute;
-  left: 3px;
-  top: 50%;
-  transform: translate(0, -50%);
-}
-
-#darkTheme .toggleThumb
-{
-  background-color: #CCE2F0;
-}
-
-#darkTheme .toggle
-{
-  background-color: #111A36;
-}
-
-#darkTheme .themeToggle .toggle .toggleThumb
-{
-  left: calc(73px - 39px);
-}
 
 .alertActive .toggleThumb
 {
@@ -956,37 +768,6 @@ body{
   margin-right: 10px;
 }
 
-/* scroll bar styling */
-.forecastItems::-webkit-scrollbar {
-  @apply w-1.5 h-1.5 bg-transparent
-}
-
-
-.forecastItems::-webkit-scrollbar-track{
-  @apply bg-transparent
-}
-
-.forecastItems::-webkit-scrollbar-thumb:hover {
-  @apply bg-lightgray
-}
-
-.forecastItems::-webkit-scrollbar-thumb {
-  background-color: #101935aa;
-  border-radius: 10px;
-}
-
-.forecastItems::-webkit-scrollbar-thumb:hover {
-  background-color: #101935;
-}
-
-#darkTheme .forecastItems::-webkit-scrollbar-thumb {
-  background-color: rgb(192, 195, 197);
-  border-radius: 10px;
-}
-
-#darkTheme .forecastItems::-webkit-scrollbar-thumb:hover {
-  background-color: #CCE2F0;
-}
 
 .redText {
   color: red;
@@ -1061,3 +842,306 @@ font-size: 1rem;
   border: 4px solid #CCE2F0;
 
 }
+
+.forecastContainer
+{
+  padding-left: 3rem;
+  padding-right: 3rem;
+  min-height: 100vh;
+}
+
+.forecastHeader
+{
+  font-size: 4rem;
+  font-weight: 500;
+  margin-bottom: 2.4rem;
+}
+
+/***** Styles for Scrollbar ******/ 
+
+/* Removing default scrollbar background */
+::-webkit-scrollbar {
+  @apply w-1.5 h-1.5 bg-transparent
+}
+
+/* Making track transparent for a more seamless look */
+::-webkit-scrollbar-track {
+  @apply bg-transparent
+}
+
+/* Setting colour for scrollbar thumb */
+::-webkit-scrollbar-thumb {
+  background-color: #101935aa;
+  border-radius: 10px;
+}
+
+/* Increasing darkness of colour on hover so user knows they are hovering */
+::-webkit-scrollbar-thumb:hover {
+  background-color: #101935;
+}
+
+/* Setting thumb colour for dark theme  */
+#darkTheme ::-webkit-scrollbar-thumb {
+  background-color: rgb(192, 195, 197);
+  border-radius: 10px;
+}
+
+/* Setting hover colour for dark theme */
+#darkTheme ::-webkit-scrollbar-thumb:hover {
+  background-color: #CCE2F0;
+}
+
+/**********************************/
+
+/***** Styles for Settings Component ******/ 
+
+/* Styling the overall settings page */
+.settings {
+  padding-left: 3rem;
+  padding-right: 3rem;
+  min-height: 100vh;
+}
+
+/* Styling settings header */
+.settingsHeader {
+  font-size: 4rem;
+  font-weight: 500;
+  margin-bottom: 2.4rem;
+}
+
+/* Styling settings container, which contains the settings items */
+.settingsContainer {
+  display: flex;
+  flex-direction: column;
+  font-size: 1.5rem;
+  gap: 1.25rem;
+  max-height: 40.5rem;
+  overflow-y: auto; /* Overflow allows custom scrollbar to be designed*/
+}
+
+
+
+.settingsItem {
+  font-weight: 450;
+  display: flex;
+  justify-content: space-between;
+  margin-right: 1rem;
+}
+
+.settingsItem select {
+  border-radius: 0.625rem;
+  padding-left: 0.313rem;
+  width: 8.75rem;
+  text-align: center;
+}
+
+#darkTheme .settingsItem select {
+  background-color: #111A36;
+}
+
+#darkTheme .settingsItem input {
+  background-color: #111A36;
+}
+
+.toggle {
+  background: rgba(59, 117, 151, 0.5);
+  border-radius: 100px;
+  width: 73px;
+  height: 40px;
+  transition: background-color 0.1s ease, border-color 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  justify-self: center;
+}
+
+.toggleThumb {
+  background-color: white;
+  height: 28px;
+  width: 28px;
+  border-radius: 100px;
+  margin-left: 4px;
+  transition: left 0.15s ease;
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  transform: translate(0, -50%);
+}
+
+#darkTheme .toggleThumb {
+  background-color: #CCE2F0;
+}
+
+#darkTheme .toggle {
+  background-color: #111A36;
+}
+
+#darkTheme .themeToggle .toggle .toggleThumb {
+  left: calc(73px - 39px);
+}
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+

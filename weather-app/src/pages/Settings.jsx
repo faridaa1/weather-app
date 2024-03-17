@@ -25,8 +25,10 @@ export default function Settings() {
         <div className="settings">
             <h1 className="settingsHeader">Settings</h1>
 
-            {/* Container for 'Theme' text, along with the toggle button */}
+            {/* Container for all settings items */}  
             <div className="settingsContainer">
+
+                {/* Container for 'Theme' setting name, along with the toggle button */}
                 <div className="settingsItem themeToggle">
                     <p>Theme</p>
 

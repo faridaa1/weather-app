@@ -24,7 +24,7 @@ function Home({AQIData}) {
   
     async function getWeather(location)  {
       try {
-        const res = await axios.get(baseURL, {params: {q:location, days:2, alerts:'yes', aqi:'yes'}})
+        const res = await axios.get(baseURL, {params: {q:location, days:2, alerts:'yes'}})
         setWeatherData(res.data)
         console.log(res.data)
       }catch(error) {
