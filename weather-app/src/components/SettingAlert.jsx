@@ -48,7 +48,7 @@ export default function SettingsAlert({alertName, unit, minimumThresholdNeeded, 
                 <p>{alertName} Alerts</p>
 
                 {/* Adds alert-active class to button if alert is on, this allows relevant styling to be applied when the toggle in on */}
-                <button className={`toggle ${localStorage.getItem(localStorageAlertName) === "true" ? 'alertActive' : ''}`} onClick={handleAlertToggle}>
+                <button className={`toggle ${localStorage.getItem(localStorageAlertName) === "true" ? 'alert-active' : ''}`} onClick={handleAlertToggle}>
                     <div className='toggle-thumb'></div> {/* Used to create toggle thumb */}
                 </button>
             </div>

@@ -954,8 +954,45 @@ font-size: 1rem;
 
 /* Moving toggle thumb when it enters dark theme to indicate that dark theme is switched on */
 #darkTheme .theme-toggle .toggle-thumb {
-  left: calc(73px - 39px);
+  left: calc(4.563rem - 2.438rem);
 }
+
+/* Mobile View */
+@media screen and (max-width: 768px) {
+
+  /* Reducing size */
+  .settings-header {
+    font-size: 3rem;
+    font-weight: 500;
+    padding-top: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  /* Reducing size */
+  .settings-container {
+    font-size: 1.3rem;
+    gap: 1.2rem;
+    overflow-y: auto; /* Overflow allows custom scrollbar to be designed*/
+  }
+
+  /* Reducing size */
+  .toggle {
+    width: 4rem;
+    height: 2rem;
+  }
+
+  /* Reducing size */
+  .toggle-thumb {
+    height: 1.5rem;
+    width: 1.5rem;
+  }
+
+  /* Reconfiguring left calculation */
+  #darkTheme .theme-toggle .toggle-thumb {
+  left: calc(4rem - 2.1rem);
+  }
+}
+
 
 /**********************************/
 
@@ -993,14 +1030,36 @@ font-size: 1rem;
   background-color: #1b2a56aa;
 }
 
+
+/* Mobile View */
+@media screen and (max-width: 768px) {
+
+  /* Reducing width */
+  .setting-item select {
+    width: 7.5rem;
+  }
+
+}
+
+
 /**********************************/
 
 /***** Styles for SettingAlert Component ******/ 
 
 /* Moves toggle thumb when alert is toggled */
-.alert-active .toggle-thumb
-{
-  left: calc(73px - 39px);
+.alert-active .toggle-thumb {
+  left: calc(4.563rem - 2.438rem);
+
+}
+
+/* Mobile View */
+@media screen and (max-width: 768px) {
+
+  /* Reconfiguring left calculation */
+  .alert-active .toggle-thumb {
+    left: calc(4rem - 2.1rem);
+    }
+
 }
 
 /**********************************/
@@ -1039,6 +1098,22 @@ font-size: 1rem;
 .orange-text {
   color: orange;
 }
+
+
+/* Mobile View */
+@media screen and (max-width: 768px) {
+  /* Styling error message */
+  .alert-container p {
+    font-size: 1rem;
+  }
+
+  /* Styling input box */
+.alert-input {
+  width: 7.5rem;
+  text-align: center;
+}
+}
+
 /**********************************/
 
 /***** Styles for  Component ******/ 
