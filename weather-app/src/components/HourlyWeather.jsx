@@ -46,10 +46,6 @@ export default function HourlyWeather({location, forecastURL, isMobileView}) {
     setOpenModalHour(false)
   }
 
-  useEffect(() => {
-    console.log("value", openModalHour);
-  }, [openModalHour]); 
-  
   // Retrieving temperature unit to ensure correct unit is displayed 
   let temperatureUnit = localStorage.getItem("temperature");
   
@@ -57,7 +53,6 @@ export default function HourlyWeather({location, forecastURL, isMobileView}) {
   const hourlyWeatherList = []
 
   // Ensuring the below executes when the weather data is defined
-
   if (weatherData) {
     // Weather forecast for day stored 
     let hourlyWeather = weatherData.forecast.forecastday[0].hour 
@@ -69,15 +64,19 @@ export default function HourlyWeather({location, forecastURL, isMobileView}) {
       let formattedTime = hour.toString().padStart(2,'0')+":00"
       // Creating div for hourly weather, using relevant values from API call (in weatherData)
       hourlyWeatherList.push(
-      // Making entire box clickable 
 
+      /* If the component is not being viewed in mobile view, it the hourly weather boxes will be clickable to
+         display a modal
+         If the component is being viewed in mobile view, the horuly weather boxes will not be clickable as the
+         information from the weather modal will be added to the more weather mobile view screen to make it more
+         compact. There is therefore no reason to click on the buttons */
       !isMobileView ? (
+        // Passing of relevant props to HourlyWeatherItem prop to deal with the structure of the hourly weather container
       <button className = 'more-hourly-weather-item' key={hour} onClick={() => {openModal(hour)}}> 
           <HourlyWeatherItem 
           formattedTime={formattedTime} 
           hour={hour} 
           hourlyWeather= {hourlyWeather[hour]}
-          temperatureUnit={temperatureUnit}
           openModalHour = {openModalHour}
           closeModal={closeModal}
           isMobileView={false}/>
@@ -89,12 +88,10 @@ export default function HourlyWeather({location, forecastURL, isMobileView}) {
           formattedTime={formattedTime} 
           hour={hour} 
           hourlyWeather= {hourlyWeather[hour]}
-          temperatureUnit={temperatureUnit}
           openModalHour={openModalHour}
           closeModal={closeModal}
           isMobileView={true}/>
         </div>
-        
         )
       )
     }
