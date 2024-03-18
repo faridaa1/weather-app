@@ -16,7 +16,6 @@ export default function MoreWeatherHeading({location, currentWeatherURL}) {
 
   /* Function calls api to retrieve current location 
      Sets default location to london if there is an error deriving the location */
-
   async function getWeather(location)  {
     try {
       const res = await axios.get(currentWeatherURL, {params: {q:location}})
@@ -32,7 +31,7 @@ export default function MoreWeatherHeading({location, currentWeatherURL}) {
     getWeather(location);
   },[]) 
   
-  // Retrieving temperature unit to ensure correct value is displayed 
+  // Retrieving temperature unit to ensure correct unit is displayed 
   let temperatureUnit = localStorage.getItem("temperature");
 
   // Displays more weather heading
