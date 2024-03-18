@@ -8,9 +8,10 @@ import WeatherData from './WeatherData';
 import HelpIcon from './HelpIcon';
 import Loading from './Loading';
 
-export default function MoreWeatherHeading({location, currentWeatherURL}) {
+export default function MoreWeatherHeading({location, currentWeatherURL, isMobileView}) {
   // Takes in location as a prop to extract its contents
   // currentWeatherURL is the URL for the API call
+  // isMobile view keeps track of whether component is in mobile view
 
   // Used to store result of API call
   const [weatherData, setWeatherData] = useState()
@@ -108,11 +109,14 @@ export default function MoreWeatherHeading({location, currentWeatherURL}) {
         </div>
 
         {/* Displaying help button; message passed to indicate to user that clicking the boxes
-            brings up extra weather details */}
+            brings up extra weather details 
+            No need to show help icon if the screen is not in mobile view since the buttons won't
+            be clickable, so won't require a message indicating that they should be clicked */}
+        {!isMobileView &&
         <div className='help-button'>
           <HelpIcon 
           messages={["Select the boxes below to display additional weather information"]}/>
-        </div>
+        </div>}
       </div>
   ) :
     // Display loading screen while waiting for data fetch

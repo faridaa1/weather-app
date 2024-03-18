@@ -1,17 +1,16 @@
 // Importing required dependencies
 import { useState, useEffect } from "react"
 import axios from "axios"
-import getIconPath from '../helpers/getIconPath'
 
 // Importing required components
-import MoreWeatherModal from '../components/MoreWeatherModal'
-import WeatherData from "./WeatherData"
 import Loading from "./Loading"
+import HourlyWeatherItem from "./HourlyWeatherItem"
 
 // Used to display weather for the rest of the day
-export default function HourlyWeather({location, forecastURL}) {
+export default function HourlyWeather({location, forecastURL, isMobileView}) {
   // location passed as prop as a source of weather data
   // forecastURL used to fetch data from API
+  // isMobile view keeps track of whether component is in mobile view
 
   // Created to store API weather data
   const [weatherData, setWeatherData] = useState()
@@ -66,62 +65,44 @@ export default function HourlyWeather({location, forecastURL}) {
     // Iterates through each weather hour forecast, setting the relevant weather data values
     for (let hour = 0; hour < 24; hour++) {
 
-      // Creating div for hourly weather
+      {/* Adding leading 0 to time to make it easier to indicate that it is the morning */}
+      let formattedTime = hour.toString().padStart(2,'0')+":00"
+      // Creating div for hourly weather, using relevant values from API call (in weatherData)
       hourlyWeatherList.push(
-      // Making entire box clickable
-      <button className = 'hourlyWeatherItem' key={hour} onClick={() => {openModal(hour)}}>
-          <p className="hourlyWeatherTime">{hour.toString().padStart(2,'0')+":00"}</p> {/* Adding leading 0 to time to make it easier to indicate that it is the morning */}
-          <div className="hourlyWeatherBody">
-            <div className="hourlyWeatherCondition">
-                <img src={getIconPath(String(hourlyWeather[hour].condition.text).toLowerCase().trim())} alt="" /> 
-            </div>
-            <div className="hourlyDescription">
-              
+      // Making entire box clickable 
 
-              {
-            temperatureUnit === "Celcius" ? (
-              <p>
-              <WeatherData
-              messageBefore={""}
-              alertToGet = {"temperatureAlert"} 
-              comparator = {hourlyWeather[hour].temp_c}
-              comparedAgainst = {"temperature"}
-              extraMessage = {"°"}
-              />
-              </p>
+      !isMobileView ? (
+      <button className = 'more-hourly-weather-item' key={hour} onClick={() => {openModal(hour)}}> 
+          <HourlyWeatherItem 
+          formattedTime={formattedTime} 
+          hour={hour} 
+          hourlyWeather= {hourlyWeather[hour]}
+          temperatureUnit={temperatureUnit}
+          openModalHour = {openModalHour}
+          closeModal={closeModal}
+          isMobileView={false}/>
+        </button>
+        ) : (
 
-              ) : (
-
-                <p>
-              <WeatherData
-              messageBefore={""}
-              alertToGet = {"temperatureAlert"} 
-              comparator = {hourlyWeather[hour].temp_f}
-              comparedAgainst = {"temperature"}
-              extraMessage = {"°"}
-              />
-              </p>
-              ) }
-                                              
-                <div className="hourlyWeatherText">
-                    <p>{hourlyWeather[hour].condition.text}</p>
-                </div>
-              </div>
-          </div>
-        {openModalHour === hour && 
-        <MoreWeatherModal 
-        time = {formattedTime} 
-        closeModal={closeModal} 
-        hourlyWeather={hourlyWeather[hour]}
-        />}
-      </button>
-      
+          <div className = 'more-hourly-weather-item' key={hour}> 
+          <HourlyWeatherItem 
+          formattedTime={formattedTime} 
+          hour={hour} 
+          hourlyWeather= {hourlyWeather[hour]}
+          temperatureUnit={temperatureUnit}
+          openModalHour={openModalHour}
+          closeModal={closeModal}
+          isMobileView={true}/>
+        </div>
+        
+        )
       )
     }
     
+    // Return div with all weather infomration
     return (
       <div>
-        <div className="hourlyWeather">
+        <div className="more-hourly-weather-container">
           {hourlyWeatherList}
         </div>
       </div>)
@@ -131,5 +112,4 @@ export default function HourlyWeather({location, forecastURL}) {
       <Loading />
     )
   }
-  
 }

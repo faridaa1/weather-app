@@ -526,78 +526,9 @@ body{
 
 }
 
-/* More Weather Page */
 
 
 
-.hourlyWeather
-{
-  font-family: Fredoka;
-  display: grid;
-  grid-template-columns: repeat(8,1fr);
-  grid-template-rows: repeat(3,1fr);
-  row-gap: 20px;
-  overflow-x: auto;
-  white-space: nowrap;
-  padding-left: 20px;
-  margin-left: 20px;
-  margin-right: 20px;
-  padding-top: 10px;
-  padding-bottom: 15px;
-}
-
-.hourlyWeatherItem
-{
-  padding: 4%;
-  border-radius: 10px;
-  background-color: #E4F4FF;
-  font-weight: 500;
-  margin-right: 70px;
-  font-size:x-large;
-  width: 360px;
-  height: 148px;
-  display: flex;
-}
-
-#darkTheme .hourlyWeatherItem
-{
-  background-color: #111A36;
-}
-
-.hourlyWeatherText
-{
-  font-weight: 400;
-}
-
-.hourlyWeatherCondition
-{
-  margin-right: 10px;
-  display: flex;
-}
-
-.hourlyWeatherCondition img
-{
-  height:50px;
-  margin-top: auto;
-  margin-bottom: auto;
-}
-
-.hourlyWeatherTime
-{
-  text-align: left;
-}
-
-.hourlyWeatherBody
-{
-  display: flex;
-}
-
-.hourlyDescription
-{
-  text-align: left;
-  margin-left: 10px;
-  text-transform: capitalize;
-}
 
 .modalBackground
 {
@@ -1230,6 +1161,169 @@ font-size: 1rem;
   width: auto;
   margin: auto;
 }
+/**********************************/
+
+
+/***** Styles for HourlyWeather Component ******/ 
+
+/* Defining container style */
+.more-hourly-weather-container {
+  display: grid;
+  grid-template-columns: repeat(8,1fr);
+  grid-template-rows: repeat(3,1fr);
+  row-gap: 20px;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding-left: 30px;
+  padding-right: 30px;
+  margin-left: 9rem;
+  margin-right: 9rem;
+  padding-top: 10px;
+  padding-bottom: 15px;
+  justify-self: center;
+  align-self: center;
+}
+
+/* Defining stlye of each hourly weather box */
+.more-hourly-weather-item {
+  padding: 4%;
+  border-radius: 10px;
+  background-color: #E4F4FF;
+  font-weight: 500;
+  margin-right: 70px;
+  font-size:x-large;
+  width: 360px;
+  height: 148px;
+  display: flex;
+  white-space: normal; /* Allow element to take up more space if needed */
+  flex-direction: column;
+}
+
+/* Setting dark theme background colour */
+#darkTheme .more-hourly-weather-item {
+  background-color: #111A36;
+}
+
+/* Mobile View */
+@media screen and (max-width: 768px) {
+
+  /* Defining container style */
+  .more-hourly-weather-container {
+    grid-template-columns: repeat(1,1fr);
+    grid-template-rows: repeat(24,1fr);
+    padding-left: 30px;
+    padding-right: 30px;
+    margin-left: 2rem;
+    margin-right: 2rem;
+    padding-bottom: 15px;
+    padding-top: 3rem;
+    max-height: 40rem;
+  }
+
+  /* Defining stlye of each hourly weather box */
+  .more-hourly-weather-item {
+    align-self: center;
+    font-size: large;
+    width: 29rem;
+    width: 100%;
+    height: 105px;
+    padding-top: 0.7rem;
+    display: flex;
+    white-space: normal; /* Allow element to take up more space if needed */
+    flex-direction: column;
+  }
+}
+
+/**********************************/
+
+
+/***** Styles for HourlyWeatherItem Component ******/ 
+
+/* Setting font weight */
+.more-hourly-weather-text {
+  font-weight: 400;
+}
+
+/* Aligning text */
+.more-hourly-weather-time {
+  text-align: left;
+}
+
+/* Aligning text */
+.more-hourly-weather-condition {
+  margin-right: 10px;
+  display: flex;
+  flex-direction: row;
+}
+
+/* Styling image */
+.more-hourly-weather-condition img {
+  height:50px;
+  width: 50px;
+  margin: auto;
+}
+
+/* Setting to flex so image and text are side by side */
+.more-hourly-weather-body {
+  display: flex;
+  text-transform: capitalize;
+  flex-direction: row;
+}
+
+/* Styling description */
+.more-hourly-weather-description {
+  text-align: left;
+  margin-left: 10px;
+}
+
+/* Mobile View */
+@media screen and (max-width: 768px) {
+
+  /* Setting to flex so image and text are side by side */
+  .more-hourly-weather-body {
+  }
+
+  /* Aligning text */
+  .more-hourly-weather-condition {
+    margin-right: 10px;
+    display: flex;
+    flex-direction: row;
+  }
+
+  /* Styling image */
+  .more-hourly-weather-condition img {
+    height:30px;
+    width: 30px;
+  }
+
+  /* Styling description */
+  .more-hourly-weather-description {
+    text-align: left;
+    margin-left: 10px;
+  }
+
+  .more-weather-and-modal {
+    display: flex;
+    justify-content: space-between;
+  }
+  
+}
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
 
 /**********************************/
 
@@ -1260,42 +1354,6 @@ font-size: 1rem;
   font-weight: 500;
   margin-bottom: 2.4rem;
 }
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
 
 /**********************************/
 
