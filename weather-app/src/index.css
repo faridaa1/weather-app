@@ -93,19 +93,19 @@ body{
   @apply h-14 mr-3
 }
 
-.main-weather-temp, .more-weather-temp{
+.main-weather-temp {
   @apply text-9xl font-medium my-0 p-0
 }
 
-.main-weather-text, .more-weather-condition{
+.main-weather-text {
   @apply font-medium text-2xl 
 }
 
-.main-weather-feelslike, .more-weather-feels-like{
+.main-weather-feelslike {
   @apply font-normal text-xl
 }
 
-.main-weather-info-container, .more-weather-heading{
+.main-weather-info-container{
   @apply grid grid-cols-20 grid-rows-layout items-center my-5 
 }
 
@@ -113,9 +113,7 @@ body{
   @apply mx-10 h-56 justify-self-end col-span-12
 }
 
-.more-weather-icon{
-  @apply mx-10 h-44
-}
+
 
 .horizontal-gradient-line {
   background-image: "linear-gradient(to right, rgb(159, 85, 181) 0%, rgb(44, 106, 187) 8.75%, rgb(82, 139, 213) 12.5%, rgb(103, 163, 222) 18.75%, rgb(142, 202, 240) 25%, rgb(155, 213, 244) 31.25%, rgb(172, 225, 253) 37.5%, rgb(194, 234, 255) 43.75%, rgb(255, 255, 208) 50%, rgb(254, 248, 174) 56.25%, rgb(254, 232, 146) 62.5%, rgb(254, 226, 112) 68.75%, rgb(253, 212, 97) 75%, rgb(244, 168, 94) 82.5%, rgb(244, 129, 89) 87.5%, rgb(244, 104, 89) 93.75%, rgb(244, 76, 73) 100%)";
@@ -529,19 +527,8 @@ body{
 }
 
 /* More Weather Page */
-.more-weather-heading
-{
-  font-family: Fredoka;
-  display: flex;
-  justify-content: center;
-  margin-top: 0;
-  padding-top: 30px;
-  text-transform: capitalize;
-}
 
-.more-weather{
-  min-height: 100vh;
-}
+
 
 .hourlyWeather
 {
@@ -672,10 +659,6 @@ body{
 }
 
 
-
-
-
-
 .degreesSymbol {
   position: absolute;
   right: 0;
@@ -732,6 +715,9 @@ body{
 {
   margin-right: auto;
   font-size: 24px;
+}
+.forecastNumericalDate{
+  font-size: 18px;
 }
 
 .forecastWindSpeed img, .forecastPrecipitation img, .forecastHumidity img, .forecastSun img
@@ -888,16 +874,12 @@ font-size: 1rem;
 
 /* Styling the overall settings page */
 .settings {
-  padding-left: 3rem;
-  padding-right: 3rem;
-  min-height: 100vh;
+  @apply pl-12 pr-12 min-h-screen flex flex-col items-center
 }
 
 /* Styling settings header */
 .settings-header {
-  font-size: 4rem;
-  font-weight: 500;
-  margin-bottom: 2.4rem;
+  @apply text-6xl font-medium mb-10 mt-4
 }
 
 /* Styling settings container, which contains the settings items */
@@ -908,6 +890,10 @@ font-size: 1rem;
   gap: 1.25rem;
   max-height: 40.5rem;
   overflow-y: auto; /* Overflow allows custom scrollbar to be designed*/
+}
+
+.settings-container {
+  @apply w-4/6  whitespace-nowrap 
 }
 
 /* Styling toggle container */
@@ -968,16 +954,14 @@ font-size: 1rem;
   /* Reducing size */
   .settings-header {
     font-size: 3rem;
-    font-weight: 500;
-    padding-top: 1rem;
     margin-bottom: 2rem;
   }
 
   /* Reducing size */
   .settings-container {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
+    width: 30rem;
     gap: 1.2rem;
-    overflow-y: auto; /* Overflow allows custom scrollbar to be designed*/
   }
 
   /* Reducing size */
@@ -997,7 +981,6 @@ font-size: 1rem;
   left: calc(4rem - 2.1rem);
   }
 }
-
 
 /**********************************/
 
@@ -1109,7 +1092,7 @@ font-size: 1rem;
 @media screen and (max-width: 768px) {
   /* Styling error message */
   .alert-container p {
-    font-size: 1rem;
+    font-size: rem;
   }
 
   /* Styling input box */
@@ -1120,19 +1103,133 @@ font-size: 1rem;
 }
 /**********************************/
 
-/***** Styles for  Component ******/ 
+/***** Styles for HelpIcon Component ******/ 
+
+/* Setting help icon dimensions */
+.help-icon img { 
+  @apply h-8 mt-4 w-auto
+}
+
+/* Defining styling of message container*/
+.help-icon-message-container {
+  @apply fixed flex top-0 left-0 w-full h-full bg-black bg-opacity-30 z-20 m-auto items-center justify-center
+}
+
+/* Styling messages */
+.help-icon-messages {
+  display: flex;
+  flex-direction: column;
+  font-size: 1.4rem;
+  justify-content: center;
+  background-color: #CCE2F0;
+  border: 0.25rem solid #111A36; /* Replace darkerblue with your desired color */
+  border-radius: 1.5rem; /* Adjust as needed */
+  padding: 1.25rem; /* Adjust as needed */
+}
+
+/* Setting dark theme background */
+#darkTheme .help-icon-messages {
+  background: #111A36;
+  border-color: #CCE2F0;
+}
+
+/* Ensuring close button is rightmost */
+.help-icon-close-button {
+  margin-left: auto;
+}
+
+/* Setting button hover colour */
+.help-icon-close-button:hover {
+  color: #101935aa;
+}
+
+/* Setting button hover colour */
+#darkTheme .help-icon-close-button:hover {
+  color: #8e9ea7;
+}
 
 /**********************************/
 
-/***** Styles for  Component ******/ 
+/***** Styles for MoreWeatherHeading Component ******/ 
+
+/* Styling format of heading */
+.more-weather-heading {
+  @apply flex m-0 justify-center pt-7
+}
+
+/* Styling container */
+.more-weather-details {
+  display: flex;
+  padding-bottom: 1.5rem;
+  text-transform: capitalize;
+  align-items: center;
+}
+
+/* Styling weaher icon */
+.more-weather-icon {
+  @apply mx-10 h-44
+}
+
+/***** Styles for MoreWeather Component ******/ 
+
+/* Setting height to entire viewport height */
+.more-weather {
+  @apply h-screen 
+}
 
 /**********************************/
 
-/***** Styles for  Component ******/ 
+/* Styling temperature text */
+.more-weather-temp {
+  @apply text-9xl font-medium my-0 p-0
+}
 
+/* Styling condition text */
+.more-weather-condition {
+  @apply font-medium text-2xl 
+}
+
+/* Styling feels like text */
+.more-weather-feels-like {
+  @apply font-normal text-xl
+}
+
+/* Positioning help button */
+.help-button {
+  position: absolute;
+  top: 0.313rem;
+  right: 0.7rem;
+}
+
+/* Mobile View */
+@media screen and (max-width: 768px) {
+
+  /* Styling container */
+  .more-weather-details {
+    padding-bottom: 0.7rem;
+  }
+
+  /* Styling weaher icon */
+  .more-weather-icon {
+    @apply mx-5 h-28
+  }
+
+  /* Styling temperature text */
+  .more-weather-temp {
+    @apply text-7xl font-medium my-0 p-0
+  }
+}
 /**********************************/
 
-/***** Styles for  Component ******/ 
+
+/***** Styles for Loading Component ******/ 
+
+/* Styling image */
+.loadingIcon {
+  height: 4rem;
+  width: auto;
+  margin: auto;
+}
 
 /**********************************/
 

@@ -6,7 +6,6 @@ import MoreWeather from "./pages/MoreWeather";
 import Locations from "./pages/Locations";
 import Forecast from "./pages/Forecast";
 import Settings from "./pages/Settings";
-import Navbar from "./components/Navbar";
 import SimpleWeatherMap from "./components/SimpleWeatherMap";
 import WindSpeedMap from "./components/WindSpeedMap";
 import { createContext, useState, useEffect } from "react";
@@ -23,8 +22,9 @@ function App() {
 
   const baseURL = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${latitude},${longitude}?unitGroup=uk&key=UNCZW366LC78U9FRJG55E2H6Q&contentType=json&elements=%2Baqieur`;
   const currentWeatherURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
+  const forecastURL = "https://api.weatherapi.com/v1/forecast.json?key=5f021a62c670420fac0160738241902&aqi=no"
 
-  async function getWeather(location) {
+    async function getWeather(location) {
     try {
       const res = await axios.get(baseURL);
       setWeatherData(res.data);
@@ -64,7 +64,7 @@ function App() {
             <Route path="/windspeedmap" element={<WindSpeedMap />} />
             <Route path="/humiditymap" element={<HumidityMap />} />
             <Route path="/precipitationmap" element={<PrecepitationMap />} />
-            <Route path="/moreWeather" element={<MoreWeather currentWeatherURL={currentWeatherURL}/>} />
+            <Route path="/moreWeather" element={<MoreWeather currentWeatherURL={currentWeatherURL} forecastURL={forecastURL}/>} />
             <Route path="/locations" element={<Locations />} />
             <Route
               path="/forecast"

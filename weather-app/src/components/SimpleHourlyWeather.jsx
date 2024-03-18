@@ -23,7 +23,8 @@ function SimpleHourlyWeather({weatherData}) {
         <div className="hourly-weather-item-container">
           <img className="hourly-weather-item-icon" src={getIconPath(String(hourlyWeatherCombined[i]?.condition?.text).toLowerCase().trim())} alt=""/>
           <div className="hourly-weather-item-text">
-            {<p className="hourly-weather-item-hour">{`${date.getHours()}:00`}</p>}
+
+            {<p className="hourly-weather-item-hour">{`${date.getHours().toString().padStart(2,0)}:00`}</p>}
             {<p className="hourly-weather-item-info">{hourlyWeatherCombined[i]?.condition?.text}</p>}
           </div>
         </div>

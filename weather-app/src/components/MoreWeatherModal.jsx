@@ -1,20 +1,24 @@
-import '../index.css';
 import getIconPath from '../helpers/getIconPath'
 import WeatherData from './WeatherData';
 
-function MoreWeatherModal({time, closeModalHour, hourlyWeather}) {
+function MoreWeatherModal({time, closeModal, hourlyWeather}) {
   
     let temperatureUnit = localStorage.getItem("temperature");
     let windSpeedUnit = localStorage.getItem("windSpeed");
     let precipitationUnit = localStorage.getItem("precipitation");
     
 
+    // Prevent button click from affecting clicking parent element (which would open the modal)
+    const handleModalClick = (event) => {
+        event.stopPropagation();
+      };
+
     return (
-      <div className='modalBackground'>
+      <div className='modalBackground' onClick={handleModalClick}>
         <div className='modalContainer'>
             <div className='modalHeader'>
                 <div className='modalTime'>{time}</div>
-                <button className = 'closeModal' onClick={() => closeModalHour(false)}>X</button>
+                <div className = 'closeModal' onClick={closeModal}>X</div>
             </div>
             <div className='modalBody'>
                 <img className = "weatherImage" src={getIconPath(hourlyWeather.condition.text.toLowerCase().trim())} alt="" />

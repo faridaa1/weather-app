@@ -16,13 +16,19 @@ export default function ForecastDetails({weatherData}) {
     let forecastDay = weatherData.days.slice(0, 14);
 
     forecastDay.map((day) => {
-      const options = { weekday: 'long' };
+      const options = { weekday: 'long', month: 'long', day: 'numeric' };
       const formattedDate = new Date(day.datetime).toLocaleDateString(undefined, options);
+
+      const [weekday, ...rest] = formattedDate.split(', ');
+      const numericalDate = rest.join(', ');
       
       forecastList.push(
       <div className = 'forecastItem' key={day.datetime}>
             <div className="forecastWeekday">
-              {formattedDate}
+              {weekday}
+              <div className='forecastNumericalDate'>
+                {numericalDate}
+              </div>
             </div>
             <div className="forecastSun">
               <img src="/src/assets/sunrise.svg" alt="" />

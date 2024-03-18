@@ -3,97 +3,119 @@ import { useEffect, useState } from 'react'
 import axios from 'axios'
 import getIconPath from '../helpers/getIconPath'
 
-// Improting required component
+// Improting required components
 import WeatherData from './WeatherData';
+import HelpIcon from './HelpIcon';
+import Loading from './Loading';
 
 export default function MoreWeatherHeading({location, currentWeatherURL}) {
   // Takes in location as a prop to extract its contents
   // currentWeatherURL is the URL for the API call
 
-  location = "reykjavic"
+  // Used to store result of API call
   const [weatherData, setWeatherData] = useState()
-  const [error, setError] = useState(false)
 
-  // const apiCurrentWeather = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
-
+  /* Function calls api to retrieve current location 
+     Sets default location to london if there is an error deriving the location */
   async function getWeather(location)  {
     try {
       const res = await axios.get(currentWeatherURL, {params: {q:location}})
       setWeatherData(res.data)
     } catch(error) {
-      setError(true)
-      console.error(error)
+      const res = await axios.get(currentWeatherURL, {params: {q:"London"}})
+      setWeatherData(res.data)
     }
   }
 
+  // Retrieves location when component first mounts
   useEffect(() => {
     getWeather(location);
   },[]) 
   
+  // Retrieving temperature unit to ensure correct unit is displayed 
   let temperatureUnit = localStorage.getItem("temperature");
 
+  // Displays more weather heading
   return (
-    <>
-    {error & <div>no data</div>}
+    weatherData ?  (
       <div className = 'more-weather-heading'>
-        <div>
-          <img className = 'more-weather-icon' src={getIconPath(weatherData?.current?.condition?.text.toLowerCase().trim())} alt="" />
+        <div className='more-weather-details'>
+          <div>
+            <img className = 'more-weather-icon' src={getIconPath(weatherData?.current?.condition?.text.toLowerCase().trim())} alt="" />
           </div>
-        <div>
-          {temperatureUnit === "Celcius" ? (
-            <p className='more-weather-temp'>
+
+          {/* Displays temperature unit based on value from local storage 
+              Call to WeatherData class made as if the value is above/below
+              a certain threshold the colour will change; necessary parameters
+              passed */}
+          <div>
+            {temperatureUnit === "Celcius" ? (
+              <p className='more-weather-temp'>
+                <WeatherData
+                messageBefore = {""}
+                alertToGet = {"temperatureAlert"} 
+                comparator = {weatherData?.current?.temp_c}
+                comparedAgainst = {"temperature"}
+                extraMessage = {"°"}
+                />
+                </p>
+            ) : 
+            
+            (
+              <p className='more-weather-temp'>
+                <WeatherData
+                messageBefore = {""}
+                alertToGet = {"temperatureAlert"} 
+                comparator = {weatherData?.current?.temp_f}
+                comparedAgainst = {"temperature"}
+                extraMessage = {"°"}
+                />
+              </p>
+            )}
+            <p className='more-weather-condition'>{weatherData?.current?.condition?.text}</p>
+
+            {/* Displays temperature unit based on value from local storage 
+              Call to WeatherData class made as if the value is above/below
+              a certain threshold the colour will change; necessary parameters
+              passed */}
+            {temperatureUnit === "Celcius" ? (
+              
+              <p className='more-weather-feels-like'>
+                Feels like
               <WeatherData
-              messageBefore = {""}
+              messageBefore = {" "}
               alertToGet = {"temperatureAlert"} 
-              comparator = {weatherData?.current?.temp_c}
+              comparator = {weatherData?.current?.feelslike_c}
               comparedAgainst = {"temperature"}
               extraMessage = {"°"}
               />
               </p>
-          ) : 
-          
-          (
-            <p className='more-weather-temp'>
+
+            ) : (
+
+              <p className='more-weather-feels-like'>
+                Feels like
               <WeatherData
-              messageBefore = {""}
+              messageBefore = {" "}
               alertToGet = {"temperatureAlert"} 
-              comparator = {weatherData?.current?.temp_f}
+              comparator = {weatherData?.current?.feelslike_f}
               comparedAgainst = {"temperature"}
               extraMessage = {"°"}
               />
-            </p>
-          )}
-          <p className='more-weather-condition'>{weatherData?.current?.condition?.text}</p>
+              </p>
+            )}
+          </div>
+        </div>
 
-          { temperatureUnit === "Celcius" ? (
-            
-            <p className='more-weather-feels-like'>
-              Feels like
-            <WeatherData
-            messageBefore = {" "}
-            alertToGet = {"temperatureAlert"} 
-            comparator = {weatherData?.current?.feelslike_c}
-            comparedAgainst = {"temperature"}
-            extraMessage = {"°"}
-            />
-            </p>
-
-          ) : (
-
-            <p className='more-weather-feels-like'>
-              Feels like
-            <WeatherData
-            messageBefore = {" "}
-            alertToGet = {"temperatureAlert"} 
-            comparator = {weatherData?.current?.feelslike_f}
-            comparedAgainst = {"temperature"}
-            extraMessage = {"°"}
-            />
-            </p>
-
-          )}
+        {/* Displaying help button; message passed to indicate to user that clicking the boxes
+            brings up extra weather details */}
+        <div className='help-button'>
+          <HelpIcon 
+          messages={["Select the boxes below to display additional weather information"]}/>
         </div>
       </div>
-    </>
+  ) :
+    // Display loading screen while waiting for data fetch
+    <Loading/>
   )
 }   
