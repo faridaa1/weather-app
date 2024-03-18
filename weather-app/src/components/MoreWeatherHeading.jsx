@@ -3,39 +3,41 @@ import { useEffect, useState } from 'react'
 import axios from 'axios'
 import getIconPath from '../helpers/getIconPath'
 
-// Improting required component
+// Improting required components
 import WeatherData from './WeatherData';
+import HelpIcon from './HelpIcon';
 
 export default function MoreWeatherHeading({location, currentWeatherURL}) {
   // Takes in location as a prop to extract its contents
   // currentWeatherURL is the URL for the API call
 
-  location = "reykjavic"
+  // Used to store result of API call
   const [weatherData, setWeatherData] = useState()
-  const [error, setError] = useState(false)
 
-  // const apiCurrentWeather = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
+  /* Function calls api to retrieve current location 
+     Sets default location to london if there is an error deriving the location */
 
   async function getWeather(location)  {
     try {
       const res = await axios.get(currentWeatherURL, {params: {q:location}})
       setWeatherData(res.data)
     } catch(error) {
-      setError(true)
-      console.error(error)
+      const res = await axios.get(currentWeatherURL, {params: {q:"London"}})
+      setWeatherData(res.data)
     }
   }
 
+  // Retrieves location when component first mounts
   useEffect(() => {
     getWeather(location);
   },[]) 
   
+  // 
   let temperatureUnit = localStorage.getItem("temperature");
 
   return (
-    <>
-    {error & <div>no data</div>}
       <div className = 'more-weather-heading'>
+        <div className='more-weather-details'>
         <div>
           <img className = 'more-weather-icon' src={getIconPath(weatherData?.current?.condition?.text.toLowerCase().trim())} alt="" />
           </div>
@@ -93,7 +95,11 @@ export default function MoreWeatherHeading({location, currentWeatherURL}) {
 
           )}
         </div>
+        </div>
+        <div className='help-button'>
+          <HelpIcon 
+          messages={["Select the boxes below to display additional weather information"]}/>
+        </div>
       </div>
-    </>
   )
 }   

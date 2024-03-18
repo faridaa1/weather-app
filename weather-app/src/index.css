@@ -527,19 +527,38 @@ body{
 }
 
 /* More Weather Page */
-.more-weather-heading
+
+.more-weather-heading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+}
+
+.more-weather-details
 {
   font-family: Fredoka;
   display: flex;
   justify-content: center;
-  margin-top: 0;
-  padding-top: 30px;
+  padding-top: 1.875rem;
+  padding-bottom: 1.5rem;
   text-transform: capitalize;
+  align-items: center;
+  margin: auto;
 }
 
 .more-weather{
   min-height: 100vh;
+  align-self: center;
 }
+
+.help-button {
+  position: absolute;
+  top: 0.313rem;
+  right: 0.625rem;
+}
+
+
 
 .hourlyWeather
 {
@@ -1118,7 +1137,50 @@ font-size: 1rem;
 }
 /**********************************/
 
-/***** Styles for  Component ******/ 
+/***** Styles for HelpIcon Component ******/ 
+
+/* Setting help icon dimensions */
+.help-icon img { 
+  @apply h-8 mt-4 w-auto
+}
+
+/* Defining styling of message container*/
+.help-icon-message-container {
+  @apply fixed flex top-0 left-0 w-full h-full bg-black bg-opacity-30 z-20 m-auto items-center justify-center
+}
+
+/* Styling messages */
+.help-icon-messages {
+  display: flex;
+  flex-direction: column;
+  font-size: 1.4rem;
+  justify-content: center;
+  background-color: #CCE2F0;
+  border: 0.25rem solid #111A36; /* Replace darkerblue with your desired color */
+  border-radius: 1.5rem; /* Adjust as needed */
+  padding: 1.25rem; /* Adjust as needed */
+}
+
+/* Setting dark theme background */
+#darkTheme .help-icon-messages {
+  background: #111A36;
+  border-color: #CCE2F0;
+}
+
+/* Ensuring close button is rightmost */
+.help-icon-close-button {
+  margin-left: auto;
+}
+
+/* Setting button hover colour */
+.help-icon-close-button:hover {
+  color: #101935aa;
+}
+
+/* Setting button hover colour */
+#darkTheme .help-icon-close-button:hover {
+  color: #8e9ea7;
+}
 
 /**********************************/
 
