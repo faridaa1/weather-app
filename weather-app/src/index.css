@@ -13,7 +13,7 @@ body{
 /* Homepage */
 
 .home-page{
-  @apply flex flex-col items-center max-h-dvh min-h-dvh
+  @apply flex flex-col items-center max-h-dvh min-h-dvh overflow-hidden
 
 }
 
