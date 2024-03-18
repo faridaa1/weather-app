@@ -97,7 +97,7 @@ function Home({AQIData}) {
         </div>
         
 
-            <SimpleHourlyWeather weatherData={ weatherData }/>
+            {/* <SimpleHourlyWeather weatherData={ weatherData }/> */}
           <div className='home-additional-info'>
             <WindInfo weatherData={ weatherData }/>
             <HumidityInfo weatherData={ weatherData }/>

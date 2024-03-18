@@ -2,6 +2,7 @@ import getIconPath from "../helpers/getIconPath";
 import "../index.css";
 import { Link } from "react-router-dom";
 import WeatherData from "./WeatherData";
+import SimpleHourlyWeather from "./SimpleHourlyWeather";
 
 function MainWeather({ weatherData }) {
   let date = new Date(weatherData?.location?.localtime);
@@ -24,12 +25,14 @@ function MainWeather({ weatherData }) {
           to={`/simpleweathermap?latitude=${weatherData?.location?.lat}&longitude=${weatherData?.location?.lon}&weatherData=${encodeURIComponent(JSON.stringify(weatherData))}`}
         >
           <div className="main-weather-info-container">
-            <img
+          <img
               className="main-weather-icon"
               src={getIconPath(weatherData?.current?.condition?.text.toLowerCase().trim())}
               alt=""
             />
-            <div className="main-weather-info">
+            
+            {/* <div className="main-weather-temp-text"> */}
+              <div className="main-weather-info">
               {temperatureUnit === "Celcius" ? (
                 <p className="main-weather-temp">
                    <WeatherData
@@ -55,7 +58,7 @@ function MainWeather({ weatherData }) {
               <p className="main-weather-text">
                 {weatherData?.current?.condition?.text}
               </p>
-
+              
               {temperatureUnit === "Celcius" ? (
                 <p className="main-weather-feelslike"> Feels like 
                   <WeatherData
@@ -77,24 +80,33 @@ function MainWeather({ weatherData }) {
                          />
                 </p>
               )}
-              <p>
-                Sunrise:{" "}
-                {weatherData?.forecast?.forecastday[0]?.astro?.sunrise.slice(
-                  0,
-                  5
-                )}
-              </p>
-              <p>
-                Sunset:{" "}
-                {weatherData?.forecast?.forecastday[0]?.astro?.sunset.slice(
-                  0,
-                  5
-                )}
-              </p>
+                <p className="sunrise-text">
+                  Sunrise:{" "}
+                  {weatherData?.forecast?.forecastday[0]?.astro?.sunrise.slice(
+                    0,
+                    5
+                  )}
+                </p>
+                <p className="sunset-text">
+                  Sunset:{" "}
+                  {weatherData?.forecast?.forecastday[0]?.astro?.sunset.slice(
+                    0,
+                    5
+                  )}
+                </p>
+            
+              </div>
+              
+
+              
+              
+              
              
-            </div>
+            {/* </div> */}
+            <SimpleHourlyWeather weatherData={ weatherData }/>
           </div>
         </Link>
+        
       </div>
     </>
   );

@@ -26,6 +26,16 @@ export default {
       },
       fontSize: {
         '5rem' : `4.5rem line-height: 1`
+      },
+      gridTemplateColumns: {
+        '20': 'repeat(20, minmax(0, 1fr))',
+      },
+      columnSpan: {
+        'span-20': 'span 20 / span 20',
+      },
+      gridTemplateRows: {
+        'layout': '12fr 5fr',
+        'layout2': '2fr 1fr',
       }
     },
     
