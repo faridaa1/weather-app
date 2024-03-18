@@ -5,7 +5,7 @@ export default function WeatherData({ messageBefore, alertToGet, comparator, com
     const maximum = parseFloat(localStorage.getItem(comparedAgainst+"Maximum"));
 
     return (
-        <span className={isActive && value < minimum ? "orangeText" : (isActive && value > maximum ? "redText" : "")}>
+        <span className={isActive && value < minimum ? "orange-text" : (isActive && value > maximum ? "red-text" : "")}>
             {messageBefore}{comparator}{extraMessage}
         </span>
     );

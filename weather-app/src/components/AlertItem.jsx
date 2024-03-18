@@ -14,9 +14,6 @@ export default function AlertItem({alertName, minimumThresholdErrorMessage, maxi
        alertItemName:- Used to determine the alert minimum/maximum key stored in localStorage */
 
       
-    //    const [minimumThresholdErrorMessage, setMinimumThresholdErrorMessage] = useState(null);
-    //    const [maximumThresholdErrorMessage, setMaximumThresholdErrorMessage] = useState(null);
-
     // Clears previous error messages when component renders for the first time
        useEffect(() => {
         setMinimumThresholdErrorMessage(null);
@@ -25,17 +22,16 @@ export default function AlertItem({alertName, minimumThresholdErrorMessage, maxi
 
     let alertMinimumName;
     if(minimumThresholdNeeded) {
-        alertMinimumName = alertItemName+"Minimum" /* Stores name of alertMinimum key */
+        alertMinimumName = alertItemName+"Minimum" /* Stores name of alertMinimum key in localStorage */
     }
-    let alertMaximumName = alertItemName+"Maximum" /* Stores name of alertMaximum key */
+    let alertMaximumName = alertItemName+"Maximum" /* Stores name of alertMaximum key in localStorage */
 
 
-    // Used to store the inputs before setting in local storage
+    // Used to store the inputs before setting it in local storage
     const[minimumValue, setMinimumValue] = useState(localStorage.getItem(alertMinimumName))
     const[maximumValue, setMaximumValue] = useState(localStorage.getItem(alertMaximumName))
 
-    // Validates alert input 
-       
+    // Validates alert input to ensure it follows the format in prop
     function validateAlertInput(event, setErrorMessage, messageType, setValue) {
         let input = event.target.value;
         setValue(input) // Updates value stored
@@ -44,6 +40,7 @@ export default function AlertItem({alertName, minimumThresholdErrorMessage, maxi
         if (!(format).test(input)) {
             console.log(input)
             if (input === "") {
+                console.log(input)
                 setErrorMessage("Enter a value") 
             }
             else if (alertItemName === "windSpeed" || alertItemName === "precipitation" || alertItemName === "humidity") {
@@ -89,14 +86,29 @@ export default function AlertItem({alertName, minimumThresholdErrorMessage, maxi
         }
 
         // Remove previous error messages
-        setMinimumThresholdErrorMessage(null) 
-        setMaximumThresholdErrorMessage(null)
+        // setMinimumThresholdErrorMessage(null) 
+        // setMaximumThresholdErrorMessage(null)
+        setErrorMessage(null)
         
         // Updating values in localStorage when input is valid
         if (messageType === "minimumThresholdMessage") {
             localStorage.setItem(alertMinimumName, input)
+
+            /* If the minimum value is valid, the maximum value must also be valid (so can have prior error messages cleared)
+               This is to double check the minimum value is not empty */
+            if (maximumValue !== "") {
+                setMaximumThresholdErrorMessage(null) 
+            }
+
         } else {
             localStorage.setItem(alertMaximumName, input)
+            console.log(minimumValue) 
+
+            /* If the maximum value is valid, the minimum value must also be valid (so can have prior error messages cleared)
+               This is to double check the minimum value is not empty */
+            if (minimumValue !== "") {
+                setMinimumThresholdErrorMessage(null) 
+            }
         }
     }
 
