@@ -4,11 +4,12 @@ import LocationWeather from '../components/LocationWeather'
 import PinButton from '../components/PinButton'
 import LocationMainWeather from '../components/LocationMainWeather'
 import { Link } from "react-router-dom"
+import Navbar from '../components/Navbar'
 // let nextLocationID = 0
 
 function Locations() {
   const [currentWeather, setCurrentWeather] = useState(0)
-  const [location, setLocation] = useState(localStorage.getItem('location') || 'London') //default location is 'London
+  const [location, setLocation] = useState(sessionStorage.getItem('location') || 'London') //default location is 'London
   const [pinnedLocations, setPinnedLocations] = useState([])
   const [suggestions, setSuggestions] = useState([]);
   const baseURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
@@ -171,6 +172,7 @@ function Locations() {
             
           ))}
         </ul>
+        <Navbar/>
       </div>
 
     </>

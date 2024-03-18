@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import MapComponent from "./MapComponent";
 import WindInfo from "./WindInfo";
+import Navbar from "./Navbar";
 
 function WindSpeedMap() {
   const [searchParams] = useSearchParams();
@@ -16,6 +17,7 @@ function WindSpeedMap() {
     <>
       <MapComponent latitude={latitude} longitude={longitude} url = {wind_speed_URL}/>
       <div className="mapInfoBox"><WindInfo weatherData={weatherData}/></div>
+      <Navbar/>
     </>
   );
 }

@@ -5,6 +5,7 @@ import { ThemeContext } from '../App';
 // Importing required components
 import SettingAlert from '../components/SettingAlert';
 import SettingItem from '../components/SettingItem';
+import Navbar from '../components/Navbar';
 
 // Displays settings availble for configuration
 export default function Settings() {
@@ -82,6 +83,7 @@ export default function Settings() {
                 alertItemName={"humidity"}
                 />
             </div>
+            <Navbar/>
         </div>
     )
 }   
