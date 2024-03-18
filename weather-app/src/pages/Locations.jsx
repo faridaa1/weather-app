@@ -4,14 +4,27 @@ import LocationWeather from '../components/LocationWeather'
 import PinButton from '../components/PinButton'
 import LocationMainWeather from '../components/LocationMainWeather'
 import { Link } from "react-router-dom"
+import Navbar from '../components/Navbar'
 // let nextLocationID = 0
 
 function Locations() {
   const [currentWeather, setCurrentWeather] = useState(0)
-  const [location, setLocation] = useState(localStorage.getItem('location') || 'London') //default location is 'London
+  const [location, setLocation] = useState(sessionStorage.getItem('location') || 'London') //default location is 'London
   const [pinnedLocations, setPinnedLocations] = useState([])
-
+  const [suggestions, setSuggestions] = useState([]);
   const baseURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
+
+  function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+      const later = () => {
+        clearTimeout(timeout);
+        func(...args);
+      };
+      clearTimeout(timeout);
+      timeout = setTimeout(later, wait);
+    };
+  };
   
   async function getWeather() {
     
@@ -24,6 +37,25 @@ function Locations() {
       console.error(error)
       }
     }
+
+  // Fetch suggestions for autocomplete
+  async function fetchSuggestions(input) {
+    if (!input) {
+      setSuggestions([]);
+      return;
+    }
+    try {
+      const apiKey = '24afa6bf14cf70d24823d0d32b074c50';
+      const url = `http://api.openweathermap.org/geo/1.0/direct?q=${input}&limit=5&appid=${apiKey}`;
+      const response = await axios.get(url);
+      setSuggestions(response.data);
+    } catch (error) {
+      console.error('Error fetching suggestions:', error);
+    }
+  }
+
+  // Debounce the fetchSuggestions function
+  const debouncedFetchSuggestions = debounce(fetchSuggestions, 300);
 
   useEffect(() => {
     getWeather()
@@ -92,14 +124,35 @@ function Locations() {
     }
   }, [pinnedLocations]);
 
+  function handleInputChange(e) {
+    const input = e.target.value;
+    setLocation(input);
+    debouncedFetchSuggestions(input);
+  }
+
   return (
     <>
       <div className='location-page'>
         <div className='location-search'>
-          <input className='location-searchbar' value={location} onChange={e => setLocation(e.target.value)}/>
+          <input className='location-searchbar' value={location} onChange={handleInputChange}/>
           <button type='submit' className='location-search-button' onClick={getWeather}>
             <img  className="search-button-icon" src="../src/assets/buttonIcons/search-dark.svg" alt=""/>
           </button>
+        </div>
+        <div className='suggestion-container'>
+        {suggestions.length > 0 && (
+            <ul className="suggestions-list">
+              {suggestions.map((suggestion, index) => (
+                <li key={index} onClick={() => {
+                  setLocation(suggestion.name);
+                  setSuggestions([]);
+                  getWeather(); // Optionally fetch weather immediately
+                }}>
+                  {suggestion.name}, {suggestion.country}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         <LocationMainWeather weatherData={currentWeather} />
         <button onClick={handlePinLocation}>
@@ -119,6 +172,7 @@ function Locations() {
             
           ))}
         </ul>
+        <Navbar/>
       </div>
 
     </>

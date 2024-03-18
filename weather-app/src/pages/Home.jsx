@@ -9,6 +9,7 @@ import '../index.css'
 import SafetyInfo from '../components/SafetyInfo';
 import UVModal from '../components/UVModal.jsx';
 import AlertModal from '../components/AlertModal.jsx';
+import Navbar from '../components/Navbar.jsx';
 
 export const LocationContext = React.createContext();
 
@@ -87,7 +88,7 @@ function Home({AQIData}) {
           </button>
           <button onClick={handleAlertButtonClick}>
             <img  className="warning-button-icon" src="../src/assets/buttonIcons/warning.svg" alt=""/>
-          </button>
+          </button> 
           <button onClick={handleCurrentLocation}>
             <img  className="currentloc-button-icon" src="../src/assets/buttonIcons/current_loc.svg" alt=""/>
           </button>
@@ -103,6 +104,7 @@ function Home({AQIData}) {
             <PrecipitationInfo weatherData={ weatherData }/>
             <SafetyInfo weatherData={ weatherData }  AQIData = { AQIData }/>
           </div>
+        <Navbar/>
       </div>
     )
 }   

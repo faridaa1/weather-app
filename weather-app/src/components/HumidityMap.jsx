@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import MapComponent from "./MapComponent";
 import HumidityInfo from "./HumidityInfo";
+import Navbar from "./Navbar";
 
 
 export default function HumidityMap() {
@@ -19,7 +20,8 @@ return(
   <>
     <MapComponent latitude={latitude} longitude={longitude} url = {wind_speed_URL}/>
     <div className="mapInfoBox"><HumidityInfo weatherData={weatherData}/></div>
-    </>
+    <Navbar/>
+  </>
     
 )
 }
