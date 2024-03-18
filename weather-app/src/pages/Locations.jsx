@@ -9,7 +9,7 @@ import Navbar from '../components/Navbar'
 
 function Locations() {
   const [currentWeather, setCurrentWeather] = useState(0)
-  const [location, setLocation] = useState(localStorage.getItem('location') || 'London') //default location is 'London
+  const [location, setLocation] = useState(sessionStorage.getItem('location') || 'London') //default location is 'London
   const [pinnedLocations, setPinnedLocations] = useState([])
 
   const baseURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
