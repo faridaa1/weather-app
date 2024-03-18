@@ -5,7 +5,7 @@ import { useSearchParams } from 'react-router-dom';
 // Importing required components
 import MoreWeatherHeading from '../components/MoreWeatherHeading';
 import HourlyWeather from '../components/HourlyWeather';
-
+import Navbar from '../components/Navbar';
 
 export default function MoreWeather({currentWeatherURL}) {
 
@@ -19,6 +19,7 @@ export default function MoreWeather({currentWeatherURL}) {
         <div className = "more-weather">
             <MoreWeatherHeading location={location} currentWeatherURL={currentWeatherURL}/>
             <HourlyWeather location={location}/>
+            <Navbar/>
         </div>
     )
 }   

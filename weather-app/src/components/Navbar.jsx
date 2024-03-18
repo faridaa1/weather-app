@@ -8,8 +8,8 @@ function Navbar() {
   const { theme, setTheme } = useContext(ThemeContext)
 
   return (
-    <ThemeContext.Provider value = {{theme, setTheme}}>
-      <div id = {theme}>
+    // <ThemeContext.Provider value = {{theme, setTheme}}>
+    //   <div id = {theme}>
         <ul className="navbar-container">
           <Link className="navbar-link"  to="/">
             <Button iconPath={"../src/assets/buttonIcons/home-dark.svg"} text={"Home"}/>
@@ -25,8 +25,8 @@ function Navbar() {
           </CustomLink>
           
         </ul>  
-      </div>
-    </ThemeContext.Provider>
+      //* </div>
+    //</ThemeContext.Provider> */
 
   )
 }

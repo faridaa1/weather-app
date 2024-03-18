@@ -4,6 +4,7 @@ import LocationWeather from '../components/LocationWeather'
 import PinButton from '../components/PinButton'
 import LocationMainWeather from '../components/LocationMainWeather'
 import { Link } from "react-router-dom"
+import Navbar from '../components/Navbar'
 // let nextLocationID = 0
 
 function Locations() {
@@ -119,6 +120,7 @@ function Locations() {
             
           ))}
         </ul>
+        <Navbar/>
       </div>
 
     </>

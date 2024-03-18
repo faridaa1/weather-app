@@ -2,6 +2,7 @@ import {  useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import MapComponent from "./MapComponent";
 import PrecipitationInfo from "./PrecipitationInfo";
+import Navbar from "./Navbar";
 
 function PrecepitationMap() {
   const [searchParams] = useSearchParams();
@@ -17,8 +18,9 @@ function PrecepitationMap() {
 
   return (
     <>
-        <MapComponent longitude = {longitude} latitude= {latitude} url = {precipitation_URL} />
-    <div className="mapInfoBox"><PrecipitationInfo weatherData={weatherData}/></div>
+      <MapComponent longitude = {longitude} latitude= {latitude} url = {precipitation_URL} />
+      <div className="mapInfoBox"><PrecipitationInfo weatherData={weatherData}/></div>
+      <Navbar/>
     </>
   );
 }
