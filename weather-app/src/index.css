@@ -326,6 +326,37 @@ body{
   @apply text-darkerblue 
 }
 
+.suggestion-container {
+  position: relative; 
+  margin-top: 8px; 
+  width: 50%;
+
+}
+.suggestions-list {
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+  border-radius: 4px; 
+  list-style: none; 
+  margin: 0; 
+  padding: 0; 
+  max-height: 200px; 
+  overflow-y: auto; 
+  z-index: 1000; 
+}
+.suggestions-list li {
+  padding: 10px 15px; 
+  cursor: pointer; 
+  border-bottom: 1px solid #eee; 
+}
+.suggestions-list li:hover {
+  background-color: #ededed;
+  transition: background-color 0.15s ease;
+}
+.suggestions-list li:last-child {
+  border-bottom: none;
+}
+
 .pin-button{
   @apply flex bg-lightblue2 px-3 py-2 rounded-2xl ml-2
 }
