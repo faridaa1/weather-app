@@ -11,8 +11,9 @@ export default function HumidityMap() {
   const weatherData = JSON.parse(decodeURIComponent(searchParams.get("weatherData")))
 
 
-  const wind_speed_URL =
-    "https://tile.openweathermap.org/map/wind_new/{z}/{x}/{y}.png?appid=92d4e1d9e4593238ea606746ee60bf13";
+  // const wind_speed_URL = "https://www.ventusky.com/?p={z};{x};{y}&l=humidity"
+  const wind_speed_URL = "https://www.ventusky.com/?p=29.49;26.36;8&l=humidity&t=20240318/03&src=link"
+    // "https://tile.openweathermap.org/map/wind_new/{z}/{x}/{y}.png?appid=92d4e1d9e4593238ea606746ee60bf13";
 
 return(
   <>

@@ -22,6 +22,7 @@ function App() {
   const [latitude, longitude] = location.split(",");
 
   const baseURL = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${latitude},${longitude}?unitGroup=uk&key=UNCZW366LC78U9FRJG55E2H6Q&contentType=json&elements=%2Baqieur`;
+  const currentWeatherURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
 
   async function getWeather(location) {
     try {
@@ -63,7 +64,7 @@ function App() {
             <Route path="/windspeedmap" element={<WindSpeedMap />} />
             <Route path="/humiditymap" element={<HumidityMap />} />
             <Route path="/precipitationmap" element={<PrecepitationMap />} />
-            <Route path="/moreWeather" element={<MoreWeather />} />
+            <Route path="/moreWeather" element={<MoreWeather currentWeatherURL={currentWeatherURL}/>} />
             <Route path="/locations" element={<Locations />} />
             <Route
               path="/forecast"

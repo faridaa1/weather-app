@@ -7,7 +7,7 @@ import MoreWeatherHeading from '../components/MoreWeatherHeading';
 import HourlyWeather from '../components/HourlyWeather';
 
 
-export default function MoreWeather() {
+export default function MoreWeather({currentWeatherURL}) {
 
     // Retrive location value from search parameter
     const [searchParams] = useSearchParams()
@@ -17,7 +17,7 @@ export default function MoreWeather() {
     return (
         // Making calls to components, passing location as a prop
         <div className = "more-weather">
-            <MoreWeatherHeading location={location}/>
+            <MoreWeatherHeading location={location} currentWeatherURL={currentWeatherURL}/>
             <HourlyWeather location={location}/>
         </div>
     )
