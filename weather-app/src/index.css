@@ -761,6 +761,9 @@ body{
   margin-right: auto;
   font-size: 24px;
 }
+.forecastNumericalDate{
+  font-size: 18px;
+}
 
 .forecastWindSpeed img, .forecastPrecipitation img, .forecastHumidity img, .forecastSun img
 {
