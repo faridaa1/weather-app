@@ -6,6 +6,7 @@ import getIconPath from '../helpers/getIconPath'
 // Improting required components
 import WeatherData from './WeatherData';
 import HelpIcon from './HelpIcon';
+import Loading from './Loading';
 
 export default function MoreWeatherHeading({location, currentWeatherURL}) {
   // Takes in location as a prop to extract its contents
@@ -36,6 +37,7 @@ export default function MoreWeatherHeading({location, currentWeatherURL}) {
 
   // Displays more weather heading
   return (
+    weatherData ?  (
       <div className = 'more-weather-heading'>
         <div className='more-weather-details'>
           <div>
@@ -112,5 +114,8 @@ export default function MoreWeatherHeading({location, currentWeatherURL}) {
           messages={["Select the boxes below to display additional weather information"]}/>
         </div>
       </div>
+  ) :
+    // Display loading screen while waiting for data fetch
+    <Loading/>
   )
 }   

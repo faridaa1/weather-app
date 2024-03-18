@@ -10,6 +10,8 @@ import Loading from "./Loading"
 
 // Used to display weather for the rest of the day
 export default function HourlyWeather({location, forecastURL}) {
+  // location passed as prop as a source of weather data
+  // forecastURL used to fetch data from API
 
   // Created to store API weather data
   const [weatherData, setWeatherData] = useState()
@@ -37,12 +39,17 @@ export default function HourlyWeather({location, forecastURL}) {
   // Updating modal state on click; only one modal for one hour block can be opened at a time
   const openModal = (hour) => {
     setOpenModalHour(hour)
+    console.log("yoo")
   }
 
   // Closing modal on button click
-  const closeModalHour = () => {
+  const closeModal = () => {
     setOpenModalHour(false)
   }
+
+  useEffect(() => {
+    console.log("value", openModalHour);
+  }, [openModalHour]); 
   
   // Retrieving temperature unit to ensure correct unit is displayed 
   let temperatureUnit = localStorage.getItem("temperature");
@@ -59,14 +66,11 @@ export default function HourlyWeather({location, forecastURL}) {
     // Iterates through each weather hour forecast, setting the relevant weather data values
     for (let hour = 0; hour < 24; hour++) {
 
-      // Adding leading 0 to time to make it easier to indicate that it is the morning
-      let formattedTime = hour.toString().padStart(2,'0')+":00" 
-
-      // Creating 
+      // Creating div for hourly weather
       hourlyWeatherList.push(
-      <div className = 'hourlyWeatherItem' key={hour}>
-        <button className="openModal" onClick={() => {openModal(hour)}}>
-          <p className="hourlyWeatherTime">{formattedTime}</p>
+      // Making entire box clickable
+      <button className = 'hourlyWeatherItem' key={hour} onClick={() => {openModal(hour)}}>
+          <p className="hourlyWeatherTime">{hour.toString().padStart(2,'0')+":00"}</p> {/* Adding leading 0 to time to make it easier to indicate that it is the morning */}
           <div className="hourlyWeatherBody">
             <div className="hourlyWeatherCondition">
                 <img src={getIconPath(String(hourlyWeather[hour].condition.text).toLowerCase().trim())} alt="" /> 
@@ -104,9 +108,14 @@ export default function HourlyWeather({location, forecastURL}) {
                 </div>
               </div>
           </div>
-        </button>
-        {openModalHour === hour && <MoreWeatherModal time = {formattedTime} location={location} closeModalHour={closeModalHour} openModalHour = {openModalHour} hourlyWeather={hourlyWeather[hour]}/>}
-      </div>
+        {openModalHour === hour && 
+        <MoreWeatherModal 
+        time = {formattedTime} 
+        closeModal={closeModal} 
+        hourlyWeather={hourlyWeather[hour]}
+        />}
+      </button>
+      
       )
     }
     

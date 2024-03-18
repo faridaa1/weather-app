@@ -1252,14 +1252,11 @@ font-size: 1rem;
 
 /***** Styles for Loading Component ******/ 
 
-/* Centering image */
+/* Styling image */
 .loadingIcon {
   height: 4rem;
   width: auto;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  margin: auto;
 }
 
 /**********************************/
