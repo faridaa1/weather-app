@@ -32,70 +32,82 @@ export default function MoreWeatherHeading({location, currentWeatherURL}) {
     getWeather(location);
   },[]) 
   
-  // 
+  // Retrieving temperature unit to ensure correct value is displayed 
   let temperatureUnit = localStorage.getItem("temperature");
 
+  // Displays more weather heading
   return (
       <div className = 'more-weather-heading'>
         <div className='more-weather-details'>
-        <div>
-          <img className = 'more-weather-icon' src={getIconPath(weatherData?.current?.condition?.text.toLowerCase().trim())} alt="" />
+          <div>
+            <img className = 'more-weather-icon' src={getIconPath(weatherData?.current?.condition?.text.toLowerCase().trim())} alt="" />
           </div>
-        <div>
-          {temperatureUnit === "Celcius" ? (
-            <p className='more-weather-temp'>
+
+          {/* Displays temperature unit based on value from local storage 
+              Call to WeatherData class made as if the value is above/below
+              a certain threshold the colour will change; necessary parameters
+              passed */}
+          <div>
+            {temperatureUnit === "Celcius" ? (
+              <p className='more-weather-temp'>
+                <WeatherData
+                messageBefore = {""}
+                alertToGet = {"temperatureAlert"} 
+                comparator = {weatherData?.current?.temp_c}
+                comparedAgainst = {"temperature"}
+                extraMessage = {"°"}
+                />
+                </p>
+            ) : 
+            
+            (
+              <p className='more-weather-temp'>
+                <WeatherData
+                messageBefore = {""}
+                alertToGet = {"temperatureAlert"} 
+                comparator = {weatherData?.current?.temp_f}
+                comparedAgainst = {"temperature"}
+                extraMessage = {"°"}
+                />
+              </p>
+            )}
+            <p className='more-weather-condition'>{weatherData?.current?.condition?.text}</p>
+
+            {/* Displays temperature unit based on value from local storage 
+              Call to WeatherData class made as if the value is above/below
+              a certain threshold the colour will change; necessary parameters
+              passed */}
+            {temperatureUnit === "Celcius" ? (
+              
+              <p className='more-weather-feels-like'>
+                Feels like
               <WeatherData
-              messageBefore = {""}
+              messageBefore = {" "}
               alertToGet = {"temperatureAlert"} 
-              comparator = {weatherData?.current?.temp_c}
+              comparator = {weatherData?.current?.feelslike_c}
               comparedAgainst = {"temperature"}
               extraMessage = {"°"}
               />
               </p>
-          ) : 
-          
-          (
-            <p className='more-weather-temp'>
+
+            ) : (
+
+              <p className='more-weather-feels-like'>
+                Feels like
               <WeatherData
-              messageBefore = {""}
+              messageBefore = {" "}
               alertToGet = {"temperatureAlert"} 
-              comparator = {weatherData?.current?.temp_f}
+              comparator = {weatherData?.current?.feelslike_f}
               comparedAgainst = {"temperature"}
               extraMessage = {"°"}
               />
-            </p>
-          )}
-          <p className='more-weather-condition'>{weatherData?.current?.condition?.text}</p>
-
-          { temperatureUnit === "Celcius" ? (
-            
-            <p className='more-weather-feels-like'>
-              Feels like
-            <WeatherData
-            messageBefore = {" "}
-            alertToGet = {"temperatureAlert"} 
-            comparator = {weatherData?.current?.feelslike_c}
-            comparedAgainst = {"temperature"}
-            extraMessage = {"°"}
-            />
-            </p>
-
-          ) : (
-
-            <p className='more-weather-feels-like'>
-              Feels like
-            <WeatherData
-            messageBefore = {" "}
-            alertToGet = {"temperatureAlert"} 
-            comparator = {weatherData?.current?.feelslike_f}
-            comparedAgainst = {"temperature"}
-            extraMessage = {"°"}
-            />
-            </p>
-
-          )}
+              </p>
+            )}
+          </div>
         </div>
-        </div>
+
+        {/* Displaying help button; message passed to indicate to user that clicking the boxes
+            brings up extra weather details */}
         <div className='help-button'>
           <HelpIcon 
           messages={["Select the boxes below to display additional weather information"]}/>
