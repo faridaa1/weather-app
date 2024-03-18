@@ -934,16 +934,12 @@ font-size: 1rem;
 
 /* Styling the overall settings page */
 .settings {
-  padding-left: 3rem;
-  padding-right: 3rem;
-  min-height: 100vh;
+  @apply pl-12 pr-12 min-h-screen flex flex-col items-center
 }
 
 /* Styling settings header */
 .settings-header {
-  font-size: 4rem;
-  font-weight: 500;
-  margin-bottom: 2.4rem;
+  @apply text-6xl font-medium mb-10 mt-4
 }
 
 /* Styling settings container, which contains the settings items */
@@ -954,6 +950,10 @@ font-size: 1rem;
   gap: 1.25rem;
   max-height: 40.5rem;
   overflow-y: auto; /* Overflow allows custom scrollbar to be designed*/
+}
+
+.settings-container {
+  @apply w-4/6  whitespace-nowrap 
 }
 
 /* Styling toggle container */
@@ -1014,16 +1014,14 @@ font-size: 1rem;
   /* Reducing size */
   .settings-header {
     font-size: 3rem;
-    font-weight: 500;
-    padding-top: 1rem;
     margin-bottom: 2rem;
   }
 
   /* Reducing size */
   .settings-container {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
+    width: 30rem;
     gap: 1.2rem;
-    overflow-y: auto; /* Overflow allows custom scrollbar to be designed*/
   }
 
   /* Reducing size */
@@ -1043,7 +1041,6 @@ font-size: 1rem;
   left: calc(4rem - 2.1rem);
   }
 }
-
 
 /**********************************/
 
@@ -1155,7 +1152,7 @@ font-size: 1rem;
 @media screen and (max-width: 768px) {
   /* Styling error message */
   .alert-container p {
-    font-size: 1rem;
+    font-size: rem;
   }
 
   /* Styling input box */
