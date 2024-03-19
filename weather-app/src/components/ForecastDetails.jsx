@@ -1,183 +1,109 @@
-// Importing required dependencies/components
+// Perfoming necessary imports
 import getIconPath from '../helpers/getIconPath'
-import WeatherData from './WeatherData';
+import getWindSpeed from '../helpers/getWindSpeed'
+import getTemperature from '../helpers/getTemperature'
+import getPrecipitation from '../helpers/getPrecipitation'
+import getHumidity from '../helpers/getHumidity'
+import Loading from '../components/Loading'
 
+// Displays 14 day forecast
 export default function ForecastDetails({weatherData}) {
 
-  // Retrieving relevant values from local storage 
-  let temperatureUnit = localStorage.getItem("temperature");
-  let windSpeedUnit = localStorage.getItem("windSpeed");
-  let precipitationUnit = localStorage.getItem("precipitation");
-  
-
+  // Array created to store forecast details
   const forecastList = []
 
-  if (weatherData){
-    let forecastDay = weatherData.days.slice(0, 14);
+  // When the weather data is available, extract its data
+  if (weatherData) {
 
+    let forecastDay = weatherData.days;
+
+    /* Extract the sunset, sunrise, wind speed, precipitation, humidity and temperature of each day
+       These are values important for the construction worker to know in advance */
     forecastDay.map((day) => {
+      
+      // Displaying the date of the forecast, and setting the format of it
       const options = { weekday: 'long', month: 'long', day: 'numeric' };
       const formattedDate = new Date(day.datetime).toLocaleDateString(undefined, options);
 
+      /* Separates weekday from the rest of the date (day and month)
+         In relation to styling this allows the day to be on one line, and the
+         day (numerical) and month to be on the next line. Emphasising the day might be important
+         for construction workers to quickly identify which day of the week the forecast is for,
+         while the day (numerical) and month act as supplementary information in case more detail is
+         needed */
       const [weekday, ...rest] = formattedDate.split(', ');
       const numericalDate = rest.join(', ');
       
       forecastList.push(
-      <div className = 'forecastItem' key={day.datetime}>
-            <div className="forecastWeekday">
-              {weekday}
-              <div className='forecastNumericalDate'>
-                {numericalDate}
-              </div>
-            </div>
-            <div className="forecastSun">
-              <img src="/src/assets/forecastIcons/sunrise.svg" alt="" />
-              {day.sunrise.slice(0,5)}
-            </div>
-            <div id = "forecastSunrise" className="forecastSun">
-              <img src="/src/assets/forecastIcons/sunset.svg" alt="" />
-              {day.sunset.slice(0,5)}
-            </div>
-            <div className="forecastWindSpeed">
-            <img src="../src/assets/forecastIcons/windspeed.svg" alt="Wind Speed" />
-                {windSpeedUnit == "km/h" ? (
-                  <p> 
-                  <WeatherData
-                  messageBefore={""}
-                  alertToGet = {"windSpeedAlert"} 
-                  comparator = {day.windspeed}
-                  comparedAgainst = {"windSpeed"}
-                  extraMessage = {" km/h"}
-                  />
-                      </p>
+      <div className = 'forecast-item' key={day.datetime}>
 
-                ) : (
+        {/* Displaying the weekday of the forecast day */}
+        <div className="forecast-weekday">
+          {weekday}
+          <div className='forecast-numerical-date'>
+            {numericalDate}
+          </div>
+        </div>
 
-                  <p>
-                  <WeatherData
-                  messageBefore={""}
-                  alertToGet = {"windSpeedAlert"} 
-                  comparator = {(day.windspeed * 0.621371).toFixed(1)}
-                  comparedAgainst = {"windSpeed"}
-                  extraMessage = {" mph"}
-                  />
-                      </p>
-
-                )}
-            </div>
-            <div className="forecastPrecipitation">
-              <img src="../src/assets/forecastIcons/precipitation.svg" alt="Precipitation" />
-                { precipitationUnit == "mm" ? (
-
-                <p>
-                <WeatherData
-                messageBefore={""}
-                alertToGet = {"precipitationAlert"} 
-                comparator = {day.precip}
-                comparedAgainst = {"precipitation"}
-                extraMessage = {" mm"}
-                />
-                    </p>
-                ) : (
-                <p>
-                <WeatherData
-                messageBefore={""}
-                alertToGet = {"precipitationAlert"} 
-                comparator = {(day.precip/25.4).toFixed(1)}
-                comparedAgainst = {"precipitation"}
-                extraMessage = {" in"}
-                />
-                    </p>
-                )}
-            </div>
-            <div className="forecastHumidity">
-              <img src="../src/assets/forecastIcons/humidity.svg" alt="Humidity" />
+        {/* Displaying sunrise/sunset */}
+        <div className="forecastSun">
+          <img src="/src/assets/forecastIcons/sunrise.svg" alt="" />
+          {/* Only hours and minutes of time need to be shown */}
+          {day.sunrise.slice(0,5)}
+        </div>
+        <div id = "forecastSunrise" className="forecastSun">
+          <img src="/src/assets/forecastIcons/sunset.svg" alt="" />
+          {day.sunset.slice(0,5)}
+        </div>
+        
+        <div className="forecastWindSpeed">
+        <img src="../src/assets/forecastIcons/windspeed.svg" alt="Wind Speed" />
+              <p> 
+                {getWindSpeed(day.windspeed, (day.windspeed * 0.621371).toFixed(1))}
+              </p>
+        </div>
+        <div className="forecastPrecipitation">
+          <img src="../src/assets/forecastIcons/precipitation.svg" alt="Precipitation" />
+            <p>
+              {getPrecipitation(day.precip, (day.precip/25.4).toFixed(1))}
+            </p>
+        </div>
+        <div className="forecastHumidity">
+          <img src="../src/assets/forecastIcons/humidity.svg" alt="Humidity" />
+          <p>
+            {getHumidity(day.humidity)}
+          </p>
+        </div>
+        <div className="forecast">
+            <img className="forecastIcon" src={getIconPath(day.icon).toLowerCase().trim()} alt="" />
+        </div>
+        <div className="forecastTemperature">
+            <div>
               <p>
-              <WeatherData
-                messageBefore={""}
-                alertToGet = {"humidityAlert"} 
-                comparator = {day.humidity}
-                comparedAgainst = {"humidity"}
-                extraMessage = {"%"}
-                />
-                    </p>
+                {getTemperature(day.temp, ((day.temp * 1.8) + 32).toFixed(1))}
+              </p>
+                <p className='forecastTemp'> H:
+                  {getTemperature(day.tempmax, ((day.tempmax * 1.8) + 32).toFixed(1))}
+                </p>
+                <p className='forecastTemp'> L:
+                  {getTemperature(day.tempmin, ((day.tempmin * 1.8) + 32).toFixed(1))}
+                </p>
             </div>
-            <div className="forecast">
-                <img className="forecastIcon" src={getIconPath(day.icon).toLowerCase().trim()} alt="" />
-            </div>
-            <div className="forecastTemperature">
-                {temperatureUnit === "Celcius" ? (
-                <div>
-                  <p>
-                <WeatherData
-                  messageBefore={""}
-                  alertToGet = {"temperatureAlert"} 
-                  comparator = {day.temp}
-                  comparedAgainst = {"temperature"}
-                  extraMessage = {"°"}
-                  />
-                    </p>
-                    <p className='forecastTemp'> H:
-                    <WeatherData
-                  messageBefore={" "}
-                  alertToGet = {"temperatureAlert"} 
-                  comparator = {day.tempmax}
-                  comparedAgainst = {"temperature"}
-                  extraMessage = {"°"}
-                  />
-                    </p>
-                    <p className='forecastTemp'> L:
-                    <WeatherData
-                  messageBefore={" "}
-                  alertToGet = {"temperatureAlert"} 
-                  comparator = {day.tempmin}
-                  comparedAgainst = {"temperature"}
-                  extraMessage = {"°"}
-                  />
-                    </p>
-                </div>
-                ) : (
-                <div>
-                  <p>
-                <WeatherData
-                  messageBefore={""}
-                  alertToGet = {"temperatureAlert"} 
-                  comparator = {((day.temp * 1.8) + 32).toFixed(1)}
-                  comparedAgainst = {"temperature"}
-                  extraMessage = {"°"}
-                  />
-                    </p>
-                    <p className='forecastTemp'> H:
-                    <WeatherData
-                  messageBefore={" "}
-                  alertToGet = {"temperatureAlert"} 
-                  comparator = {((day.tempmax * 1.8) + 32).toFixed(1)}
-                  comparedAgainst = {"temperature"}
-                  extraMessage = {"°"}
-                  />
-                    </p>
-                    <p className='forecastTemp'> L:
-                    <WeatherData
-                  messageBefore={" "}
-                  alertToGet = {"temperatureAlert"} 
-                  comparator = {((day.tempmin * 1.8) + 32).toFixed(1)}
-                  comparedAgainst = {"temperature"}
-                  extraMessage = {"°"}
-                  />
-                    </p>
-                </div>
-                )}
-            </div>
+        </div>
       </div>
       );});
 
     return (
       <div>
-        <div className="forecastItems">
+        <div className="forecast-items">
           {forecastList}
         </div>
       </div>)
 
+  } else {
+    // Display loading screen while data is being fetched
+    return (
+      <Loading />
+    )
   }
-    
 }

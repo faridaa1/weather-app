@@ -2,22 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-*{
+* {
   @apply p-0 m-0 font-Fredoka
-  }
+}
 
-body{
+body {
     @apply max-h-dvh min-h-dvh
 }
 
 /* Homepage */
 
-.home-page{
+.home-page {
   @apply flex flex-col items-center max-h-dvh min-h-dvh overflow-hidden
 
 }
 
-.main-weather{
+.main-weather {
   @apply font-Fredoka flex flex-col justify-center items-center px-6 pt-6 gap-6
 }
 
@@ -536,126 +536,6 @@ body{
 }
 
 
-
-
-
-
-
-
-
-
-.degreesSymbol {
-  position: absolute;
-  right: 0;
-  margin-right: 0.4rem;
-}
-
-.forecastItems
-{
-  display: flex;
-  flex-direction: column;
-  row-gap: 25px;
-  overflow-y: auto; /* Added to enable vertical scrollbar */
-  height: 680px;
-}
-
-.forecastIcon {
-  height: 50px;
-}
-
-.forecast-header
-{
-  margin-bottom: 15px;
-}
-
-.forecastItem
-{
-  display: flex;
-  column-gap: 10px;
-  font-weight: 500;
-  font-size: 19px;
-  justify-content: right;
-  background-color: #E4F4FF;
-  padding: 10px;
-  padding-left: 20px;
-  padding-right: 20px;
-  border-radius: 10px;
-  align-items: center;
-  margin-right: 7px;
-  white-space: nowrap;
-}
-
-#darkTheme .forecastItem img
-{
-  filter: invert(79%) sepia(3%) saturate(4562%) hue-rotate(191deg) brightness(119%) contrast(88%);
-}
-
-
-#darkTheme .forecastItem
-{
-  background-color: #111A36;
-}
-
-.forecastWeekday
-{
-  margin-right: auto;
-  font-size: 24px;
-}
-.forecastNumericalDate{
-  font-size: 18px;
-}
-
-.forecastWindSpeed img, .forecastPrecipitation img, .forecastHumidity img, .forecastSun img
-{
-  height: 47px;
-  width: auto;
-  margin-bottom: 9px;
-}
-
-.forecastSun img
-{
-  object-fit: cover;
-}
-
-.forecastWindSpeed, .forecastPrecipitation, .forecastHumidity, .forecastSun
-{
-  display: flex;
-  flex-direction: column;
-  margin-left: 10px;
-  width: 90px;
-  text-align: center;
-}
-
-.forecastTemperature
-{
-  font-size: 24px;
-  width: 40px;
-  text-align: center;
-  display: flex;
-  justify-content: center;
-  margin-left: 1rem;
-}
-
-.forecastTemp
-{
-  font-size: 1rem;
-}
-
-.forecastSun {
-  margin-right: 10px;
-}
-
-#forecastSunrise
-{
-  margin-right: 10px;
-}
-
-
-
-
-
-
-
 /***** Styles for Scrollbar ******/ 
 
 /* Removing default scrollbar background */
@@ -849,8 +729,6 @@ body{
   }
 
 }
-
-
 /**********************************/
 
 /***** Styles for SettingAlert Component ******/ 
@@ -923,6 +801,7 @@ body{
 }
 /**********************************/
 
+
 /***** Styles for HelpIcon Component ******/ 
 
 /* Setting help icon dimensions */
@@ -972,9 +851,8 @@ body{
 #darkTheme .help-icon-close-button:hover {
   color: #8e9ea7;
 }
-
-
 /**********************************/
+
 
 /***** Styles for MoreWeatherHeading Component ******/ 
 
@@ -995,6 +873,8 @@ body{
 .more-weather-icon {
   @apply mx-10 h-44
 }
+/**********************************/
+
 
 /***** Styles for MoreWeather Component ******/ 
 
@@ -1003,6 +883,7 @@ body{
   @apply h-screen 
 }
 /**********************************/
+
 
 /* Styling temperature text */
 .more-weather-temp {
@@ -1258,6 +1139,7 @@ body{
 }
 /**********************************/
 
+
 /***** Styles for Map Component ******/ 
 
 /* Defining dimensions */
@@ -1408,6 +1290,7 @@ body{
 }
 /**********************************/
 
+
 /***** Styles for PrecipitationMap Component ******/ 
 /* Styling gradient */
 .precipitation-gradient {
@@ -1416,6 +1299,7 @@ body{
   rgba(20, 20, 255, 0.9));
 }
 /**********************************/
+
 
 /***** Styles for SimpleWeatherMap Component ******/ 
 
@@ -1446,6 +1330,7 @@ body{
   gap: 2.45rem;
 }
 /**********************************/
+
 
 /***** Styles for SimpleWeatherInfoBox Component ******/ 
 
@@ -1499,6 +1384,7 @@ font-size: 1rem;
 }
 /**********************************/
 
+
 /***** Styles for Forecast Component ******/ 
 
 /* Defines styling of overall container */
@@ -1512,22 +1398,125 @@ font-size: 1rem;
 .forecast-header {
   font-size: 4rem;
   font-weight: 500;
-  margin-bottom: 2.4rem;
+  margin-bottom: 15px;
+}
+/**********************************/
+
+
+/***** Styles for ForecastDetails Component ******/ 
+
+/* Defining container for forecast items */
+.forecast-items {
+  display: flex;
+  flex-direction: column;
+  row-gap: 25px;
+  overflow-y: auto; /* Added to enable vertical scrollbar */
+  height: 680px;
 }
 
+/* Defining styling of forecast item */
+.forecast-item {
+  display: flex;
+  column-gap: 10px;
+  font-weight: 500;
+  background-color: #E4F4FF;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 20px;
+  padding-right: 20px;
+  border-radius: 10px;
+  align-items: center;
+  margin-right: 7px;
+  white-space: nowrap;
+}
+
+/* Moving weekday text to left */
+.forecast-weekday {
+  margin-right: auto;
+  font-size: 24px;
+}
+
+/* Setting font size */
+.forecast-numerical-date {
+  font-size: 18px;
+}
+
+.forecastIcon {
+  height: 50px;
+}
+
+
+#darkTheme .forecastItem img
+{
+  filter: invert(79%) sepia(3%) saturate(4562%) hue-rotate(191deg) brightness(119%) contrast(88%);
+}
+
+
+#darkTheme .forecastItem
+{
+  background-color: #111A36;
+}
+
+
+
+.forecastWindSpeed img, .forecastPrecipitation img, .forecastHumidity img, .forecastSun img
+{
+  height: 47px;
+  width: auto;
+  margin-bottom: 9px;
+}
+
+.forecastSun img
+{
+  object-fit: cover;
+}
+
+.forecastWindSpeed, .forecastPrecipitation, .forecastHumidity, .forecastSun
+{
+  display: flex;
+  flex-direction: column;
+  margin-left: 10px;
+  width: 90px;
+  text-align: center;
+}
+
+.forecastTemperature
+{
+  font-size: 24px;
+  width: 40px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  margin-left: 1rem;
+}
+
+.forecastTemp
+{
+  font-size: 1rem;
+}
+
+.forecastSun {
+  margin-right: 10px;
+}
+
+#forecastSunrise
+{
+  margin-right: 10px;
+}
+
+
 /**********************************/
+
 
 /***** Styles for  Component ******/ 
 
 /**********************************/
 
-/***** Styles for  Component ******/ 
-
-/**********************************/
 
 /***** Styles for  Component ******/ 
 
 /**********************************/
+
 
 /***** Styles for  Component ******/ 
 

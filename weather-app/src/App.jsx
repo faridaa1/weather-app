@@ -16,8 +16,15 @@ export const ThemeContext = createContext(null);
 
 function App() {
   const [weatherData, setWeatherData] = useState();
-  // const location = sessionStorage.getItem('location')
-  const location = "51.509865,-0.118092";
+
+  // Set default coordinates to London if there is no location
+  // Change to be inside the async function
+  let location;
+  if (sessionStorage.getItem('location') === null) {
+    location = "51.509865,-0.118092";
+  } else {
+    location = sessionStorage.getItem('location')
+  }
   const [latitude, longitude] = location.split(",");
 
   const baseURL = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${latitude},${longitude}?unitGroup=uk&key=UNCZW366LC78U9FRJG55E2H6Q&contentType=json&elements=%2Baqieur`;

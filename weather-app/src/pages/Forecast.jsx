@@ -6,9 +6,8 @@ import Navbar from '../components/Navbar';
 export default function Forecast({ weatherData }) {
     // weatherData passed as prop to ForecastDetails component to display the data
 
-    // Displays contents
+    // Setting structure of page
     return (
-      //tjos is the forecast page
         <div className = "forecast-container">
             <h1 className='forecast-header'>Forecast</h1>
             <div>
