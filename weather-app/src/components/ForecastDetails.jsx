@@ -31,11 +31,11 @@ export default function ForecastDetails({weatherData}) {
               </div>
             </div>
             <div className="forecastSun">
-              <img src="/src/assets/sunrise.svg" alt="" />
+              <img src="/src/assets/forecastIcons/sunrise.svg" alt="" />
               {day.sunrise.slice(0,5)}
             </div>
             <div id = "forecastSunrise" className="forecastSun">
-              <img src="/src/assets/sunset.svg" alt="" />
+              <img src="/src/assets/forecastIcons/sunset.svg" alt="" />
               {day.sunset.slice(0,5)}
             </div>
             <div className="forecastWindSpeed">
