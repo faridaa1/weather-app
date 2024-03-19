@@ -84,7 +84,8 @@ export default function ForecastDetails({weatherData}) {
 
           {/* Displaying forecast icon */}
           <div className="forecast">
-              <img className="forecastIcon" src={getIconPath(day.icon).toLowerCase().trim()} alt="" />
+              {console.log(day.icon)}
+              <img className="forecastIcon" src={getIconPath(day.icon.toLowerCase().trim())} alt={day.icon.toLowerCase().trim()}/>
           </div>
 
           {/* Displaying daily temperature, as well as high and low temperature for construction workers to have a better

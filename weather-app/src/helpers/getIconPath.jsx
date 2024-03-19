@@ -28,7 +28,7 @@ const IconPaths = new Map([
   ['heavy rain at times','../src/assets/weatherIcons/heavy-rain.svg'],
   ['heavy rain','../src/assets/weatherIcons/heavy-rain.svg'],
   ['light freezing rain','../src/assets/weatherIcons/rain.svg'],
-  ['moderate or heavy freezing rain','../src/assets/weatherIcons/freezing-rain.svg.svg'],
+  ['moderate or heavy freezing rain','../src/assets/weatherIcons/freezing-rain.svg'],
   ['light sleet','../src/assets/weatherIcons/sleet.svg'],
   ['moderate or heavy sleet','../src/assets/weatherIcons/sleet.svg'],
   ['patchy light snow','../src/assets/weatherIcons/light-snow.svg'],
@@ -57,8 +57,8 @@ const IconPaths = new Map([
   ['fog','../src/assets/weatherIcons/mist.svg'],   
   ['wind','../src/assets/weatherIcons/windy.svg'],   
   ['cloudy','../src/assets/weatherIcons/cloudy.svg'],   
-  ['partly-cloudy-day','../src/assets/weatherIcons/partly-cloudy.svg.svg'],   
-  ['partly-cloudy-night','../src/assets/weatherIcons/partly-cloudy.svg.svg'],   
+  ['partly-cloudy-day','../src/assets/weatherIcons/partly-cloudy.svg'],   
+  ['partly-cloudy-night','../src/assets/weatherIcons/partly-cloudy.svg'],   
   ['clear-day','../src/assets/weatherIcons/sunny.svg'],
   ['clear-night','../src/assets/weatherIcons/clear-night.svg'],   
   ['snow','../src/assets/weatherIcons/heavy-snow.svg'],
@@ -69,7 +69,7 @@ const IconPaths = new Map([
   ['thunder-showers-night','../src/assets/weatherIcons/rain-with-thunder.svg'],
   ['thunder-showers-night','../src/assets/weatherIcons/rain-with-thunder.svg'],
   ['showers-day','../src/assets/weatherIcons/rain.svg'],
-  ['showers-night','../src/assets/weatherIcons/rain.svg']
+  ['showers-night','../src/assets/weatherIcons/rain.svg'],
 ])
 
 // Returns the icon path based on the weather description
