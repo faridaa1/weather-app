@@ -6,7 +6,7 @@ import StatusBar from "./StatusBar";
 // Displays precipitation information
 function PrecipitationInfo({ latitude, longitude, precipin, precipmm, onMap, locationName }) {
 
-  // Stores precipitation unit so status bar is compared against the correct metric
+  // Stores precipitation unit so status bar is compared against the correct unit
   let precipitationUnit = localStorage.getItem("precipitation");
 
   // Returns structure of precipitation information box

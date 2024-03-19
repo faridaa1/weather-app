@@ -12,7 +12,7 @@ import MoreWeatherModal from '../components/MoreWeatherModal'
 export default function HourlyWeatherItem({formattedTime, hourlyWeather, hour, openModalHour, closeModal, isMobileView}) {
     // The props passed are so they are accessible from the parent component
     
-    // Retrieving values from localstorage to ensure correct unit/metric is displayed 
+    // Retrieving values from localstorage to ensure correct unit is displayed 
     let windSpeedUnit = localStorage.getItem("windSpeed");
     let precipitationUnit = localStorage.getItem("precipitation");
     let temperatureUnit = localStorage.getItem("temperature");

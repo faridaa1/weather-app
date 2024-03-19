@@ -1352,6 +1352,11 @@ font-size: 1rem;
   height:0.5rem;
 }
 
+/* Inverting key when it dark mode, to match inverted map */
+#darkTheme .gradient-line {
+  filter: invert(100%) hue-rotate(200deg) ;
+}
+
 .wind-speed-gradient {
   background: 
   linear-gradient(to left, rgb(158, 128, 177), 

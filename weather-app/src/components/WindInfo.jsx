@@ -8,7 +8,7 @@ import getWindSpeed from "../helpers/getWindSpeed";
 // Returns wind speed information box
 export default function WindInfo({latitude, longitude, windkph, windmph, onMap, locationName}) {
 
-  // Stored so status bar is compared against the correct metric
+  // Stored so status bar is compared against the correct unit
   let windSpeedUnit = localStorage.getItem("windSpeed");
 
   // Defining the structure of the wind info boxS

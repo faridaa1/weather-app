@@ -4,7 +4,7 @@ import WeatherData from "../components/WeatherData";
 // Funcion that retrieves precipitation
 export default function getPrecipitation(mmValue, inValue) {
 
-    {/* Precipitation value to fetch from weatherData depends on the metric the user chooses */}
+    {/* Precipitation value to fetch from weatherData depends on the unit the user chooses */}
     let precipitationUnit = localStorage.getItem("precipitation");
     return (
                 <WeatherData
