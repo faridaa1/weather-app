@@ -22,7 +22,7 @@ function MainWeather({ weatherData }) {
           })}  ${date.toLocaleDateString("en-UK", { month: "long" })}`}</p>
         </div>
         <Link
-          to={`/simpleweathermap?latitude=${weatherData?.location?.lat}&longitude=${weatherData?.location?.lon}&weatherData=${encodeURIComponent(JSON.stringify(weatherData))}`}
+          to={`/simpleweathermap?latitude=${weatherData?.location?.lat}&longitude=${weatherData?.location?.lon}&tempc=${weatherData?.current?.temp_c}&tempf=${weatherData?.current?.temp_f}&conditionText=${weatherData?.current?.condition?.text}&locationName=${weatherData?.location?.name}`}
         >
           <div className="main-weather-info-container">
           <img
