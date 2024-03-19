@@ -11,7 +11,7 @@ export default function getTemperatureScaleUnit(values) {
        selected by the user. No change needs to be made if the user's selected unit is in Celcius 
        as the value from the API is in Celcius. The new value in converted into Farenheit otherwise */
     values.map((value, index) => {
-        let newValue = temperatureUnit === "Celcius" ? newValue : (value*9/5)+32
+        let newValue = temperatureUnit === "Celcius" ? value : (value*9/5)+32
 
         valuesInCorrectUnit.push(
         <div key={index}>
