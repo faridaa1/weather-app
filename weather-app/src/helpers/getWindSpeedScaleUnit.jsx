@@ -7,11 +7,14 @@ export default function getWindSpeedScaleUnit(values) {
     // Determines which unit should be displayed
     const windSpeedUnit = localStorage.getItem("windSpeed")
 
-    /* The API's units for the map were in m/s, so the conversion are made nased on the unit
+    /* The API's units for the map were in m/s, so the conversion are made based on the unit
        selected by the user. The value is then rounded up for ease */
     const conversionFactor = windSpeedUnit === "km/h" ? 3.6 : 2.23694 
     values.map((value, index) => {
-        valuesInCorrectUnit.push(<div key={index}>{Math.ceil(value*conversionFactor)}</div>)
+        valuesInCorrectUnit.push(
+        <div key={index}>
+            {Math.ceil(value*conversionFactor)}
+        </div>)
     })
 
     // Retruns converted values

@@ -1,7 +1,7 @@
 // Performing necessary imports
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import getScaleUnit from "../helpers/getScaleUnit";
+import getWindSpeedScaleUnit from "../helpers/getWindSpeedScaleUnit";
 
 // Importing necessary components
 import Map from "./Map";
@@ -47,9 +47,9 @@ export default function WindSpeedMap() {
           <div>Wind Speed ({unit})</div>
           <div className="gradient-container">
               <div className="scale">
-                {/* Used to indicate wind speed in m/s */}
+                {/* Get wind speed scale values */}
                 {
-                  getScaleUnit(
+                  getWindSpeedScaleUnit(
                     [0, 2, 3, 6, 12, 25, 50, 100]
                   )
                 }

@@ -1,45 +1,31 @@
-import WeatherData from "./WeatherData";
+// Perfroming necessary imports
 import getIconPath from "../helpers/getIconPath";
+import getTemperature from "../helpers/getTemperature";
 
-export default function SimpleWeatherInfoBox({weatherData}) {
-  let temperatureUnit = localStorage.getItem("temperature");
+// Display simple weather information box
+export default function SimpleWeatherInfoBox({tempc, tempf, conditionText, locationName}) {
 
-    return (
-        <div className="info-box simpleWeatherInfoBox">
-          <p className="simpleWeatherInfoBoxText">{weatherData.location.name}</p>
-        <div className="simpleWeatherInfoBoxContainer">
+  // Defining structure of information box
+  return (
+      <div className="info-box simple-weather-info-box">
+        <p className="simple-weather-info-box-text">{locationName}</p>
+      <div className="simple-weather-info-box-container">
 
-          <div className="simpleWeatherInfoBoxWeather">
-          {temperatureUnit == "Celcius" ? (
-            <p className="simpleWeatherInfoBoxValue">
-            <WeatherData
-            messageBefore={""}
-            alertToGet = {"temperatureAlert"} 
-            comparator = {weatherData?.current?.temp_c}
-            comparedAgainst = {"temperature"}
-            extraMessage = {"°"}
-            />
+        <div className="simple-weather-info-box-weather">
+          <p className="simple-weather-info-box-value">
+            {getTemperature(tempc, tempf)}
           </p>
-          ) : (
-            <p className="simpleWeatherInfoBoxValue">
-              <WeatherData
-          messageBefore={""}
-          alertToGet = {"temperatureAlert"} 
-          comparator = {weatherData?.current?.temp_f}
-          comparedAgainst = {"temperature"}
-          extraMessage = {"°"}/>
+          
+        <p className="simple-weather-info-box-condition">
+              {conditionText}
             </p>
-          )}
-          <p className="simpleWeatherInfoBoxCondition">
-                {weatherData?.current?.condition?.text}
-              </p>
-              </div>
-            <img
-            className="main-weather-icon"
-            src={getIconPath(weatherData?.current?.condition?.text.toLowerCase().trim())}
-            alt=""
-        />
-        </div>
+            </div>
+          <img
+          className="main-weather-icon"
+          src={getIconPath(conditionText.toLowerCase().trim())}
+          alt=""
+      />
       </div>
-    )
+    </div>
+  )
 }

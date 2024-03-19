@@ -654,50 +654,6 @@ body{
 
 
 
-.simpleWeatherInfoBoxWeather {
-  display: flex; 
-  padding-left: 0.9rem;
-  flex-direction: column;
-}
-
-.simpleWeatherInfoBoxContainer {
-  display: flex;
-  padding-bottom: 2.5rem;
-}
-
-.simpleWeatherInfoBox{
-  flex-direction: column;
-  padding-top: 2rem;
-}
-
-.simpleWeatherInfoBox img {
-  height: 3rem;
-  width: auto;
-  align-self: center;
-}
-
-.simpleWeatherInfoBoxText {
-  font-size: 1.8rem;
-  font-weight: 500;
-  text-align: left;
-  align-self: flex-start;
-  padding-left: 0.9rem;
-  padding-bottom: 0;
-}
-
-.simpleWeatherInfoBoxValue{
-  font-size: 1.8rem;
-  font-weight: 500;
-}
-
-.simpleWeatherInfoBoxCondition {
-font-size: 1rem;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-
-
 
 
 /***** Styles for Scrollbar ******/ 
@@ -1311,6 +1267,7 @@ font-size: 1rem;
 }
 /**********************************/
 
+
 /***** Styles for WindSpeedMap Component ******/ 
 
 /* Defining container styling */
@@ -1417,7 +1374,8 @@ font-size: 1rem;
 
 /* Defining styles for location name */
 .info-box-location-name {
-  @apply font-normal text-3xl mb-0.5 font-medium
+  font-size: 1.8rem;
+  font-weight: 500;
 }
 
 /* Setting dark theme background colour */
@@ -1489,8 +1447,56 @@ font-size: 1rem;
 }
 /**********************************/
 
-/***** Styles for  Component ******/ 
+/***** Styles for SimpleWeatherInfoBox Component ******/ 
 
+/* Defining style of container */
+.simple-weather-info-box-weather {
+  display: flex; 
+  padding-left: 0.9rem;
+  flex-direction: column;
+}
+
+/* Styling container */
+.simple-weather-info-box-container {
+  display: flex;
+  padding-bottom: 2.5rem;
+}
+
+/* Defining box style */
+.simple-weather-info-box { 
+  flex-direction: column;
+  padding-top: 2rem;
+}
+
+/* Styling image */
+.simple-weather-info-box img {
+  height: 2.5rem;
+  width: auto;
+  align-self: center;
+}
+
+/* Defining text style */
+.simple-weather-info-box-text {
+  font-size: 1.8rem;
+  font-weight: 500;
+  text-align: left;
+  align-self: flex-start;
+  padding-left: 0.9rem;
+  padding-bottom: 0;
+}
+
+/* Styling temperature */
+.simple-weather-info-box-value {
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+/* Styling condition text */
+.simple-weather-info-box-condition {
+font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
 /**********************************/
 
 /***** Styles for Forecast Component ******/ 
@@ -1678,6 +1684,9 @@ font-size: 1rem;
   }
   .info-box{
     @apply w-44 h-28
+  }
+  .simple-weather-info-box {
+    @apply w-auto
   }
   .main-weather-info{
     @apply col-span-1 justify-self-end items-end
