@@ -735,7 +735,7 @@ body {
   /* Reducing size */
   .settings-container {
     font-size: 1.2rem;
-    width: 30rem;
+    width: 100%;
     gap: 1.2rem;
   }
 
@@ -1815,6 +1815,38 @@ font-size: 1rem;
 
   .location-weather{
     @apply mt-2 pt-2
+  }
+
+  .uv-button-icon{
+    @apply h-8 top-5 right-4
+  }
+
+  .warning-button-icon{
+    @apply h-8 top-16 right-4
+  }
+
+  .currentloc-button-icon{
+    @apply h-8 top-28 right-4
+  }
+
+  .hourly-weather-list{
+    @apply flex flex-col h-20
+  }
+
+  .hourly-weather-item-icon{
+    @apply h-8 p-0 m-0
+  }
+
+  .hourly-weather-item-info{
+    @apply hidden
+  }
+
+  .hourly-weather-container{
+    @apply w-32
+  }
+
+  .hourly-weather-item-container{
+    @apply my-1
   }
 
 }
