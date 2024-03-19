@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import Map from "./Map";
 import SimpleWeatherInfoBox from "./SimpleWeatherInfoBox";
+import Navbar from "./Navbar";
 
 function SimpleWeatherMap() {
   const [searchParams] = useSearchParams();
@@ -31,6 +32,7 @@ function SimpleWeatherMap() {
         <div class="horizontal-gradient-line">
         </div>
       </div>
+      <Navbar />
     </>
   );
 }
