@@ -1,3 +1,5 @@
+//This file contains the helper function to get the icon path based on the weather description.
+
 const IconPaths = new Map([
   ['sunny', '../src/assets/weatherIcons/sunny.svg'],
   ['clear','../src/assets/weatherIcons/sunny.svg'],
@@ -70,6 +72,7 @@ const IconPaths = new Map([
   ['showers-night','../src/assets/weatherIcons/rain.svg']
 ])
 
+// Returns the icon path based on the weather description
 function getIconPath(text) {
   return IconPaths.get(text) || '../src/assets/weatherIcons/partly-cloudy.svg'
 }
