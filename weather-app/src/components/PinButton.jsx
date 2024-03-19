@@ -1,3 +1,4 @@
+// Component for the pin button
 function PinButton({iconPath, text}){
   return (
     <div className="pin-button">

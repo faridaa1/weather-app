@@ -2,7 +2,7 @@ import getIconPath from '../helpers/getIconPath'
 import '../index.css'
 import { Link } from 'react-router-dom';
 
-
+//component to display the main weather of the location
 function LocationMainWeather({weatherData}) {
   
   let date = new Date(weatherData?.location?.localtime)
@@ -17,11 +17,13 @@ function LocationMainWeather({weatherData}) {
           <p className='location-weather-country'>{weatherData?.location?.country}</p>
         </div>
         <div className='location-weather-info-container'>
+        {/* Link to simpleweathermap with the latitude, longitude and weather data as props */}
         <Link to={`/simpleweathermap?latitude=${weatherData?.location?.lat}&longitude=${weatherData?.location?.lon}&weatherData=${encodeURIComponent(JSON.stringify(weatherData))}`}>
           <img className='location-weather-icon' src={getIconPath(weatherData?.current?.condition?.text.toLowerCase().trim())} alt=""/>
         </Link>
           <div className='location-weather-info'>
 
+            {/* if the temperature unit is set to Celcius, display the temperature in Celcius, else display it in Fahrenheit */}
             {temperatureUnit === "Celcius" ? (
             <p className='location-weather-temp'>{weatherData?.current?.temp_c}°</p>
             ) : (

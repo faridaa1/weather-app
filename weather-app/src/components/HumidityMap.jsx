@@ -4,7 +4,7 @@ import Map from "./Map";
 import HumidityInfo from "./HumidityInfo";
 import Navbar from "./Navbar";
 
-
+// Displays humidity map
 export default function HumidityMap() {
     const [searchParams] = useSearchParams();
   const [latitude] = useState(searchParams.get("latitude"));
@@ -18,6 +18,7 @@ export default function HumidityMap() {
 
 return(
   <>
+    {/* Calling the map component to create the map */}
     <Map latitude={latitude} longitude={longitude} url = {wind_speed_URL}/>
     <div className="mapInfoBox"><HumidityInfo weatherData={weatherData}/></div>
     <Navbar/>
