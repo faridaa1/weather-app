@@ -2,8 +2,7 @@
    potentially set by a user */
 export default function WeatherData({ extraMessage, alertToGet, comparator, comparedAgainst }) {
     /* Prop Reasonings:
-       extraMessage:- There may be subsequent text that needs to be in the specific colour. It can also allow the addition of a space 
-                      after a word, since span is used (which doesn't add spaces after a word) 
+       extraMessage:- There may be subsequent text that needs to be in the specific colour
        alertToGet:- Used to find the key in local storage for an alert. This determines if the alert is on so that the colours can be
                     shown in the event that the alert is on
        comparator:- This is the weather data that will be compared against when determining if the value is above or below the threshold 

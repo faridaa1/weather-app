@@ -43,8 +43,7 @@ export default function HourlyWeatherItem({formattedTime, hourlyWeather, hour, o
             </div>
         
             {isMobileView &&
-            <div> 
-
+            <div className='modal-data'> 
                 {/* Retrieving data */}
                 <p> Wind Speed: {" "}
                     {getWindSpeed(hourlyWeather.wind_kph, hourlyWeather.wind_mph)} {" "}

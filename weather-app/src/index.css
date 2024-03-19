@@ -1049,7 +1049,6 @@ font-size: 1rem;
   color: orange;
 }
 
-
 /* Mobile View */
 @media screen and (max-width: 768px) {
   /* Styling error message */
@@ -1070,6 +1069,11 @@ font-size: 1rem;
 /* Setting help icon dimensions */
 .help-icon img { 
   @apply h-8 mt-4 w-auto
+}
+
+/* Setting icon colour in dark mode */
+#darkTheme .help-icon img {
+  filter: invert(79%) sepia(3%) saturate(4562%) hue-rotate(191deg) brightness(119%) contrast(88%);
 }
 
 /* Defining styling of message container*/
@@ -1109,6 +1113,7 @@ font-size: 1rem;
 #darkTheme .help-icon-close-button:hover {
   color: #8e9ea7;
 }
+
 
 /**********************************/
 
@@ -1255,9 +1260,9 @@ font-size: 1rem;
   .more-hourly-weather-item {
     align-self: center;
     font-size: large;
-    width: 29rem;
     width: 100%;
     height: 105px;
+    height: auto;
     padding-top: 0.7rem;
     display: flex;
     white-space: normal; /* Allow element to take up more space if needed */
@@ -1310,10 +1315,6 @@ font-size: 1rem;
 /* Mobile View */
 @media screen and (max-width: 768px) {
 
-  /* Setting to flex so image and text are side by side */
-  .more-hourly-weather-body {
-  }
-
   /* Aligning text */
   .more-hourly-weather-condition {
     margin-right: 10px;
@@ -1333,9 +1334,14 @@ font-size: 1rem;
     margin-left: 10px;
   }
 
+  /* Adding space between temperature and modal content */
   .more-weather-and-modal {
     display: flex;
-    justify-content: space-between;
+  }
+
+  .modal-data {
+    margin-left: auto;
+    text-align: right;
   }
   
 }
