@@ -5,9 +5,6 @@ import getPrecipitation from '../helpers/getPrecipitation';
 import getTemperature from '../helpers/getTemperature';
 import getWindSpeed from '../helpers/getWindSpeed';
 
-// Importing component
-import WeatherData from './WeatherData';
-
 // Provides structure for more weather modal, showing additional information such as humidity
 export default function MoreWeatherModal({time, closeModal, hourlyWeather}) {
   
@@ -29,6 +26,7 @@ export default function MoreWeatherModal({time, closeModal, hourlyWeather}) {
             </div>
             <div className='modalBody'>
                 <img className = "weatherImage" src={getIconPath(hourlyWeather.condition.text.toLowerCase().trim())} alt="" />
+                {/* Retrieving data */}
                 <div>
                     <p>Temperature: {" "}
                         {getTemperature(hourlyWeather.temp_c, hourlyWeather.temp_f)}
@@ -48,7 +46,6 @@ export default function MoreWeatherModal({time, closeModal, hourlyWeather}) {
                         {getHumidity(hourlyWeather.humidity)}
                     </p>
                 </div>
-            
             </div>
         </div>
       </div>

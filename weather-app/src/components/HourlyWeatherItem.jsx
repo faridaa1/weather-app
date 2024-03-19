@@ -1,8 +1,11 @@
-// Importing relevant dependency
+// Importing helper functions
 import getIconPath from '../helpers/getIconPath'
+import getTemperature from '../helpers/getTemperature';
+import getPrecipitation from '../helpers/getPrecipitation';
+import getHumidity from '../helpers/getHumidity';
+import getWindSpeed from '../helpers/getWindSpeed';
 
 // Importing required components
-import WeatherData from "./WeatherData"
 import MoreWeatherModal from '../components/MoreWeatherModal'
 
 // Function for the format of an hourly weather item
@@ -27,31 +30,11 @@ export default function HourlyWeatherItem({formattedTime, hourlyWeather, hour, o
                 </div>
                 <div className="more-hourly-weather-description">
                 
-                {/* Temperature value to fetch from weatherData depends on the metric the user chooses */}
-                { temperatureUnit === "Celcius" ? (
+                {/* Retrieving data */}
                 <p>
-                <WeatherData
-                messageBefore={""}
-                alertToGet = {"temperatureAlert"} 
-                comparator = {hourlyWeather.temp_c}
-                comparedAgainst = {"temperature"}
-                extraMessage = {"°"}
-                />
+                    {getTemperature(hourlyWeather.temp_c, hourlyWeather.temp_f)}
                 </p>
 
-                ) : (
-
-                <p>
-                <WeatherData
-                messageBefore={""}
-                alertToGet = {"temperatureAlert"} 
-                comparator = {hourlyWeather.temp_f}
-                comparedAgainst = {"temperature"}
-                extraMessage = {"°"}
-                />
-                </p>
-                )}
-                                                
                 <div className="more-hourly-weather-text">
                     <p>{hourlyWeather.condition.text}</p>
                 </div>
@@ -62,74 +45,23 @@ export default function HourlyWeatherItem({formattedTime, hourlyWeather, hour, o
             {isMobileView &&
             <div> 
 
-                {/* Calls to WeatherData component made as it displays the weather data in a way that accounts for
-                    the data needing to be in a certain colour due to an alert being set 
-                    (change value colour when exceeding minimum/maximum threshold) */}
-
-                {/* Wind Speed value to fetch from weatherData depends on the metric the user chooses */}
-                { windSpeedUnit == "km/h" ? (
-                
-                <p> Wind Speed: 
-                <WeatherData
-                messageBefore={" "}
-                alertToGet = {"windSpeedAlert"} 
-                comparator = {hourlyWeather.wind_kph}
-                comparedAgainst = {"windSpeed"}
-                extraMessage = {"km/h "}
-                />
-                {hourlyWeather.wind_dir}
+                {/* Retrieving data */}
+                <p> Wind Speed: {" "}
+                    {getWindSpeed(hourlyWeather.wind_kph, hourlyWeather.wind_mph)} {" "}
+                    {hourlyWeather.wind_dir}
                 </p>
 
-                ) : (
-
-                <p> Wind Speed: 
-                <WeatherData
-                messageBefore={" "}
-                alertToGet = {"windSpeedAlert"} 
-                comparator = {hourlyWeather.wind_mph}
-                comparedAgainst = {"windSpeed"}
-                extraMessage = {"mph "}
-                />
-                {hourlyWeather.wind_dir}
+                <p> Precipitation: {" "}
+                    {getPrecipitation(hourlyWeather.precip_mm, hourlyWeather.precip_in)}
                 </p>
-                )}
-
-                {/* Precipitation value to fetch from weatherData depends on the metric the user chooses */}
-                { precipitationUnit == "mm" ? (
-                        <p> Precipitation: 
-                        <WeatherData
-                        messageBefore={" "}
-                        alertToGet = {"precipitationAlert"} 
-                        comparator = {hourlyWeather.precip_mm}
-                        comparedAgainst = {"precipitation"}
-                        extraMessage = {"mm"}
-                        />
-                        </p>
-                ) : (
-                    <p> Precipitation: 
-                        <WeatherData
-                        messageBefore={" "}
-                        alertToGet = {"precipitationAlert"} 
-                        comparator = {hourlyWeather.precip_in}
-                        comparedAgainst = {"precipitation"}
-                        extraMessage = {"in"}
-                        />
-                    </p>
-                )}
                 
-                <p> Humidity:
-                <WeatherData
-                messageBefore={" "}
-                alertToGet = {"humidityAlert"} 
-                comparator = {hourlyWeather.humidity}
-                comparedAgainst = {"humidity"}
-                extraMessage = {"%"}
-                />
+                <p> Humidity: {" "}
+                    {getHumidity(hourlyWeather.humidity)}
                 </p>
             </div>}
 
-            {/* Shows modal for weather if it has been clicked on */}
-            {openModalHour === hour && 
+            {/* Shows modal for weather if it has been clicked on (no modal with mobile view)*/}
+            {!isMobileView && openModalHour === hour && 
             <MoreWeatherModal 
             time = {formattedTime} 
             closeModal={closeModal} 
