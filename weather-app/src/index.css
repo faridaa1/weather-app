@@ -353,7 +353,7 @@ body{
 }
 
 .pinned-locations{
-  @apply flex flex-col w-4/6  whitespace-nowrap overflow-y-auto px-2 h-96 my-10
+  @apply flex flex-col w-4/6  whitespace-nowrap overflow-y-auto px-2 h-90 my-10
 }
 
 /* .pinned-locations{
@@ -1582,6 +1582,9 @@ font-size: 1rem;
   .info-box{
     @apply w-60 h-32 mr-5 ml-5 mt-5
   }
+  .pinned-locations{
+    @apply h-72
+  }
 }
 
 @media only screen and (max-width: 1110px){
@@ -1691,6 +1694,56 @@ font-size: 1rem;
   .hourly-weather-item-text{
     @apply text-base
   }
+
+  .location-weather-icon{
+    @apply h-24
+  }
+
+  .location-weather-temp{
+    @apply text-4xl
+  
+  }
+
+  .location-weather-text{
+    @apply text-lg
+  }
+
+  .location-weather-location{
+    @apply text-2xl
+  }
+
+  .location-weather-country{
+    @apply text-base
+  }
+
+  .pin-button-text{
+    @apply text-sm font-medium
+  }
+
+  .location-weather-city{
+    @apply text-xl
+  }
+
+  .location-weather-item-country{
+    @apply text-base
+  }
+
+  .location-weather-item-temp{
+    @apply text-lg
+  }
+
+  .location-weather-item-text{
+    @apply text-sm
+  }
+
+  .pinned-locations{
+    @apply w-5/6 mt-3 mb-3 h-90
+  }
+
+  .location-weather{
+    @apply mt-2 pt-2
+  }
+
 }
 
 
@@ -1709,6 +1762,9 @@ font-size: 1rem;
     @apply w-36 h-24 m-2 p-2
   }
   
+  .pinned-locations{
+    @apply h-80
+  }
   
 }
 
