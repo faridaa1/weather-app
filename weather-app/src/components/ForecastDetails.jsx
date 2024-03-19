@@ -5,32 +5,18 @@ import getTemperature from '../helpers/getTemperature'
 import getPrecipitation from '../helpers/getPrecipitation'
 import getHumidity from '../helpers/getHumidity'
 import Loading from '../components/Loading'
-
-import { useState, useEffect } from 'react'
+import { useEffect } from 'react'
 
 // Displays 14 day forecast
-export default function ForecastDetails({weatherData}) {
+export default function ForecastDetails({weatherData, getWeather}) {
 
-  // Created to store API weather data
-  // const [weatherData, setWeatherData] = useState()
+  // Stores current location and updates the call for the forecast data when its value changes, using useEffect
+  let currentLocation = sessionStorage.getItem("location")
 
-  // // API call made for location; default set to London otherwise
-  // async function getWeather(location)  {
-  //   try {
-  //     const res = await axios.get(forecastURL, {params: {q:location, days:1, alert:'no'}})
-  //     setWeatherData(res.data) // Updating state
-  //   } catch(error) {
-  //     const res = await axios.get(forecastURL, {params: {q:"London", days:1, alert:'no'}})
-  //     setWeatherData(res.data) // Updating state
-  //   }
-  // }
+  useEffect(() => {
+    getWeather(currentLocation)
+  }, [currentLocation])
 
-  // // Retrieves location when component first mounts
-  // useEffect(() => {
-  //   getWeather(location)},
-  //   []) 
-
-  console.log("woo",weatherData)
   // Array created to store forecast details
   const forecastList = []
 

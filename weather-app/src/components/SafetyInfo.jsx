@@ -109,8 +109,6 @@ else
 {
   for (let i = (safetyMessagesToChooseFrom.length-1); i > -1; i--)
   {
-    console.log(safetyMessagesToChooseFrom[i],
-      allSafetyMessages.includes(safetyMessagesToChooseFrom[i]) ,allSafetyMessages)
     if (allSafetyMessages.some((element) => element.props.children.includes(safetyMessagesToChooseFrom[i])))
     {
       safetyMessage = safetyMessagesToChooseFrom[i]

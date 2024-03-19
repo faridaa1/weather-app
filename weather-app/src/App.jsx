@@ -19,9 +19,11 @@ function App() {
 
   // Set default coordinates to London if there is no location
   // Change to be inside the async function
-  let location = "51.509865,-0.118092";
+  let location;
   if (sessionStorage.getItem('location') !== null) {
     location = sessionStorage.getItem('location')
+  } else {
+    location = "51.509865,-0.118092"
   }
   const [latitude, longitude] = location.split(",");
 
@@ -42,14 +44,8 @@ function App() {
 
   useEffect(() => {
     getWeather(location);
-    console.log("----",location, sessionStorage.getItem("location"))
   }, [location]);
 
-  let a = sessionStorage.getItem("location")
-  useEffect(() => {
-    getWeather(location);
-    console.log("----",location, sessionStorage.getItem("location"))
-  }, [a]);
 
   const [theme, setTheme] = useState("lightTheme");
 
@@ -81,7 +77,7 @@ function App() {
             <Route path="/locations" element={<Locations />} />
             <Route
               path="/forecast"
-              element={<Forecast weatherData={weatherData} />}
+              element={<Forecast weatherData={weatherData} getWeather = {getWeather}/>}
             />
             <Route path="/settings" element={<Settings />} />
           </Routes>
