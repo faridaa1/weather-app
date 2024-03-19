@@ -242,6 +242,7 @@ body {
   @apply flex flex-row absolute bottom-0 left-1/2 transform -translate-x-1/2
 }
 
+/* setting the z-index of the navbar */
 .navbar-container {
   z-index: 1000;
 }
@@ -283,22 +284,27 @@ body {
   @apply flex flex-col items-center 
 }
 
+/* styling for location in main weather */
 .location-weather-location{
   @apply  font-medium text-3xl 
 }
 
+/* styling for  date in main weather*/
 .location-weather-country{
   @apply font-medium text-lg relative bottom-1
 }
 
+/* styling for the main weather info */
 .location-weather-info{
   @apply flex flex-col  m-0 items-end
 }
 
+/* hourely weather on home page */
 .location-weather-temp{
   @apply text-8xl font-medium my-0 p-0
 }
 
+/* styling for the main weather text */
 .location-weather-text{
   @apply font-medium text-2xl relative bottom-2
 }
@@ -483,23 +489,28 @@ body {
 
 }
 
+/* Styling for the warning button */
 .warning-button-icon{
   @apply absolute right-7 top-24
 }
 
+/* Styling for the current location button */
 .currentloc-button-icon{
   @apply absolute right-7 top-40
 }
 
 
+/* styling for modal container */
 .uv-modal-container{
   @apply font-Fredoka justify-center bg-lightblue rounded-3xl p-5 w-3/5 h-3/6 border-darkerblue border-4 
 }
 
+/* styling for the alert modal container */
 .alert-modal-container{
   @apply font-Fredoka justify-center bg-lightblue rounded-3xl p-5 w-3/5 h-3/6 border-darkerblue border-4 
 }
 
+/* dark and light mode styling for the modal container */
 #darkTheme .uv-modal-container {
   background: #111A36;
   border-color: #CCE2F0;
@@ -515,15 +526,16 @@ body {
 
 }
 
+/*modal overlay styling */
 .uv-modal-overlay{
   @apply fixed flex top-0 left-0 w-full h-full bg-black bg-opacity-30 z-20 m-auto items-center justify-center
-
 }
 
 .alert-modal-overlay{
   @apply fixed flex top-0 left-0 w-full h-full bg-black bg-opacity-30 z-10 m-auto items-center justify-center
 }
 
+/* dark and light mode styling for the modal overlay */
 #darkTheme .uv-modal-overlay{
   background: rgba(255, 255, 255, 0.3);
 
@@ -534,6 +546,7 @@ body {
 
 }
 
+/* styling for the modal close button */
 .closeButton {
   font-size: 2rem;
   text-align: right;
@@ -544,30 +557,37 @@ body {
   color: #101935aa;
 }
 
+/* dark and light mode styling for the modal close button */
 #darkTheme .closeButton:hover {
   color: #8e9ea7;
 }
 
+/* styling for the modal text container */
 .modal-text-container{
   @apply flex flex-col items-center justify-center font-Fredoka my-10
 }
 
+/* styling for the modal text title */
 .modal-text-container {
   margin-top: 1rem;
 }
 
+/* styling for the modal text title */
 .modal-text-title{
   @apply text-3xl font-medium
 }
 
+/* styling for the modal text value */
 .modal-text-value{
   @apply text-3xl font-normal my-2
 }
 
+/* styling for the modal temperature*/
 .modal-temp-info{
   @apply flex flex-col items-center justify-center
 }
 
+/* styling for the modal info container */
 .modal-uv-air-info{
   @apply flex flex-col items-center justify-center 
 
@@ -1599,91 +1619,6 @@ font-size: 1rem;
 
 
 }
-
-/**********************************/
-
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
 
 
 /**************media queries for responsiveness*******************/
