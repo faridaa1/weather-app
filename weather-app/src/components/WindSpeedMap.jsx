@@ -1,6 +1,7 @@
-// Importing necessary dependencies
+// Performing necessary imports
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import getScaleUnit from "../helpers/getScaleUnit";
 
 // Importing necessary components
 import Map from "./Map";
@@ -21,6 +22,9 @@ export default function WindSpeedMap() {
   // URL of website wind speed layer is from
   const windSpeedURL = "https://tile.openweathermap.org/map/wind_new/{z}/{x}/{y}.png?appid=92d4e1d9e4593238ea606746ee60bf13";
 
+  // Setting unit to display to user
+  let unit = localStorage.getItem("windSpeed") === "km/h" ? "km/h" : "mph"
+
   // Returns the layout of the wind speed page
   return (
     <>
@@ -40,18 +44,15 @@ export default function WindSpeedMap() {
 
       {/* Defining a key for the wind map, so users can see what the different intensities of colours mean */}
       <div className="scale-container">
-          <div>Wind Speed (m/s)</div>
+          <div>Wind Speed ({unit})</div>
           <div className="gradient-container">
               <div className="scale">
                 {/* Used to indicate wind speed in m/s */}
-                <div>0</div>
-                <div>2</div>
-                <div>3</div>
-                <div>6</div>
-                <div>12</div>
-                <div>25</div>
-                <div>50</div>
-                <div>100</div>
+                {
+                  getScaleUnit(
+                    [0, 2, 3, 6, 12, 25, 50, 100]
+                  )
+                }
               </div>
               <div className=" wind-speed-gradient gradient-line"></div>
             </div>
