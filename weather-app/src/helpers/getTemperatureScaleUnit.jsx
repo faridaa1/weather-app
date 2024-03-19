@@ -5,21 +5,13 @@ export default function getTemperatureScaleUnit(values) {
     let valuesInCorrectUnit = []
 
     // Determines which unit should be displayed
-    const precipitationUnit = localStorage.getItem("precipitation")
+    const temperatureUnit = localStorage.getItem("temperature")
 
-    /* The API's units for the map were in mm/h, so the conversion are made based on the unit
-       selected by the user. The value is then rounded up for ease. No change needs to be made if
-       the user's selected unit is in mm as the value from the API is in mm (therfore 1 is used as
-        the conversion factor to signify no change) */
-    const conversionFactor = precipitationUnit === "mm" ? 1 : 0.03937008
-
+    /* The API's units for the map were in celcius, so the conversion are made based on the unit
+       selected by the user. No change needs to be made if the user's selected unit is in Celcius 
+       as the value from the API is in Celcius. The new value in converted into Farenheit otherwise */
     values.map((value, index) => {
-        let newValue = value*conversionFactor
-
-        // If the value is in inches, it is converted to 2dp as the values are similar otherwise. If it is 0, there is no need for decimal places
-        if (precipitationUnit === "in" && newValue !== 0) {
-            newValue = newValue.toFixed(2)
-        }
+        let newValue = temperatureUnit === "Celcius" ? newValue : (value*9/5)+32
 
         valuesInCorrectUnit.push(
         <div key={index}>

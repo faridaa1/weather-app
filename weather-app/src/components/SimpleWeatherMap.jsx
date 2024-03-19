@@ -4,6 +4,7 @@ import { useSearchParams } from "react-router-dom";
 import Map from "./Map";
 import SimpleWeatherInfoBox from "./SimpleWeatherInfoBox";
 import Navbar from "./Navbar";
+import getTemperatureScaleUnit from "../helpers/getTemperatureScaleUnit";
 
 // Displays simple weather map, consistin of temperature
 function SimpleWeatherMap() {
@@ -16,6 +17,9 @@ function SimpleWeatherMap() {
   const tempURL =
     "https://tile.openweathermap.org/map/temp_new/{z}/{x}/{y}.png?appid=92d4e1d9e4593238ea606746ee60bf13"
 
+  // Setting unit to display to user
+  let unit = localStorage.getItem("temperature") === "Celcius" ? "C" : "F"
+
   // Defining structure of simple weather map
   return (
     <>
@@ -27,15 +31,15 @@ function SimpleWeatherMap() {
 
       {/* Defining a key for the wind map, so users can see what the different intensities of colours mean */}
       <div className="scale-container">
-          <div>Temperature (°C)</div>
+          <div>Temperature (°{unit})</div>
           <div className="gradient-container">
               <div className="simple-weather-scale scale">
-                {/* Used to indicate precipitation in mm/h */}
-                <div>-40</div>
-                <div>-20</div>
-                <div>0</div>
-                <div>20</div>
-                <div>40</div>
+                {/* Get wind speed scale values */}
+                {
+                  getTemperatureScaleUnit(
+                    [-40, -20, 0, 20, 40]
+                  )
+                }
               </div>
               <div className="simple-weather-gradient gradient-line"></div>
             </div>
