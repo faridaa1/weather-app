@@ -15,6 +15,7 @@ export default function ForecastDetails({weatherData}) {
   // When the weather data is available, extract its data
   if (weatherData) {
 
+    // Stores forecast
     let forecastDay = weatherData.days;
 
     /* Extract the sunset, sunrise, wind speed, precipitation, humidity and temperature of each day
@@ -34,71 +35,85 @@ export default function ForecastDetails({weatherData}) {
       const [weekday, ...rest] = formattedDate.split(', ');
       const numericalDate = rest.join(', ');
       
+      // Defining structure of each forecast item
       forecastList.push(
-      <div className = 'forecast-item' key={day.datetime}>
+        <div className = 'forecast-item' key={day.datetime}>
 
-        {/* Displaying the weekday of the forecast day */}
-        <div className="forecast-weekday">
-          {weekday}
-          <div className='forecast-numerical-date'>
-            {numericalDate}
+          {/* Displaying the weekday of the forecast day */}
+          <div className="forecast-weekday">
+            {weekday}
+            <div className='forecast-numerical-date'>
+              {numericalDate}
+            </div>
           </div>
-        </div>
 
-        {/* Displaying sunrise/sunset */}
-        <div className="forecastSun">
-          <img src="/src/assets/forecastIcons/sunrise.svg" alt="" />
-          {/* Only hours and minutes of time need to be shown */}
-          {day.sunrise.slice(0,5)}
-        </div>
-        <div id = "forecastSunrise" className="forecastSun">
-          <img src="/src/assets/forecastIcons/sunset.svg" alt="" />
-          {day.sunset.slice(0,5)}
-        </div>
-        
-        <div className="forecastWindSpeed">
-        <img src="../src/assets/forecastIcons/windspeed.svg" alt="Wind Speed" />
+          {/* Displaying sunrise/sunset */}
+          <div className="forecastSun">
+            <img src="/src/assets/forecastIcons/sunrise.svg" alt="" />
+            {/* Only hours and minutes of time need to be shown */}
+            {day.sunrise.slice(0,5)}
+          </div>
+          <div id = "forecastSunrise" className="forecastSun">
+            <img src="/src/assets/forecastIcons/sunset.svg" alt="" />
+            {day.sunset.slice(0,5)}
+          </div>
+
+          {/* Displaying wind speed value and icon */}
+          <div className="forecastWindSpeed">
+            <img src="../src/assets/forecastIcons/windspeed.svg" alt="Wind Speed" />
               <p> 
                 {getWindSpeed(day.windspeed, (day.windspeed * 0.621371).toFixed(1))}
               </p>
-        </div>
-        <div className="forecastPrecipitation">
-          <img src="../src/assets/forecastIcons/precipitation.svg" alt="Precipitation" />
-            <p>
-              {getPrecipitation(day.precip, (day.precip/25.4).toFixed(1))}
-            </p>
-        </div>
-        <div className="forecastHumidity">
-          <img src="../src/assets/forecastIcons/humidity.svg" alt="Humidity" />
-          <p>
-            {getHumidity(day.humidity)}
-          </p>
-        </div>
-        <div className="forecast">
-            <img className="forecastIcon" src={getIconPath(day.icon).toLowerCase().trim()} alt="" />
-        </div>
-        <div className="forecastTemperature">
-            <div>
-              <p>
-                {getTemperature(day.temp, ((day.temp * 1.8) + 32).toFixed(1))}
-              </p>
-                <p className='forecastTemp'> H:
-                  {getTemperature(day.tempmax, ((day.tempmax * 1.8) + 32).toFixed(1))}
-                </p>
-                <p className='forecastTemp'> L:
-                  {getTemperature(day.tempmin, ((day.tempmin * 1.8) + 32).toFixed(1))}
-                </p>
-            </div>
-        </div>
-      </div>
-      );});
+          </div>
 
-    return (
-      <div>
-        <div className="forecast-items">
-          {forecastList}
+          {/* Displaying precipitation value and icon */}
+          <div className="forecastPrecipitation">
+            <img src="../src/assets/forecastIcons/precipitation.svg" alt="Precipitation" />
+              <p>
+                {getPrecipitation(day.precip, (day.precip/25.4).toFixed(1))}
+              </p>
+          </div>
+
+          {/* Displaying humidity value and icon */}
+          <div className="forecastHumidity">
+            <img src="../src/assets/forecastIcons/humidity.svg" alt="Humidity" />
+            <p>
+              {getHumidity(day.humidity)}
+            </p>
+          </div>
+
+          {/* Displaying forecast icon */}
+          <div className="forecast">
+              <img className="forecastIcon" src={getIconPath(day.icon).toLowerCase().trim()} alt="" />
+          </div>
+
+          {/* Displaying daily temperature, as well as high and low temperature for construction workers to have a better
+              predicition of what the weather is like, allowing them to plan accordingly */}
+          <div className="forecastTemperature">
+              <div>
+                <p>
+                  {getTemperature(day.temp, ((day.temp * 1.8) + 32).toFixed(1))}
+                </p>
+                  <p className='forecastTemp'> H:
+                    {getTemperature(day.tempmax, ((day.tempmax * 1.8) + 32).toFixed(1))}
+                  </p>
+                  <p className='forecastTemp'> L:
+                    {getTemperature(day.tempmin, ((day.tempmin * 1.8) + 32).toFixed(1))}
+                  </p>
+              </div>
+          </div>
         </div>
-      </div>)
+      );
+    }
+  );
+
+  // Return structure of forecast items div
+  return (
+    <div>
+      <div className="forecast-items">
+        {forecastList}
+      </div>
+    </div>)
 
   } else {
     // Display loading screen while data is being fetched
