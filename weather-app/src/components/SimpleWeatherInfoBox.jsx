@@ -1,11 +1,8 @@
 import WeatherData from "./WeatherData";
 import getIconPath from "../helpers/getIconPath";
 
-
 export default function SimpleWeatherInfoBox({weatherData}) {
   let temperatureUnit = localStorage.getItem("temperature");
-
-  console.log(weatherData)
 
     return (
         <div className="info-box simpleWeatherInfoBox">
@@ -16,12 +13,12 @@ export default function SimpleWeatherInfoBox({weatherData}) {
           {temperatureUnit == "Celcius" ? (
             <p className="simpleWeatherInfoBoxValue">
             <WeatherData
-          messageBefore={""}
-          alertToGet = {"temperatureAlert"} 
-          comparator = {weatherData?.current?.temp_c}
-          comparedAgainst = {"temperature"}
-          extraMessage = {"°"}
-          />
+            messageBefore={""}
+            alertToGet = {"temperatureAlert"} 
+            comparator = {weatherData?.current?.temp_c}
+            comparedAgainst = {"temperature"}
+            extraMessage = {"°"}
+            />
           </p>
           ) : (
             <p className="simpleWeatherInfoBoxValue">
@@ -43,6 +40,6 @@ export default function SimpleWeatherInfoBox({weatherData}) {
             alt=""
         />
         </div>
-        </div>
+      </div>
     )
 }

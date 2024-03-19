@@ -1354,10 +1354,10 @@ font-size: 1rem;
 .wind-speed-gradient {
   background: 
   linear-gradient(to left, rgb(158, 128, 177), 
-                rgba(116, 76, 172, 0.9), rgb(164, 123, 170), 
-                rgba(170, 128, 177, 0.84), rgba(176, 128, 177, 0.71),
-                 rgba(170, 128, 177, 0.54), rgba(170, 128, 177, 0.44),
-                rgba(255, 255, 0, 0));
+    rgba(116, 76, 172, 0.9), rgb(164, 123, 170), 
+    rgba(170, 128, 177, 0.84), rgba(176, 128, 177, 0.71),
+    rgba(170, 128, 177, 0.54), rgba(170, 128, 177, 0.44),
+    rgba(255, 255, 0, 0));
 }
 
 /* Defining scale styling */
@@ -1406,15 +1406,6 @@ font-size: 1rem;
   }
   
 }
-
-/* Styling gradient */
-.precipitation-gradient {
-  width: 213px;
-  background: linear-gradient(to right,
-  rgba(110, 110, 205, 0),  rgba(80,80, 225, 0.7),
-  rgba(20, 20, 255, 0.9));
-}
-
 /**********************************/
 
 /***** Styles for InfoBox Component ******/ 
@@ -1457,18 +1448,47 @@ font-size: 1rem;
     top: 4rem;
     color: red;
   }
+}
+/**********************************/
 
+/***** Styles for PrecipitationMap Component ******/ 
+/* Styling gradient */
+.precipitation-gradient {
+  width: 213px;
+  background: linear-gradient(to right,
+  rgba(110, 110, 205, 0),  rgba(80,80, 225, 0.7),
+  rgba(20, 20, 255, 0.9));
+}
+/**********************************/
 
+/***** Styles for SimpleWeatherMap Component ******/ 
+
+/* Styling gradient */
+.simple-weather-gradient {
+  background-image: linear-gradient(to right, 
+    rgb(159, 85, 181) 0%, 
+    rgb(44, 106, 187) 8.75%, 
+    rgb(82, 139, 213) 12.5%, 
+    rgb(103, 163, 222) 18.75%, 
+    rgb(142, 202, 240) 25%, 
+    rgb(155, 213, 244) 31.25%, 
+    rgb(172, 225, 253) 37.5%, 
+    rgb(194, 234, 255) 43.75%, 
+    rgb(255, 255, 208) 50%, 
+    rgb(254, 248, 174) 56.25%, 
+    rgb(254, 232, 146) 62.5%, 
+    rgb(254, 226, 112) 68.75%, 
+    rgb(253, 212, 97) 75%, 
+    rgb(244, 168, 94) 82.5%, 
+    rgb(244, 129, 89) 87.5%, 
+    rgb(244, 104, 89) 93.75%, 
+    rgb(244, 76, 73) 100%);
 }
 
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
+/* Defining gap between scales */
+.simple-weather-scale {
+  gap: 2.45rem;
+}
 /**********************************/
 
 /***** Styles for  Component ******/ 
