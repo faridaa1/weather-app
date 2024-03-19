@@ -17,21 +17,21 @@ export default function MoreWeatherModal({time, closeModal, hourlyWeather}) {
         event.stopPropagation();
       };
 
+    // Defining modal structure
     return (
-      <div className='modalBackground' onClick={handleModalClick}>
-        <div className='modalContainer'>
-            <div className='modalHeader'>
-                <div className='modalTime'>{time}</div>
-                <div className = 'closeModal' onClick={closeModal}>X</div>
+      <div className='modal-background' onClick={handleModalClick}>
+        <div className='modal-container'>
+            <div className='modal-header'>
+                <div>{time}</div>
+                <div onClick={closeModal}>X</div>
             </div>
-            <div className='modalBody'>
-                <img className = "weatherImage" src={getIconPath(hourlyWeather.condition.text.toLowerCase().trim())} alt="" />
+            <div className='modal-body'>
+                <img className = "weather-image" src={getIconPath(hourlyWeather.condition.text.toLowerCase().trim())} alt="" />
                 {/* Retrieving data */}
                 <div>
                     <p>Temperature: {" "}
                         {getTemperature(hourlyWeather.temp_c, hourlyWeather.temp_f)}
                     </p>
-                    
 
                     <p> Wind Speed: {" "}
                         {getWindSpeed(hourlyWeather.wind_kph, hourlyWeather.wind_mph)} {" "}
