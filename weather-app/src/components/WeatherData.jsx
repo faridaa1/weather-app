@@ -1,10 +1,7 @@
 /* Used to display certain weather data in red, or orange depending on whether it is above, or below a minimum threshold 
    potentially set by a user */
-export default function WeatherData({ messageBefore, extraMessage, alertToGet, comparator, comparedAgainst }) {
+export default function WeatherData({ extraMessage, alertToGet, comparator, comparedAgainst }) {
     /* Prop Reasonings:
-       messageBefore:- This component will may be called within elements such as paragraphs. This ensures that any words that need
-                       to be in the specific colour will also receieve this colour. It can also help add a space before a word,
-                       since span is used (which doesn't add spaces before a word) 
        extraMessage:- There may be subsequent text that needs to be in the specific colour. It can also allow the addition of a space 
                       after a word, since span is used (which doesn't add spaces after a word) 
        alertToGet:- Used to find the key in local storage for an alert. This determines if the alert is on so that the colours can be
@@ -34,11 +31,11 @@ export default function WeatherData({ messageBefore, extraMessage, alertToGet, c
            If there is no minimum value (== null), there is no need to check the value against a minimumThresholdValue */
         minimumThresholdValue !== null ? (
             <span className={alertIsActive && value < minimumThresholdValue ? "orange-text" : (alertIsActive && value > maximumThresholdValue ? "red-text" : "")}>
-                {messageBefore}{comparator}{extraMessage}
+                {comparator}{extraMessage}
             </span>
         ) : (
             <span className={alertIsActive && value > maximumThresholdValue ? "red-text" : ""}>
-                {messageBefore}{comparator}{extraMessage}
+                {comparator}{extraMessage}
             </span>
         )
     );

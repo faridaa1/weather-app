@@ -1,10 +1,17 @@
+// Importing helper functions
+import getHumidity from '../helpers/getHumidity';
 import getIconPath from '../helpers/getIconPath'
+import getPrecipitation from '../helpers/getPrecipitation';
+import getTemperature from '../helpers/getTemperature';
+import getWindSpeed from '../helpers/getWindSpeed';
+
+// Importing component
 import WeatherData from './WeatherData';
 
-function MoreWeatherModal({time, closeModal, hourlyWeather}) {
+// Provides structure for more weather modal, showing additional information such as humidity
+export default function MoreWeatherModal({time, closeModal, hourlyWeather}) {
   
-    let temperatureUnit = localStorage.getItem("temperature");
-    let windSpeedUnit = localStorage.getItem("windSpeed");
+    // Values retreived to ensure correct metric is displayed
     let precipitationUnit = localStorage.getItem("precipitation");
     
 
@@ -23,94 +30,27 @@ function MoreWeatherModal({time, closeModal, hourlyWeather}) {
             <div className='modalBody'>
                 <img className = "weatherImage" src={getIconPath(hourlyWeather.condition.text.toLowerCase().trim())} alt="" />
                 <div>
-                    {temperatureUnit === "Celcius" ? (
-
-                    <p>Temperature: 
-                    <WeatherData
-                    messageBefore={" "}
-                    alertToGet = {"temperatureAlert"} 
-                    comparator = {hourlyWeather.temp_c}
-                    comparedAgainst = {"temperature"}
-                    extraMessage = {"°"}
-                    />
+                    <p>Temperature: {" "}
+                        {getTemperature(hourlyWeather.temp_c, hourlyWeather.temp_f)}
                     </p>
-
-                    ) : (
-                        <p> Temperature: 
-                    <WeatherData
-                    messageBefore={" "}
-                    alertToGet = {"temperatureAlert"} 
-                    comparator = {hourlyWeather.temp_f}
-                    comparedAgainst = {"temperature"}
-                    extraMessage = {"°"}
-                    />
-                    </p>
-                    )}
                     
-                    {windSpeedUnit == "km/h" ? (
 
-                    <p> Wind Speed: 
-                    <WeatherData
-                    messageBefore={" "}
-                    alertToGet = {"windSpeedAlert"} 
-                    comparator = {hourlyWeather.wind_kph}
-                    comparedAgainst = {"windSpeed"}
-                    extraMessage = {"km/h "}
-                    />
-                    {hourlyWeather.wind_dir}
+                    <p> Wind Speed: {" "}
+                        {getWindSpeed(hourlyWeather.wind_kph, hourlyWeather.wind_mph)} {" "}
+                        {hourlyWeather.wind_dir}
                     </p>
 
-
-                    ) : (
-
-                    <p> Wind Speed: 
-                    <WeatherData
-                    messageBefore={" "}
-                    alertToGet = {"windSpeedAlert"} 
-                    comparator = {hourlyWeather.wind_mph}
-                    comparedAgainst = {"windSpeed"}
-                    extraMessage = {"mph "}
-                    />
-                    {hourlyWeather.wind_dir}
-                        </p>
-                    )}
-
-                    { precipitationUnit == "mm" ? (
-                         <p> Precipitation: 
-                         <WeatherData
-                         messageBefore={" "}
-                         alertToGet = {"precipitationAlert"} 
-                         comparator = {hourlyWeather.precip_mm}
-                         comparedAgainst = {"precipitation"}
-                         extraMessage = {"mm"}
-                         />
-                             </p>
-                    ) : (
-                        <p> Precipitation: 
-                         <WeatherData
-                         messageBefore={" "}
-                         alertToGet = {"precipitationAlert"} 
-                         comparator = {hourlyWeather.precip_in}
-                         comparedAgainst = {"precipitation"}
-                         extraMessage = {"in"}
-                         />
-                             </p>
-                    )}
+                    <p> Precipitation: {" "}
+                        {getPrecipitation(hourlyWeather.precip_mm, hourlyWeather.precip_in)}
+                    </p>
                     
-                    <p> Humidity:
-                    <WeatherData
-                  messageBefore={" "}
-                  alertToGet = {"humidityAlert"} 
-                  comparator = {hourlyWeather.humidity}
-                  comparedAgainst = {"humidity"}
-                  extraMessage = {"%"}
-                  /></p>
+                    <p> Humidity: {" "}
+                        {getHumidity(hourlyWeather.humidity)}
+                    </p>
                 </div>
             
             </div>
         </div>
       </div>
     )
-}   
-
-export default MoreWeatherModal
+}  
