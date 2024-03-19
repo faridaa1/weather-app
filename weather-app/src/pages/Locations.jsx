@@ -159,6 +159,7 @@ function Locations() {
           <PinButton iconPath="../src/assets/buttonIcons/pin-dark.svg" text="Pin Location"/>
         </button>
         <ul className='pinned-locations'>
+          {/* maps through the pinned locations array and displays the pinned locations */}
           {pinnedLocations.map((item)=>(
               <li  className='pinned-locations-item' key={item.id}>
                 <button className='remove-pin-button' onClick={()=>removePinnedLocation(item.id)}>
