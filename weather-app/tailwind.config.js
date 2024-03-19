@@ -36,6 +36,9 @@ export default {
       gridTemplateRows: {
         'layout': '12fr 5fr',
         'layout2': '2fr 1fr',
+      },
+      height: {
+        '90': '22rem',
       }
     },
     

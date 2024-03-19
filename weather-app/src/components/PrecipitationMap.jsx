@@ -44,12 +44,13 @@ export default function PrecepitationMap() {
               <div className="scale">
                 {/* Used to indicate precipitation in mm/h */}
                 <div>0</div>
-                <div>3</div>
-                <div>6</div>
-                <div>12</div>
-                <div>25</div>
-                <div>50</div>
-                <div>100</div>
+                <div>0.5</div>
+                <div>1</div>
+                <div>2</div>
+                <div>4</div>
+                <div>8</div>
+                <div>16</div>
+                <div>32</div>
               </div>
               <div className="precipitation-gradient gradient-line"></div>
             </div>
