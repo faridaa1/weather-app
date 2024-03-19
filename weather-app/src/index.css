@@ -767,6 +767,7 @@ body {
 }
 /**********************************/
 
+
 /***** Styles for SettingAlert Component ******/ 
 
 /* Moves toggle thumb when alert is toggled */
@@ -999,7 +1000,7 @@ body {
 .more-hourly-weather-item {
   padding: 4%;
   border-radius: 10px;
-  background-color: #E4F4FF;
+  background-color: rgb(240 249 255);
   font-weight: 500;
   margin-right: 70px;
   font-size:x-large;
@@ -1435,6 +1436,7 @@ font-size: 1rem;
   font-size: 4rem;
   font-weight: 500;
   margin-bottom: 15px;
+  text-align: center;
 }
 /**********************************/
 
@@ -1447,7 +1449,9 @@ font-size: 1rem;
   flex-direction: column;
   row-gap: 25px;
   overflow-y: auto; /* Added to enable vertical scrollbar */
-  height: 680px;
+  max-height: 680px;
+  margin-left: 17rem;
+  margin-right: 17rem;
 }
 
 /* Defining styling of forecast item */
@@ -1455,7 +1459,7 @@ font-size: 1rem;
   display: flex;
   column-gap: 10px;
   font-weight: 500;
-  background-color: #E4F4FF;
+  background-color: rgb(240 249 255);
   padding-top: 10px;
   padding-bottom: 10px;
   padding-left: 20px;
@@ -1477,47 +1481,33 @@ font-size: 1rem;
   font-size: 18px;
 }
 
-.forecastIcon {
-  height: 50px;
+/* Setting icon dimensions */
+.forecast-icon {
+  height: 80px;
+  width: 80px;
+  margin-left: 40px;
 }
 
-
-#darkTheme .forecastItem img
-{
-  filter: invert(79%) sepia(3%) saturate(4562%) hue-rotate(191deg) brightness(119%) contrast(88%);
-}
-
-
-#darkTheme .forecastItem
-{
+/* Setting dark theme background colour */
+#darkTheme .forecast-item {
   background-color: #111A36;
 }
 
-
-
-.forecastWindSpeed img, .forecastPrecipitation img, .forecastHumidity img, .forecastSun img
-{
-  height: 47px;
-  width: auto;
-  margin-bottom: 9px;
+/* Setting image dimensions */
+.forecast-wind-speed img, .forecast-precipitation img, .forecast-humidity img, .forecast-sun img {
+  height: 50px;
 }
 
-.forecastSun img
-{
-  object-fit: cover;
-}
-
-.forecastWindSpeed, .forecastPrecipitation, .forecastHumidity, .forecastSun
-{
+/* Defining container style */
+.forecast-wind-speed, .forecast-precipitation, .forecast-humidity, .forecast-sun {
   display: flex;
   flex-direction: column;
-  margin-left: 10px;
-  width: 90px;
+  margin-left: 40px;
   text-align: center;
 }
 
-.forecastTemperature
-{
+/* Defining container style */
+.forecast-temperature {
   font-size: 24px;
   width: 40px;
   text-align: center;
@@ -1526,20 +1516,85 @@ font-size: 1rem;
   margin-left: 1rem;
 }
 
-.forecastTemp
-{
+/* Setting font size */
+.forecast-temp {
   font-size: 1rem;
 }
 
-.forecastSun {
-  margin-right: 10px;
-}
+/* Mobile View */
+@media screen and (max-width: 768px) {
+  /* Defining container for forecast items */
+  .forecast-items {
+    display: flex;
+    row-gap: 8px;
+    margin-left: 2rem;
+    margin-right: 2rem;
+  }
 
-#forecastSunrise
-{
-  margin-right: 10px;
-}
+  /* Defining styling of forecast item */
+  .forecast-item {
+    display: flex;
+    column-gap: 0;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-right: 5px;
+  }
 
+  /* Moving weekday text to left */
+  .forecast-weekday {
+    margin-right: auto;
+    font-size: 17px;
+  }
+
+  /* Setting font size */
+  .forecast-numerical-date {
+    font-size: 14px;
+  }
+
+  /* Setting icon dimensions */
+  .forecast-icon {
+    height: 40px;
+    width: 40px;
+    margin-left: 20px;
+  }
+
+  /* Setting dark theme background colour */
+  #darkTheme .forecast-item {
+    background-color: #111A36;
+  }
+
+  /* Setting image dimensions */
+  .forecast-wind-speed img, .forecast-precipitation img, .forecast-humidity img, .forecast-sun img {
+    height: 30px;
+  }
+
+  /* Defining container style */
+  .forecast-wind-speed, .forecast-precipitation, .forecast-humidity, .forecast-sun {
+    display: flex;
+    flex-direction: column;
+    margin-left: 20px;
+    text-align: center;
+  }
+
+  /* Defining container style */
+  .forecast-temperature {
+    font-size: 18px;
+    width: 40px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    margin-left: 1rem;
+  }
+
+  /* Setting font size */
+  .forecast-temp {
+    font-size: 0.8rem;
+  }
+
+
+}
 
 /**********************************/
 
