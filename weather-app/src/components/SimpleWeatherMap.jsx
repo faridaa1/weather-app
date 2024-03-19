@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import MapComponent from "./MapComponent";
+import Map from "./Map";
 import SimpleWeatherInfoBox from "./SimpleWeatherInfoBox";
 
 function SimpleWeatherMap() {
@@ -20,7 +20,7 @@ function SimpleWeatherMap() {
 
     return (
     <>
-      <MapComponent longitude = {longitude} latitude= {latitude} url={temp_URL} />
+      <Map longitude = {longitude} latitude= {latitude} url={temp_URL} />
       <div className="mapInfoBox"><SimpleWeatherInfoBox weatherData={weatherData}/></div>
       <div class="scale-gradient">
         <div class="scale-dividers">
