@@ -53,7 +53,7 @@ export default function WindSpeedMap() {
                 <div>50</div>
                 <div>100</div>
               </div>
-              <div className="gradient-line"></div>
+              <div className=" wind-speed-gradient gradient-line"></div>
             </div>
         </div>
       <Navbar/>

@@ -1347,14 +1347,17 @@ font-size: 1rem;
 
 /* Defining gradient line styling */
 .gradient-line {
+  width: 244px;
+  height:0.5rem;
+}
+
+.wind-speed-gradient {
   background: 
   linear-gradient(to left, rgb(158, 128, 177), 
                 rgba(116, 76, 172, 0.9), rgb(164, 123, 170), 
                 rgba(170, 128, 177, 0.84), rgba(176, 128, 177, 0.71),
                  rgba(170, 128, 177, 0.54), rgba(170, 128, 177, 0.44),
                 rgba(255, 255, 0, 0));
-  width: 244px;
-  height:0.5rem;
 }
 
 /* Defining scale styling */
@@ -1399,14 +1402,17 @@ font-size: 1rem;
 
   /* Defining gradient line styling */
   .gradient-line {
-    background: 
-    linear-gradient(to left, rgb(158, 128, 177), 
-                  rgba(116, 76, 172, 0.9), rgb(164, 123, 170), 
-                  rgba(170, 128, 177, 0.84), rgba(176, 128, 177, 0.71),
-                  rgba(170, 128, 177, 0.54), rgba(170, 128, 177, 0.44),
-                  rgba(255, 255, 0, 0));
     width: 210px;
   }
+  
+}
+
+/* Styling gradient */
+.precipitation-gradient {
+  width: 213px;
+  background: linear-gradient(to right,
+  rgba(110, 110, 205, 0),  rgba(80,80, 225, 0.7),
+  rgba(20, 20, 255, 0.9));
 }
 
 /**********************************/

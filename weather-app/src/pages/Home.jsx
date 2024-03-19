@@ -101,7 +101,7 @@ function Home({AQIData}) {
           <div className='home-additional-info'>
             <WindInfo latitude={weatherData?.location?.lat} longitude={weatherData?.location?.lon} windkph={weatherData?.current?.wind_kph} windmph={weatherData?.current?.wind_mph} onMap={false} locationName={weatherData?.location?.name}/>
             <HumidityInfo weatherData={ weatherData }/>
-            <PrecipitationInfo weatherData={ weatherData }/>
+            <PrecipitationInfo latitude={weatherData?.location?.lat} longitude={weatherData?.location?.lon} precipmm={weatherData?.current?.precip_mm} precipin= {weatherData?.current?.precip_in} onMap={false} locationName={weatherData?.location?.name}/>
             <SafetyInfo weatherData={ weatherData }  AQIData = { AQIData }/>
           </div>
         <Navbar/>

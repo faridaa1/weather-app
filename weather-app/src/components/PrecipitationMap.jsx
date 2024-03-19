@@ -1,7 +1,6 @@
-// Importing hooks
+// Perfoming imports to use later in the code
 import {  useState } from "react";
 import { useSearchParams } from "react-router-dom";
-
 
 // Importing necessary components
 import Map from "./Map";
@@ -9,19 +8,19 @@ import PrecipitationInfo from "./PrecipitationInfo";
 import Navbar from "./Navbar";
 
 // Displays precipitation map
-function PrecepitationMap() {
-  // Extracting search parameters; needed for WindInfo Component props
+export default function PrecepitationMap() {
+
+  // Extracting search parameters; needed for PrecipitationInfo Component props
   const [searchParams] = useSearchParams();
   const [latitude] = useState(searchParams.get("latitude"));
   const [longitude] = useState(searchParams.get("longitude"));
-  const weatherData = JSON.parse(decodeURIComponent(searchParams.get("weatherData")))
+  const [precipmm] = useState(searchParams.get("precipmm"));
+  const [precipin] = useState(searchParams.get("precipin"));
+  const [locationName] = useState(searchParams.get("location"));
 
-  // const currentDate = new Date().toUTCString();
-  const currentDate = new Date();
-const unixTimeSeconds = Math.floor(currentDate.getTime() / 1000);
+  // URL for precipitation layer
   const precipitationURL = 
     "https://tile.openweathermap.org/map/precipitation_new/{z}/{x}/{y}.png?appid=92d4e1d9e4593238ea606746ee60bf13";
-//  `https://maps.openweathermap.org/maps/2.0/radar_map/{z}/{x}/{y}?&appid=92d4e1d9e4593238ea606746ee60bf13&tm=${unixTimeSeconds}`
 
  /* Displays precipitation map by calling the Map component, and adds the precipiration info box alongside it for users
   to be aware of the precipitation level when opening the map */
@@ -29,7 +28,13 @@ const unixTimeSeconds = Math.floor(currentDate.getTime() / 1000);
     <>
       <Map longitude = {longitude} latitude= {latitude} url = {precipitationURL} />
       <div className="map-info-box">
-        <PrecipitationInfo weatherData={weatherData}/>
+        <PrecipitationInfo 
+        latititue={latitude}
+        longitude={longitude}
+        precipin={precipin}
+        precipmm={precipmm}
+        onMap={true}
+        locationName={locationName}/>
       </div>
 
        {/* Defining a key for the wind map, so users can see what the different intensities of colours mean */}
@@ -37,9 +42,8 @@ const unixTimeSeconds = Math.floor(currentDate.getTime() / 1000);
           <div>Precipitation (mm/h)</div>
           <div className="gradient-container">
               <div className="scale">
-                {/* Used to indicate wind speed in m/s */}
+                {/* Used to indicate precipitation in mm/h */}
                 <div>0</div>
-                <div>0.5</div>
                 <div>3</div>
                 <div>6</div>
                 <div>12</div>
@@ -47,14 +51,10 @@ const unixTimeSeconds = Math.floor(currentDate.getTime() / 1000);
                 <div>50</div>
                 <div>100</div>
               </div>
-              <div className="gradient-line"></div>
+              <div className="precipitation-gradient gradient-line"></div>
             </div>
         </div>
-
-
       <Navbar/>
     </>
   );
 }
-
-export default PrecepitationMap;
