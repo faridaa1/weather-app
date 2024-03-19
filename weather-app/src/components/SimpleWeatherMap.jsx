@@ -16,7 +16,7 @@ function SimpleWeatherMap() {
   const [tempc] = useState(searchParams.get("tempc"));
   const [tempf] = useState(searchParams.get("tempf"));
   const [conditionText] = useState(searchParams.get("conditionText"));
-  const [locationName] = useState(searchParams.get("location"));
+  const [locationName] = useState(searchParams.get("locationName"));
 
   // URL for temperature layer
   const tempURL =

@@ -1267,6 +1267,7 @@ body{
 }
 /**********************************/
 
+
 /***** Styles for WindSpeedMap Component ******/ 
 
 /* Defining container styling */
@@ -1373,7 +1374,8 @@ body{
 
 /* Defining styles for location name */
 .info-box-location-name {
-  @apply font-normal text-3xl mb-0.5 font-medium
+  font-size: 1.8rem;
+  font-weight: 500;
 }
 
 /* Setting dark theme background colour */
@@ -1461,7 +1463,7 @@ body{
 }
 
 /* Defining box style */
-.simple-weather-info-box{ 
+.simple-weather-info-box { 
   flex-direction: column;
   padding-top: 2rem;
 }
@@ -1682,6 +1684,9 @@ font-size: 1rem;
   }
   .info-box{
     @apply w-44 h-28
+  }
+  .simple-weather-info-box {
+    @apply w-auto
   }
   .main-weather-info{
     @apply col-span-1 justify-self-end items-end
