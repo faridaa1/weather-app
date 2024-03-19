@@ -1,12 +1,15 @@
 // Importing dependencies
 import { useEffect, useState } from 'react'
 import axios from 'axios'
+
+// Importing helpers
 import getIconPath from '../helpers/getIconPath'
+import getTemperature from '../helpers/getTemperature'
 
 // Improting required components
-import WeatherData from './WeatherData';
-import HelpIcon from './HelpIcon';
-import Loading from './Loading';
+import WeatherData from './WeatherData'
+import HelpIcon from './HelpIcon'
+import Loading from './Loading'
 
 export default function MoreWeatherHeading({location, currentWeatherURL, isMobileView}) {
   // Takes in location as a prop to extract its contents
@@ -45,66 +48,18 @@ export default function MoreWeatherHeading({location, currentWeatherURL, isMobil
             <img className = 'more-weather-icon' src={getIconPath(weatherData?.current?.condition?.text.toLowerCase().trim())} alt="" />
           </div>
 
-          {/* Displays temperature unit based on value from local storage 
-              Call to WeatherData class made as if the value is above/below
-              a certain threshold the colour will change; necessary parameters
-              passed */}
+          {/* Retreive data */}
           <div>
-            {temperatureUnit === "Celcius" ? (
               <p className='more-weather-temp'>
-                <WeatherData
-                messageBefore = {""}
-                alertToGet = {"temperatureAlert"} 
-                comparator = {weatherData?.current?.temp_c}
-                comparedAgainst = {"temperature"}
-                extraMessage = {"°"}
-                />
-                </p>
-            ) : 
-            
-            (
-              <p className='more-weather-temp'>
-                <WeatherData
-                messageBefore = {""}
-                alertToGet = {"temperatureAlert"} 
-                comparator = {weatherData?.current?.temp_f}
-                comparedAgainst = {"temperature"}
-                extraMessage = {"°"}
-                />
+                {getTemperature(weatherData?.current?.temp_c, weatherData?.current?.temp_f)}
               </p>
-            )}
+
             <p className='more-weather-condition'>{weatherData?.current?.condition?.text}</p>
 
-            {/* Displays temperature unit based on value from local storage 
-              Call to WeatherData class made as if the value is above/below
-              a certain threshold the colour will change; necessary parameters
-              passed */}
-            {temperatureUnit === "Celcius" ? (
-              
-              <p className='more-weather-feels-like'>
-                Feels like
-              <WeatherData
-              messageBefore = {" "}
-              alertToGet = {"temperatureAlert"} 
-              comparator = {weatherData?.current?.feelslike_c}
-              comparedAgainst = {"temperature"}
-              extraMessage = {"°"}
-              />
-              </p>
-
-            ) : (
-
-              <p className='more-weather-feels-like'>
-                Feels like
-              <WeatherData
-              messageBefore = {" "}
-              alertToGet = {"temperatureAlert"} 
-              comparator = {weatherData?.current?.feelslike_f}
-              comparedAgainst = {"temperature"}
-              extraMessage = {"°"}
-              />
-              </p>
-            )}
+            <p className='more-weather-feels-like'>
+              Feels like {""}
+              {getTemperature(weatherData?.current?.feelslike_c, weatherData?.current?.feelslike_f)}
+            </p>
           </div>
         </div>
 

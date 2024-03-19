@@ -1143,7 +1143,6 @@ font-size: 1rem;
 .more-weather {
   @apply h-screen 
 }
-
 /**********************************/
 
 /* Styling temperature text */
@@ -1269,7 +1268,6 @@ font-size: 1rem;
     flex-direction: column;
   }
 }
-
 /**********************************/
 
 
@@ -1324,8 +1322,8 @@ font-size: 1rem;
 
   /* Styling image */
   .more-hourly-weather-condition img {
-    height:30px;
-    width: 30px;
+    height:55px;
+    width: 55px;
   }
 
   /* Styling description */
