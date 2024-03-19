@@ -1406,15 +1406,6 @@ font-size: 1rem;
   }
   
 }
-
-/* Styling gradient */
-.precipitation-gradient {
-  width: 14rem;
-  background: linear-gradient(to right,
-  rgba(110, 110, 205, 0),  rgba(80,80, 225, 0.7),
-  rgba(20, 20, 255, 0.9));
-}
-
 /**********************************/
 
 /***** Styles for InfoBox Component ******/ 
@@ -1463,7 +1454,7 @@ font-size: 1rem;
 /***** Styles for PrecipitationMap Component ******/ 
 /* Styling gradient */
 .precipitation-gradient {
-  width: 213px;
+  width: 14.3rem;
   background: linear-gradient(to right,
   rgba(110, 110, 205, 0),  rgba(80,80, 225, 0.7),
   rgba(20, 20, 255, 0.9));
