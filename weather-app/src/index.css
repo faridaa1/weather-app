@@ -149,7 +149,25 @@ body {
   @apply flex flex-row  pb-10 justify-center
 }
 
+/*Styling for the status bars on the home page*/
 
+#lightTheme .progress-bar-filler{
+  @apply bg-lightblue
+}
+
+#lightTheme .progress-bar{
+
+  @apply bg-darkblue
+}
+
+#darkTheme .progress-bar-filler{
+
+  @apply bg-blue-950
+}
+
+#darkTheme .progress-bar{
+  @apply bg-lightblue2;
+}
 
 .info-box-details{
   @apply font-normal text-2xl m-6

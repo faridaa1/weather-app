@@ -1,28 +1,30 @@
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { ThemeContext } from "../App";
 
+//component for the status bar taking in the value and max value
 function StatusBar({value, maxValue}){
   
-  const theme = useContext(ThemeContext);
-
+  //calculates the percentage of the value compared to the max value
   let percentage = value/maxValue*100
   console.log(percentage)
 
+  //creares relevant styles for the status bar
   const progressBarStyle = {
     height: '60%',
     width: '8px',
-    backgroundColor: theme === 'lightTheme' ? '#101935' : 'rgba(204, 226, 240, 1)'
   };
 
+  //creates relevant styles for the filler
   const fillerStyle = {
     width: '100%',
-    height: `${100-percentage}%`, // Set width based on value prop
-    backgroundColor: theme === 'lightTheme' ? '#CAE1F7' : 'rgba(40, 52, 92, 1)'
+    height: `${100-percentage}%`,
+
   };
 
+  //returns the structure of the status bar
   return (
-    <div style={progressBarStyle}>
-      <div style={fillerStyle}></div>
+    <div className="progress-bar" style={progressBarStyle}>
+      <div className="progress-bar-filler" style={fillerStyle}></div>
     </div>
   );
 }
