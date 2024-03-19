@@ -6,9 +6,31 @@ import getPrecipitation from '../helpers/getPrecipitation'
 import getHumidity from '../helpers/getHumidity'
 import Loading from '../components/Loading'
 
+import { useState, useEffect } from 'react'
+
 // Displays 14 day forecast
 export default function ForecastDetails({weatherData}) {
 
+  // Created to store API weather data
+  // const [weatherData, setWeatherData] = useState()
+
+  // // API call made for location; default set to London otherwise
+  // async function getWeather(location)  {
+  //   try {
+  //     const res = await axios.get(forecastURL, {params: {q:location, days:1, alert:'no'}})
+  //     setWeatherData(res.data) // Updating state
+  //   } catch(error) {
+  //     const res = await axios.get(forecastURL, {params: {q:"London", days:1, alert:'no'}})
+  //     setWeatherData(res.data) // Updating state
+  //   }
+  // }
+
+  // // Retrieves location when component first mounts
+  // useEffect(() => {
+  //   getWeather(location)},
+  //   []) 
+
+  console.log("woo",weatherData)
   // Array created to store forecast details
   const forecastList = []
 

@@ -1462,6 +1462,16 @@ font-size: 1rem;
   margin-bottom: 15px;
   text-align: center;
 }
+
+/* Mobile View */
+@media screen and (max-width: 768px) {
+
+  /* Reducing header size */
+  .forecast-header {
+    font-size: 3rem;
+  }
+}
+
 /**********************************/
 
 

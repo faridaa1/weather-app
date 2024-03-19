@@ -19,10 +19,8 @@ function App() {
 
   // Set default coordinates to London if there is no location
   // Change to be inside the async function
-  let location;
-  if (sessionStorage.getItem('location') === null) {
-    location = "51.509865,-0.118092";
-  } else {
+  let location = "51.509865,-0.118092";
+  if (sessionStorage.getItem('location') !== null) {
     location = sessionStorage.getItem('location')
   }
   const [latitude, longitude] = location.split(",");
@@ -35,15 +33,23 @@ function App() {
     try {
       const res = await axios.get(baseURL);
       setWeatherData(res.data);
-      console.log(res.data);
     } catch (error) {
-      console.error(error);
+      const baseURL = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${51.509865},${-0.118092}?unitGroup=uk&key=UNCZW366LC78U9FRJG55E2H6Q&contentType=json&elements=%2Baqieur`;
+      const res = await axios.get(baseURL);
+      setWeatherData(res.data);
     }
   }
 
   useEffect(() => {
     getWeather(location);
+    console.log("----",location, sessionStorage.getItem("location"))
   }, [location]);
+
+  let a = sessionStorage.getItem("location")
+  useEffect(() => {
+    getWeather(location);
+    console.log("----",location, sessionStorage.getItem("location"))
+  }, [a]);
 
   const [theme, setTheme] = useState("lightTheme");
 
