@@ -13,16 +13,20 @@ import Navbar from '../components/Navbar.jsx';
 
 export const LocationContext = React.createContext();
 
+// Home page
 function Home({AQIData}) {
 
-    const [loc, setLoc] = useState(null)
-    const [isLoading, setIsLoading] = useState(false)
-    const [weatherData, setWeatherData] = useState(null)
-    const [openUVModal, setOpenUVModal] = useState(false)
-    const [openAlertModal, setOpenAlertModal] = useState(false)
+    const [loc, setLoc] = useState(null) //location of the user
+    const [isLoading, setIsLoading] = useState(false) //loading state
+    const [weatherData, setWeatherData] = useState(null) //weather data
+    const [openUVModal, setOpenUVModal] = useState(false) //state for the UV modal (open/closed)
+    const [openAlertModal, setOpenAlertModal] = useState(false) //state for the alert modal (open/closed)
 
+    //url for the weather api including the api key
     const baseURL = "https://api.weatherapi.com/v1/forecast.json?key=5f021a62c670420fac0160738241902&aqi=no"
-  
+
+
+    //fetches the weather data from the weather api given the location, days and alerts parameters
     async function getWeather(location)  {
       try {
         const res = await axios.get(baseURL, {params: {q:location, days:2, alerts:'yes'}})
@@ -35,33 +39,43 @@ function Home({AQIData}) {
       }
     }
 
+    //called when location is fetched successfully. Sets the location to the user's location
     function onLocationSucess (position) {
       console.log(position)
       const { latitude, longitude } = position.coords;
       setLoc(`${latitude}, ${longitude}`);
     }
     
+    //called when location is not fetched successfully. Sets the location to Manchester
     function noLocationError (error) {
       console.log(error)
       setLoc('Manchester')       
     }
+    
 
+    //gets the location of the user form the browser
     function getLocation() {
+      //call back functions for when the location is fetched successfully and when it is not
       navigator.geolocation.getCurrentPosition(onLocationSucess,noLocationError)
     }
 
+    //handles the click event for the UV button
     function handleUVButtonClick() {
       setOpenUVModal(!openUVModal)
     }
 
+    //handles the click event for the alert button
     function handleAlertButtonClick() {
       setOpenAlertModal(!openAlertModal)
     }
 
+    //handles the click event for the current location button
     function handleCurrentLocation() {
       getLocation()
     }
 
+    //fetches the weather data from local storage on first render if the location in local storage is not null. 
+    //else, fetches the location from the browser 
     useEffect(() => {
       if (sessionStorage.getItem('location')) {
         setLoc(sessionStorage.getItem('location'))
@@ -71,6 +85,7 @@ function Home({AQIData}) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     },[])
     
+    //fetches the weather data when the location changes, if location is not null
     useEffect(() => {
       if (loc) {
         console.log("Location updated:", loc);
@@ -78,7 +93,7 @@ function Home({AQIData}) {
         sessionStorage.setItem('location',loc)
       }
     }, [loc]);
-
+    
     return (
       <div className='home-page'>
         <div className='home-page-top'>
