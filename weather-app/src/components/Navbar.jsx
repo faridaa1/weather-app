@@ -3,13 +3,14 @@ import Button from "./Button"
 import { useContext } from "react"
 import { ThemeContext } from "../App"
 
+//component for the navbar
 function Navbar() {
 
   const { theme, setTheme } = useContext(ThemeContext)
 
   return (
-    // <ThemeContext.Provider value = {{theme, setTheme}}>
-    //   <div id = {theme}>
+
+        //each link is a button that links to a different page
         <ul className="navbar-container">
           <Link className="navbar-link"  to="/">
             <Button iconPath={"../src/assets/buttonIcons/home-dark.svg"} text={"Home"}/>
@@ -25,12 +26,11 @@ function Navbar() {
           </CustomLink>
           
         </ul>  
-      //* </div>
-    //</ThemeContext.Provider> */
 
   )
 }
 
+//tracks which page is currently selected
 // eslint-disable-next-line no-unused-vars
 function CustomLink ({to, children, ...props}) {
   const path = window.location.pathname
