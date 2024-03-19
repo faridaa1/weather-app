@@ -99,7 +99,7 @@ function Home({AQIData}) {
 
             {/* <SimpleHourlyWeather weatherData={ weatherData }/> */}
           <div className='home-additional-info'>
-            <WindInfo weatherData={ weatherData }/>
+            <WindInfo latitude={weatherData?.location?.lat} longitude={weatherData?.location?.lon} windkph={weatherData?.current?.wind_kph} windmph={weatherData?.current?.wind_mph} onMap={false} locationName={weatherData?.location?.name}/>
             <HumidityInfo weatherData={ weatherData }/>
             <PrecipitationInfo weatherData={ weatherData }/>
             <SafetyInfo weatherData={ weatherData }  AQIData = { AQIData }/>

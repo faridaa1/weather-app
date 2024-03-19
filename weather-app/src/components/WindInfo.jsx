@@ -1,46 +1,36 @@
+// Importing relevant dependencies
 import StatusBar from "./StatusBar"
 import { Link } from "react-router-dom";
-import WeatherData from "./WeatherData";
 
+// Importing helper function
+import getWindSpeed from "../helpers/getWindSpeed";
 
-function WindInfo({weatherData}) {
+// Returns wind speed information box
+export default function WindInfo({latitude, longitude, windkph, windmph, onMap, locationName}) {
+
+  // Needed to determine what metric the user wants wind speed to be viewed in
   let windSpeedUnit = localStorage.getItem("windSpeed");
 
+  // Defining the structure of the wind info boxS
   return (
-    <>
-    <Link to={`/windspeedmap?latitude=${weatherData?.location?.lat}&longitude=${weatherData?.location?.lon}&weatherData=${encodeURIComponent(JSON.stringify(weatherData))}`}>
-    <div className="info-box">
-        <div id = "wind-info" className="info-box-text">
-          <p className="info-box-title">Wind</p>
-          {windSpeedUnit == "km/h" ? (
-            <p className='info-box-value'>
-            <WeatherData
-          messageBefore={""}
-          alertToGet = {"windSpeedAlert"} 
-          comparator = {weatherData?.current?.wind_kph}
-          comparedAgainst = {"windSpeed"}
-          extraMessage = {"kmh"}
-          />
-            </p>
-          ) : (
-            <p className='info-box-value'>
-            <WeatherData
-          messageBefore={""}
-          alertToGet = {"windSpeedAlert"} 
-          comparator = {weatherData?.current?.wind_mph}
-          comparedAgainst = {"windSpeed"}
-          extraMessage = {"mph"}
-          />
-            </p>
-          )}
-        </div>
+    // Sets box as a link to a wind speed map
+    <Link to={`/windspeedmap?latitude=${latitude}&longitude=${longitude}&windkph=${windkph}&windmph=${windmph}&location=${locationName}`}>
+      <div className="info-box">
+          <div id = "wind-info" className="info-box-text">
 
-      <StatusBar value={windSpeedUnit == "km/h" ? (weatherData?.current?.wind_kph) : (weatherData?.current?.wind_mph) } maxValue={windSpeedUnit == "km/h" ? (93) : (58)} />
-    </div>
+            {/* If the user is on the map, they will see the location name, allowing it to be easier for them to make comparisons */}
+            {onMap && <p className="info-box-location-name">{locationName}</p>}
+            <p className="info-box-title">Wind</p>
+
+              {/* Displaying data */}
+              <p className='info-box-value'>
+                {getWindSpeed(windkph, windmph)}
+              </p>
+          </div>
+        {/* Status bar provides a visual representation of the wind speed level 
+            A high bar can be easily seen and changes can be made quickly */}
+        <StatusBar value={windSpeedUnit == "km/h" ? (windkph) : (windmph) } maxValue={windSpeedUnit == "km/h" ? (93) : (58)} />
+      </div>
     </Link>
-    </>
   )
-
 }
-
-export default WindInfo
