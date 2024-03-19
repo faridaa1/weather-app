@@ -24,7 +24,7 @@ export default function PrecepitationMap() {
     "https://tile.openweathermap.org/map/precipitation_new/{z}/{x}/{y}.png?appid=92d4e1d9e4593238ea606746ee60bf13";
 
    // Setting unit to display to user
-  let unit = localStorage.getItem("precipitation") === "mm" ? "mm/h" : "in/h"
+  let unit = localStorage.getItem("precipitation") === "mm/h" ? "mm/h" : "in/h"
 
  /* Displays precipitation map by calling the Map component, and adds the precipiration info box alongside it for users
   to be aware of the precipitation level when opening the map */
