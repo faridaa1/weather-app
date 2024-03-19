@@ -362,6 +362,10 @@ body {
 
 }
 
+#darkTheme .pinned-locations-item{
+  background-color: #111A36;
+}
+
 .pin-button-text{
   @apply font-semibold ml-1 text-base
 }
@@ -404,6 +408,10 @@ body {
 
 .remove-pin-button{
   @apply m-2
+}
+
+#darkTheme .remove-pin-button{
+  filter: brightness(0) saturate(100%) invert(93%) sepia(2%) saturate(4032%) hue-rotate(181deg) brightness(102%) contrast(92%);;
 }
 
 #darkTheme .location-weather-box{
@@ -457,6 +465,20 @@ body {
 
 .uv-button-icon{
   @apply absolute right-7 top-10
+}
+
+#darkTheme .uv-button-icon{
+  filter: brightness(0) saturate(100%) invert(93%) sepia(2%) saturate(4032%) hue-rotate(181deg) brightness(102%) contrast(92%);
+}
+
+#darkTheme .warning-button-icon
+{
+  filter: brightness(0) saturate(100%) invert(93%) sepia(2%) saturate(4032%) hue-rotate(181deg) brightness(102%) contrast(92%);
+}
+
+#darkTheme .currentloc-button-icon{
+  filter: brightness(0) saturate(100%) invert(93%) sepia(2%) saturate(4032%) hue-rotate(181deg) brightness(102%) contrast(92%);
+
 }
 
 .warning-button-icon{
