@@ -6,6 +6,7 @@ import PinButton from '../components/PinButton'
 import LocationMainWeather from '../components/LocationMainWeather'
 import { Link } from "react-router-dom"
 import Navbar from '../components/Navbar'
+import HelpIcon from '../components/HelpIcon'
 
 export default function Locations({currentWeatherURL, forecastURL}) {
 
@@ -139,12 +140,11 @@ export default function Locations({currentWeatherURL, forecastURL}) {
     let newPinnedLocations = pinnedLocations.filter((item)=>item.id !== id)
     setPinnedLocations(newPinnedLocations)
 
-    /* If after removing the location, there are no more location left, reinitialsie the 
+    /* If after removing the location, there are no more locations left, reinitialsie the 
        pinnedLocations array to [] */
     if (newPinnedLocations.length === 0) {
       localStorage.setItem('pinnedLocations', "[]")
-    } else {
-      localStorage.setItem('pinnedLocations', newPinnedLocations)}
+    }
   }
 
   //ensures that localStorage is updated with the latest update of pinned locations array
@@ -181,7 +181,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
       <div className='location-page'>
 
         {/* Displays error message if location has not been found */}
-        {!locationFound && 
+        {searchMade && !locationFound && 
         <div className='location-error-container'>
           <div className='location-error'>
             <p>Location not found</p>
@@ -190,7 +190,14 @@ export default function Locations({currentWeatherURL, forecastURL}) {
         </div>
         }
 
+        <HelpIcon messages={[
+          'Select the main weather for a simple weather map of global temperatures',
+          'Click on the search bar after searching to display the search result'
+        ]}
+        />
         <div className='location-search'>
+          {/* Providing users with messages on functionalities available */}
+          
           <input className='location-searchbar' value={location} onChange={handleInputChange}/>
           <button type='submit' className='location-search-button' onClick={getWeather}>
             <img  className="search-button-icon" src="../src/assets/buttonIcons/search-dark.svg" alt=""/>

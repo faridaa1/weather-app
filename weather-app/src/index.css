@@ -1006,7 +1006,10 @@ body {
 .loadingIcon {
   height: 4rem;
   width: auto;
-  margin: auto;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
 }
 /**********************************/
 
@@ -1842,6 +1845,13 @@ font-size: 1rem;
   font-size: 2rem;
   margin-left: auto;
   margin-top: 0;
+}
+
+/* Setting help icon dimensions */
+.location-page .help-icon {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
 }
 
 /* Mobile View */
