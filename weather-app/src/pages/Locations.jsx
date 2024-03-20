@@ -166,9 +166,9 @@ export default function Locations({currentWeatherURL, forecastURL}) {
   /* Each time the component parts nextLocationID starts from 0; to prevent key duplication the nextLocationID will be incremented until it is at least the 
      length of the array (which no element will have as its index) */
   function handleNextLocationID() {
-    console.log(localStorage.getItem('pinnedLocations').length, nextLocationID)
-    if (nextLocationID < localStorage.getItem('pinnedLocations').length) {
-      return localStorage.getItem('pinnedLocations').length
+    // JSON.parse() performed to convert data from string to array
+    if (nextLocationID < JSON.parse(localStorage.getItem('pinnedLocations')).length) {
+      return JSON.parse(localStorage.getItem('pinnedLocations')).length
     }
   }
 
