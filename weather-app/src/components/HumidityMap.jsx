@@ -6,10 +6,17 @@ import 'leaflet/dist/leaflet.css';
 import { useEffect, useRef } from 'react';
 import pinIcon from '../assets/pin-icon.png'
 
+// Defines layout of humidity map
 export default function HumidityMap() {
     const apiKey = '3e0aab19c8445456b3dc8ec892d6bd15';
+
+    // useRef used to preserve map's value consistently as it doesn't requirechanges when rerendering
     const mapRef = useRef(null);
-    const [humidity, setHumidity] = useState(''); // State to store the latest humidity
+
+    // State to store the latest humidity
+    const [humidity, setHumidity] = useState(''); 
+
+    // Creating icon for pin
     const customMarkerIcon = new L.Icon({
       iconUrl: pinIcon,
       iconSize: [41, 41],
@@ -17,6 +24,7 @@ export default function HumidityMap() {
       popupAnchor: [1, -34],
       shadowSize: [41, 41]
     });
+
     let lastMarker = null;
     useEffect(() => {
         // Ensure the map container is initialized
@@ -62,7 +70,7 @@ export default function HumidityMap() {
                   .addTo(mapRef.current)
                   .openPopup();
 
-                //   Adding classname to pin so its colour can be changed in dark mode
+                  // Adding classname to pin so its colour can be changed in dark mode
                   lastMarker._icon.classList.add('pin');
 
               } else {
@@ -80,11 +88,11 @@ export default function HumidityMap() {
     return (
     <>
       <div id="humidity-map"></div>
-      <div className="scale-container">
-                <div>Latest Humidity</div>
-                <div className="gradient-container">
-                    <div className="scale">{humidity || 'Click on the map to get humidity'}</div>
-                </div>
+        <div className="scale-container">
+            <div>Latest Humidity</div>
+            <div className="gradient-container">
+            <div className="scale">{humidity || 'Click on the map to get humidity'}</div>
+        </div>
       </div>
       <Navbar/>
     </>
