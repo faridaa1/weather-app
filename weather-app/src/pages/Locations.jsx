@@ -6,15 +6,18 @@ import PinButton from '../components/PinButton'
 import LocationMainWeather from '../components/LocationMainWeather'
 import { Link } from "react-router-dom"
 import Navbar from '../components/Navbar'
-// let nextLocationID = 0
 
 export default function Locations({currentWeatherURL}) {
+
 
   // Initialising variables
   const [currentWeather, setCurrentWeather] = useState(0)
   const [location, setLocation] = useState(sessionStorage.getItem('location') || 'London') //default location is London
   const [pinnedLocations, setPinnedLocations] = useState([])
   const [suggestions, setSuggestions] = useState([]);
+
+  // Used to keep track of the index used for the pinned location in local storage
+  const [nextLocationID, setNextLocationID] = useState(0)
 
   // Determine if location was found or not, so an appropriate message can be displayed to the user
   const [locationFound, setLocationFound] = useState()
@@ -34,7 +37,7 @@ export default function Locations({currentWeatherURL}) {
     };
   };
   
-  // Comment ?
+  // Retrieves weather data of location searched by user
   async function getWeather() {
     try {
       const res = await axios.get(currentWeatherURL, {params: {q:location, days:2, alert:'no'}})
@@ -43,7 +46,7 @@ export default function Locations({currentWeatherURL}) {
       console.log(res.data)
       console.log(`Accurate Location: ${res.data?.location?.name}`)
     } catch(error) {
-      console.error("-----",error)
+      console.error(error)
       setLocationFound(false)
       }
     }
@@ -64,47 +67,50 @@ export default function Locations({currentWeatherURL}) {
     }
   }
 
+  // What does the below mean?
   // Debounce the fetchSuggestions function
   const debouncedFetchSuggestions = debounce(fetchSuggestions, 300);
 
+  // Explain?
   useEffect(() => {
     getWeather()
     getLocations()
   },[])
 
-  //gets the pinned locations from local storage
+  // Gets the pinned locations from local storage
   function getLocations(){
-    if (localStorage.getItem('pinnedLocations') == null){
+    if (localStorage.getItem('pinnedLocations') == null) {
       console.log("no pinned locations")
       let locations = []
       localStorage.setItem("pinnedLocations", JSON.stringify(locations))
-    } else{
+    } else {
       const storedLocations = JSON.parse(localStorage.getItem('pinnedLocations'))
       setPinnedLocations(storedLocations)
       console.log(pinnedLocations)
     }
   }
 
-  //handles location pinning
+  // Handles location pinning
   function handlePinLocation() {
     console.log(pinnedLocations)
     console.log(`${currentWeather?.location?.name}, ${currentWeather?.location?.country}`)
     if (!(doesLocationExist(`${currentWeather?.location?.name}, ${currentWeather?.location?.country}`))){
-      //appends to the existing pinnedlocation array
+      // Appends to the existing pinnedlocation array
       setPinnedLocations(pinnedLocations => [
-        ...pinnedLocations,
+        ...pinnedLocations, 
         {
-          id: pinnedLocations.length,
+          id: nextLocationID,
           name: `${currentWeather?.location?.name}, ${currentWeather?.location?.country}`,
         }
       ])
-    }else{
+      setNextLocationID(nextLocationID+1)
+    } else{
       console.log("location already exists")
     }
   }
 
-  //checks if given location is already pinnned
-  function doesLocationExist(loc){
+  // Checks if given location is already pinnned
+  function doesLocationExist(loc) {
     for (let i = 0; i < pinnedLocations.length; i++) {
       if (loc===pinnedLocations[i].name){
         return true
@@ -134,15 +140,19 @@ export default function Locations({currentWeatherURL}) {
     }
   }, [pinnedLocations]);
 
+  // Explain?
   function handleInputChange(e) {
     const input = e.target.value;
     setLocation(input);
     debouncedFetchSuggestions(input);
   }
 
+  // Defining location page structure
   return (
     <>
       <div className='location-page'>
+
+        {/* Displays error message if location has not been found */}
         {!locationFound && 
         <div className='location-error-container'>
           <div className='location-error'>
@@ -151,6 +161,7 @@ export default function Locations({currentWeatherURL}) {
           </div>
         </div>
         }
+
         <div className='location-search'>
           <input className='location-searchbar' value={location} onChange={handleInputChange}/>
           <button type='submit' className='location-search-button' onClick={getWeather}>
@@ -161,10 +172,11 @@ export default function Locations({currentWeatherURL}) {
         {suggestions.length > 0 && (
             <ul className="suggestions-list">
               {suggestions.map((suggestion, index) => (
-                <li key={index} onClick={() => {
+                <li key={nextLocationID} onClick={() => {
                   setLocation(suggestion.name);
                   setSuggestions([]);
                   getWeather(); // Optionally fetch weather immediately
+                  setNextLocationID(nextLocationID+1)
                 }}>
                   {suggestion.name}, {suggestion.country}
                 </li>
