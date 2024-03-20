@@ -16,8 +16,9 @@ export const ThemeContext = createContext(null);
 
 function App() {
   const [weatherData, setWeatherData] = useState();
-  // const location = sessionStorage.getItem('location')
-  const location = "51.509865,-0.118092";
+
+  // Set default location to London if there is not other location
+  const location = sessionStorage.getItem("location") || "51.509865,-0.118092";
   const [latitude, longitude] = location.split(",");
 
   // Set default coordinates to London if there is no location

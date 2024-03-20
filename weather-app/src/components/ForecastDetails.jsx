@@ -14,6 +14,7 @@ export default function ForecastDetails({weatherData, getWeather, isMobileView})
 
   useEffect(() => {
     getWeather(currentLocation)
+    console.log(currentLocation)
   }, [currentLocation])
 
   // Array created to store forecast details
