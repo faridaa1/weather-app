@@ -126,7 +126,7 @@ else
 
   return (
     <>
-    <div id="safetyInfoBox" className="info-box">
+    <div id="safetyInfoBox" className="info-box" onMouseEnter={handleClick}>
     {allSafetyMessages.length < 1 ? (
         <p className='info-box-details'>{safetyMessage}</p>
     ) : (

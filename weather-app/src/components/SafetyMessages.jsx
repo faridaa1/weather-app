@@ -1,13 +1,18 @@
+import { useState } from "react"
+
+/* Defines layout of safety messages box 
+   The purpose of the box is to provide users with information on what they should do
+   in relation to the weather */
 export default function SafetyMessages({safetyMessages, handleClick}) {
 
   return (
-    <div className="safetyMessagesBox">
-      <div className="safetyMessagesContent">
-        <div className="safetyHeader">
-          <p className="safetyMessagesHeading"> Safety Messages</p>
-          <p className="safetyMessagesCloseButton" onClick={handleClick}>X</p>
+    <div className="safety-messages-box">
+      <div className="safety-messages-content">
+        <div className="safety-header">
+          <p className="safety-messages-heading"> Safety Messages</p>
+          <p className="safety-messages-close-button" onClick={handleClick}>X</p>
         </div>
-        <div className="safetyMessages">{safetyMessages}</div>
+        <div className="safety-messages">{safetyMessages}</div>
       </div>
     </div>
   )

@@ -156,71 +156,7 @@ body {
   @apply font-normal text-2xl m-6
 }
 
- #safetyInfoBox
-{
-  outline: 4px solid #111A36;
-}
 
-#darkTheme #safetyInfoBox
-{
-  outline: 4px solid rgba(178, 203, 221, 1);
-}
-
-.safetyMessagesContent {
-    @apply justify-center fixed bg-lightblue rounded-3xl p-5 border-darkerblue border-4  
-}
-
-#darkTheme .safetyMessagesContent {
-  background: #111A36;
-  border-color: #CCE2F0;
-}
-
-.safetyMessagesContent {
-  max-height: 25rem;
-}
-
-
-.safetyMessagesBox{
-  @apply fixed flex top-0 left-0 w-full h-full bg-black bg-opacity-30 z-10 m-auto items-center justify-center
-}
-
-#darkTheme .safetyMessagesBox{
-  background: rgba(255, 255, 255, 0.3);
-
-}
-
-.safetyMessagesContent {
-  display: flex;
-  flex-direction: column;
-}
-
-.safetyMessages {
-  overflow-y: auto;
-  font-size: 1.4rem;
-}
-
-
-.safetyHeader
-{
-  text-align: center;
-  font-size: 2rem;
-  font-weight: 500;
-  margin-bottom: 1rem;
-  display: flex;
-  justify-self: flex-start;
-}
-
-.safetyMessagesHeading {
-  margin: auto;
-}
-
-.safetyMessagesCloseButton:hover {
-  color: #101935aa;
-}
-
-#darkTheme .safetyMessagesCloseButton:hover {
-  color: #8e9ea7;
-}
 
 /* button styling */
 .button{
@@ -1705,6 +1641,114 @@ font-size: 1rem;
 }
 /**********************************/
 
+
+/***** Styles for safety-messages Component ******/ 
+
+/* Defining styles */
+.safety-messages-box {
+  @apply fixed flex top-0 left-0 w-full h-full bg-black bg-opacity-30 z-10 m-auto items-center justify-center
+}
+
+/* Setting dark theme background colour */
+#darkTheme .safety-messages-box {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+#safetyInfoBox
+{
+  outline: 4px solid #111A36;
+}
+
+#darkTheme #safetyInfoBox
+{
+  outline: 4px solid rgba(178, 203, 221, 1);
+}
+
+/* Styling container */
+.safety-messages-content {
+    @apply justify-center fixed bg-lightblue rounded-3xl p-5 border-darkerblue border-4  
+}
+
+/* Setting dark theme colours */
+#darkTheme .safety-messages-content {
+  background: #111A36;
+  border-color: #CCE2F0;
+}
+
+.safety-messages-content {
+  max-height: 25rem;
+}
+
+
+.safety-messages-content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Styling messages container */
+.safety-messages {
+  overflow-y: auto;
+  font-size: 1.4rem;
+}
+
+/* Styling header */
+.safety-header {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-self: flex-start;
+}
+
+/* Centering heading */
+.safety-messages-heading {
+  margin: auto;
+}
+
+/* Setting hover colour */
+.safety-messages-close-button:hover {
+  color: #101935aa;
+}
+
+/* Setting dark theme hover colour */
+#darkTheme .safety-messages-close-button:hover {
+  color: #8e9ea7;
+}
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
+
+/***** Styles for  Component ******/ 
+
+/**********************************/
 
 /**************media queries for responsiveness*******************/
 

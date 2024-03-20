@@ -1,10 +1,10 @@
-import React, { useEffect, useState, useContext } from 'react';
+// Performing required imports
+import React, { useEffect, useState } from 'react';
 import MainWeather from '../components/MainWeather'
 import axios from 'axios';
 import WindInfo from '../components/WindInfo';
 import HumidityInfo from '../components/HumidityInfo';
 import PrecipitationInfo from '../components/PrecipitationInfo';
-import '../index.css'
 import SafetyInfo from '../components/SafetyInfo';
 import UVModal from '../components/UVModal.jsx';
 import AlertModal from '../components/AlertModal.jsx';
@@ -53,7 +53,6 @@ function Home({AQIData}) {
       setLoc('Manchester')       
     }
     
-
     //gets the location of the user form the browser
     function getLocation() {
       //call back functions for when the location is fetched successfully and when it is not
@@ -110,6 +109,8 @@ function Home({AQIData}) {
           </button>
           <UVModal weatherData={weatherData} aqiData={AQIData} open={openUVModal} onClose={() => setOpenUVModal(false)}/>
           <AlertModal weatherData={weatherData} aqiData={AQIData} open={openAlertModal} onClose={() => setOpenAlertModal(false)}/>
+          
+          {/* Adding messages so users are more informed about the application's functionalities */}
           <HelpIcon messages={[
             'Select the Main Weather icon for Simple Weather Map about temperatures',
             'Select the hourly weather container for More Weather information, including precipitation',
@@ -119,7 +120,7 @@ function Home({AQIData}) {
         </div>
         
 
-            {/* <SimpleHourlyWeather weatherData={ weatherData }/> */}
+          {/* <SimpleHourlyWeather weatherData={ weatherData }/> */}
           <div className='home-additional-info'>
             <WindInfo latitude={weatherData?.location?.lat} longitude={weatherData?.location?.lon} windkph={weatherData?.current?.wind_kph} windmph={weatherData?.current?.wind_mph} onMap={false} locationName={weatherData?.location?.name}/>
             <HumidityInfo weatherData={ weatherData }/>
