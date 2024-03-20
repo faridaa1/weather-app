@@ -31,8 +31,10 @@ function App() {
       const res = await axios.get(baseURL);
       setWeatherData(res.data);
       console.log(res.data);
+      console.log("here", weatherData)
     } catch (error) {
-      console.error(error);
+      setWeatherData(null)
+      console.error("oh no!",error);
     }
   }
   useEffect(() => {

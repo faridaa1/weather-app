@@ -2020,15 +2020,15 @@ font-size: 1rem;
   }
 
   .uv-button-icon{
-    @apply h-8 top-5 right-4
-  }
-
-  .warning-button-icon{
     @apply h-8 top-16 right-4
   }
 
-  .currentloc-button-icon{
+  .warning-button-icon{
     @apply h-8 top-28 right-4
+  }
+
+  .currentloc-button-icon{
+    @apply h-8 top-40 right-4
   }
 
   .hourly-weather-list{
@@ -2054,7 +2054,7 @@ font-size: 1rem;
   /* Positioning icon */
   .home-page .help-icon {
     right: 1rem;
-    top: 8.9rem;
+    top: 0rem;
   }
 
   /* Setting image dimensions */

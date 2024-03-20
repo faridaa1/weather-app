@@ -1,8 +1,6 @@
-// Immporting required dependencies
+// Performing necessary imports
 import  { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-
-// Importing required components
 import MoreWeatherHeading from '../components/MoreWeatherHeading';
 import HourlyWeather from '../components/HourlyWeather';
 import Navbar from '../components/Navbar';

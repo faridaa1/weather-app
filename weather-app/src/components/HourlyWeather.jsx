@@ -1,8 +1,6 @@
-// Importing required dependencies
+// Performing necessary imports
 import { useState, useEffect } from "react"
 import axios from "axios"
-
-// Importing required components
 import Loading from "./Loading"
 import HourlyWeatherItem from "./HourlyWeatherItem"
 

@@ -38,9 +38,7 @@ export default function AlertItem({alertName, minimumThresholdErrorMessage, maxi
 
         // Tests input against provided format
         if (!(format).test(input)) {
-            console.log(input)
             if (input === "") {
-                console.log(input)
                 setErrorMessage("Enter a value") 
             }
             else if (alertItemName === "windSpeed" || alertItemName === "precipitation" || alertItemName === "humidity") {
@@ -102,7 +100,6 @@ export default function AlertItem({alertName, minimumThresholdErrorMessage, maxi
 
         } else {
             localStorage.setItem(alertMaximumName, input)
-            console.log(minimumValue) 
 
             /* If the maximum value is valid, the minimum value must also be valid (so can have prior error messages cleared)
                This is to double check the minimum value is not empty */

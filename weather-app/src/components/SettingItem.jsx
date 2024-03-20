@@ -1,7 +1,5 @@
-// Importing dependencies
+// Performing necessary imports
 import React, {useState} from 'react';
-
-// Importing required components
 import SettingAlert from '../components/SettingAlert';
 
 /* Used for creating a settings item, consisting of the name of the setting and the options avaialble to

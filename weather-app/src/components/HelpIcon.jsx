@@ -1,4 +1,4 @@
-// Importing necessary dependencies
+// Performing necessary import
 import { useState } from "react"
 
 // Displays help icon users can click for information on the functionalities available

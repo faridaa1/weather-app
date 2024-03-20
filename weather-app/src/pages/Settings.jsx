@@ -1,8 +1,6 @@
-// Importing dependencies
+// Performing necessary imports
 import React, {useContext} from 'react';
 import { ThemeContext } from '../App';
-
-// Importing required components
 import SettingAlert from '../components/SettingAlert';
 import SettingItem from '../components/SettingItem';
 import Navbar from '../components/Navbar';

@@ -1,8 +1,6 @@
-// Importing relevant dependencies
+// Performing necessary imports
 import StatusBar from "./StatusBar"
 import { Link } from "react-router-dom";
-
-// Importing helper function
 import getWindSpeed from "../helpers/getWindSpeed";
 
 // Returns wind speed information box
