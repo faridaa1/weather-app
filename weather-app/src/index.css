@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* globale font and margin and padding reset */
+/* global font and margin and padding reset */
 *{
   @apply p-0 m-0 font-Fredoka
 }
@@ -410,17 +410,17 @@ body {
   @apply absolute right-7 top-10
 }
 
-  /* Positioning icon */
-  .home-page .help-icon {
-    right: 1.8rem;
-    top: 13.1rem;
-  }
+/* Positioning icon */
+.home-page .help-icon {
+  right: 1.8rem;
+  top: 13.1rem;
+}
 
-  /* Setting image dimensions */
-  .home-page .help-icon img{
-    height: 2.5rem;
-    width: auto;
-  }
+/* Setting image dimensions */
+.home-page .help-icon img{
+  height: 2.5rem;
+  width: auto;
+}
 
 .home-page .help-icon {
   @apply absolute 
@@ -507,7 +507,7 @@ body {
   color: #101935aa;
 }
 
-.help-icon-close-button:hover{
+.help-icon-close-button:hover {
   @apply cursor-pointer
 }
 
@@ -823,19 +823,24 @@ body {
 
 /* Defining styling of message container*/
 .help-icon-message-container {
-  @apply fixed flex top-0 left-0 w-full h-full bg-white bg-opacity-30 z-20 m-auto items-center justify-center
+  @apply fixed flex top-0 left-0 w-full h-full bg-black bg-opacity-30 z-20 m-auto items-center justify-center
+}
+
+/* Setting dark theme background */
+#darkTheme .help-icon-message-container { 
+  @apply bg-white bg-opacity-30
 }
 
 /* Styling messages */
 .help-icon-messages {
-  display: flex;
+  display: fixed;
   flex-direction: column;
   font-size: 1.4rem;
   justify-content: center;
-  background-color: #CCE2F0;
-  border: 0.25rem solid #111A36; /* Replace darkerblue with your desired color */
-  border-radius: 1.5rem; /* Adjust as needed */
-  padding: 1.25rem; /* Adjust as needed */
+  background-color: #A1C2DA;
+  border: 0.25rem solid #111A36; 
+  border-radius: 1.5rem; 
+  padding: 1.25rem; 
   max-width: 40rem;
 }
 
@@ -843,12 +848,6 @@ body {
 #darkTheme .help-icon-messages {
   background: #111A36;
   border-color: #CCE2F0;
-}
-
-/* Ensuring close button is rightmost */
-.help-icon-close-button {
-  margin-left: auto;
-  position: relative;
 }
 
 /* Setting button hover colour */
@@ -861,6 +860,26 @@ body {
   color: #8e9ea7;
 }
 
+/* Allows user to see button is clickable */
+.help-icon-close-button {
+  @apply cursor-pointer
+}
+
+/* Styling header */
+.help-header {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-self: flex-start;
+}
+
+/* Centering heading */
+.help-heading {
+  margin: auto;
+}
+
 /* Mobile View */
 @media screen and (max-width: 768px) {
   
@@ -871,12 +890,23 @@ body {
 
   /* Styling messages */
   .help-icon-messages {
-    font-size: 1.2rem;
-    max-height: 15rem;
     overflow-y: auto;
-    overflow-x: auto;
-    max-width: 20rem;
-    max-height: 25rem;
+    max-height: 23rem;
+    max-width: 25rem;
+    padding-top: 3px;
+    font-size: 1rem;
+  }
+
+  /* Redefining properties */
+  .help-messages {
+    max-height: 23rem;
+    max-width: 25rem;
+  }
+
+  /* Reducing font size */
+  .help-header {
+    margin-top: 0.7rem;
+    font-size: 1.5rem;
   }
 
 }
@@ -1384,6 +1414,7 @@ body {
 .simple-weather-info-box { 
   flex-direction: column;
   padding-top: 2rem;
+  width: auto;
 }
 
 /* Styling image */
@@ -1645,7 +1676,7 @@ font-size: 1rem;
 /**********************************/
 
 
-/***** Styles for safety-messages Component ******/ 
+/***** Styles for SafetyMessages Component ******/ 
 
 /* Defining styles */
 .safety-messages-box {
@@ -1657,19 +1688,9 @@ font-size: 1rem;
   background: rgba(255, 255, 255, 0.3);
 }
 
-#safetyInfoBox
-{
-  outline: 4px solid #111A36;
-}
-
-#darkTheme #safetyInfoBox
-{
-  outline: 4px solid rgba(178, 203, 221, 1);
-}
-
 /* Styling container */
 .safety-messages-content {
-    @apply justify-center fixed bg-lightblue rounded-3xl p-5 border-darkerblue border-4  
+  @apply justify-center fixed bg-lightblue rounded-3xl p-5 border-darkerblue border-4  
 }
 
 /* Setting dark theme colours */
@@ -1681,7 +1702,6 @@ font-size: 1rem;
 .safety-messages-content {
   max-height: 25rem;
 }
-
 
 .safety-messages-content {
   display: flex;
@@ -1714,11 +1734,8 @@ font-size: 1rem;
   color: #101935aa;
 }
 
-.help-icon-close-button{
-  @apply cursor-pointer
-}
-
-.safety-messages-close-button{
+/* Allows user to see button is clickable */
+.safety-messages-close-button {
   @apply cursor-pointer
 }
 
@@ -1727,16 +1744,51 @@ font-size: 1rem;
   color: #8e9ea7;
 }
 
+/* Mobile View */
+@media screen and (max-width: 768px) {
 
+  /* Redefining properties */
+  .safety-messages {
+    max-height: 23rem;
+    max-width: 25rem;
+    font-size: 1rem;
+  }
+
+  /* Reducing font size */
+  .safety-header {
+    font-size: 1.5rem;
+  }
+
+}
+/**********************************/
+
+/***** Styles for SafetyInfo Component ******/ 
+
+/* Setting box outline * defining text align*/
+.safety-info-box {
+  outline: 4px solid #111A36;
+  text-align: center;
+}
+
+/* Setting dark theme box outline */
+#darkTheme .safety-info-box {
+  outline: 4px solid rgba(178, 203, 221, 1);
+}
 
 /**********************************/
 
-/***** Styles for  Component ******/ 
+/***** Styles for HumidityMap Component ******/ 
 
-/**********************************/
+/* Setting map dimensions */
+#humidity-map {
+  height: 100vh;
+  width: 100vw;
+}
 
-/***** Styles for  Component ******/ 
-
+/* Setting dark theme pin colour */
+#darkTheme #humidity-map .pin {
+  filter: invert(95%) sepia(66%) saturate(2290%) hue-rotate(177deg) brightness(108%) contrast(104%);
+}
 /**********************************/
 
 /***** Styles for  Component ******/ 
@@ -1873,7 +1925,7 @@ font-size: 1rem;
     @apply flex-col  grid-rows-layout2 
   }
   .info-box{
-    @apply w-44 h-32 
+    @apply w-44 h-32
   }
   .simple-weather-info-box {
     @apply w-auto

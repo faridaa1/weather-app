@@ -38,7 +38,10 @@ export default function HelpIcon({messages}) {
             <div className="help-icon-message-container"> 
                 <div className="help-icon-messages">
                     {/* Close modal on click */}
-                    <div className="help-icon-close-button" onClick={handleDisplayMessage}>X</div>
+                    <div className="help-header">
+                        <p className="help-heading">Help</p>
+                        <div className="help-icon-close-button" onClick={handleDisplayMessage}>X</div>
+                    </div>
                     <div className="help-icon-message">
                         {messagesDisplayed}
                         </div> 
