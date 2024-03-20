@@ -1843,6 +1843,7 @@ font-size: 1rem;
 
   .simple-weather-info-box {
     height: auto;
+    width: auto;
     padding-bottom: 0;
   }
   .main-weather-icon {

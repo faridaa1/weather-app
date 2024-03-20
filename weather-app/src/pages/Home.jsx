@@ -115,6 +115,9 @@ function Home({AQIData}) {
             'Select the Main Weather icon for Simple Weather Map about temperatures',
             'Select the hourly weather container for More Weather information, including precipitation',
             'Select the information boxes below for corresponding maps',
+            'Select the \"i"\ button for extra informtion, such as the Air Quality Index',
+            'Select the \"!"\ button for alert information',
+            'Select the geolocation icon to display the current location\'\s weather',
             'Click the safety messages box for further safety messages (not clickable if there is only 0/1 safety message)'
           ]}/>
         </div>
