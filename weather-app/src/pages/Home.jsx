@@ -9,6 +9,8 @@ import SafetyInfo from '../components/SafetyInfo';
 import UVModal from '../components/UVModal.jsx';
 import AlertModal from '../components/AlertModal.jsx';
 import Navbar from '../components/Navbar.jsx';
+import Loading from '../components/Loading.jsx';
+import HelpIcon from '../components/HelpIcon.jsx';
 
 export const LocationContext = React.createContext();
 
@@ -78,7 +80,7 @@ function Home({AQIData}) {
     useEffect(() => {
       if (sessionStorage.getItem('location')) {
         setLoc(sessionStorage.getItem('location'))
-      }else {
+      } else {
         getLocation();}
      
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -96,7 +98,7 @@ function Home({AQIData}) {
     return (
       <div className='home-page'>
         <div className='home-page-top'>
-          {isLoading ? <p>Loading...</p> : <MainWeather className='home-page-top-weather' weatherData={ weatherData } AQIData = { AQIData } />}
+          {isLoading ? <Loading/> : <MainWeather className='home-page-top-weather' weatherData={ weatherData } AQIData = { AQIData } />}
           <button onClick={handleUVButtonClick}>
             <img  className="uv-button-icon" src="../src/assets/buttonIcons/more-info.svg" alt=""/>
           </button>
@@ -108,6 +110,12 @@ function Home({AQIData}) {
           </button>
           <UVModal weatherData={weatherData} aqiData={AQIData} open={openUVModal} onClose={() => setOpenUVModal(false)}/>
           <AlertModal weatherData={weatherData} aqiData={AQIData} open={openAlertModal} onClose={() => setOpenAlertModal(false)}/>
+          <HelpIcon messages={[
+            'Select the Main Weather icon for Simple Weather Map about temperatures',
+            'Select the hourly weather container for More Weather information, including precipitation',
+            'Select the information boxes below for corresponding maps',
+            'Select the safety messages box for further safety messages'
+          ]}/>
         </div>
         
 

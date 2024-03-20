@@ -50,6 +50,10 @@ export default function HourlyWeatherItem({formattedTime, hourlyWeather, hour, o
                 <p> Humidity: {" "}
                     {getHumidity(hourlyWeather.humidity)}
                 </p>
+
+                <p> Chance of Rain: {" "} 
+                        {hourlyWeather.chance_of_rain} %
+                </p>
             </div>}
 
             {/* Shows modal for weather if it has been clicked on (no modal with mobile view)*/}
