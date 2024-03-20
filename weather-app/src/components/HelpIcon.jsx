@@ -44,7 +44,7 @@ export default function HelpIcon({messages}) {
                     </div>
                     <div className="help-icon-message">
                         {messagesDisplayed}
-                        </div> 
+                    </div> 
                 </div> 
             </div>
             }

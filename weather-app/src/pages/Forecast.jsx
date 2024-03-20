@@ -29,15 +29,41 @@ export default function Forecast({ weatherData, getWeather }) {
         // };
     }, []);
 
+    let helpmessage = [];
+    if (isMobileView) {
+        helpmessage.push('Select the forecast buttons for extra weather information')
+    } 
+    helpmessage.push(
+    <span className='help-messages'>
+        Key
+        <div className='key-item'>
+            <img src="/src/assets/forecastIcons/sunrise.svg" alt="" /> 
+            <p>Sunrise</p>
+        </div>
+        <div className='key-item'>
+            <img src="/src/assets/forecastIcons/sunset.svg" alt="" />
+            <p>Sunset</p>
+        </div>
+        <div className='key-item'>
+            <img src="../src/assets/forecastIcons/windspeed.svg" alt="Wind Speed" /> 
+            <p>Wind Speed</p>
+        </div>
+        <div className='key-item'>
+            <img src="../src/assets/forecastIcons/precipitation.svg" alt="Precipitation" />
+            <p>Precipitation</p>
+        </div>
+        <div className='key-item'>
+            <img src="../src/assets/forecastIcons/humidity.svg" alt="Humidity" />
+            <p>Humidity</p>
+        </div>
+    </span>)
     // Setting structure of page
     return (
         <div className = "forecast-container">
             <div className='forecast-header'>
                 <h1>Forecast</h1>
                 {/* Adding message to make it clearer to the user that the buttons are clickable (only in mobile view) */}
-                {isMobileView && <HelpIcon messages={
-                    ['Select the forecast buttons for extra weather information']
-                }/>}
+                <HelpIcon messages={helpmessage}/>
             </div>
             <div>
                 <ForecastDetails weatherData={ weatherData } getWeather={getWeather} isMobileView = {isMobileView}/>

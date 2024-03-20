@@ -1531,6 +1531,33 @@ font-size: 1rem;
   background-color: #101935;
 }
 
+/* Styling container */
+.help-messages {
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+  padding-top: 1rem;
+}
+
+/* Removing bullet point */
+.forecast-container {
+  list-style: none;
+}
+
+/* Styling item */
+.key-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Aligning */
+.forecast-container .help-icon {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+}
 /* Mobile View */
 @media screen and (max-width: 768px) {
   /* Defining container for forecast items */
