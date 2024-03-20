@@ -1804,6 +1804,15 @@ font-size: 1rem;
     @apply text-xl
   }
 
+  .modal-text-title{
+    @apply text-2xl
+  }
+
+  .modal-text-value{
+    @apply text-2xl
+  
+  }
+
 }
 
 /* For screens with width less than 960px */
@@ -1978,6 +1987,19 @@ font-size: 1rem;
   .home-page .help-icon img{
     height: 2rem;
     width: auto;
+  }
+
+  .modal-text-title{
+    @apply text-xl
+  }
+
+  .modal-text-value{
+    @apply text-lg
+  
+  }
+
+  .modal-text-container{
+    @apply flex flex-col text-center
   }
 
 }
