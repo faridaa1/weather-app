@@ -265,6 +265,7 @@ body {
   position: relative; 
   margin-top: 8px; 
   width: 50%;
+  z-index: 1000;
 
 }
 .suggestions-list {
@@ -504,6 +505,10 @@ body {
 
 .closeButton:hover {
   color: #101935aa;
+}
+
+.help-icon-close-button:hover{
+  @apply cursor-pointer
 }
 
 /* dark and light mode styling for the modal close button */
@@ -1713,10 +1718,20 @@ font-size: 1rem;
   color: #101935aa;
 }
 
+.help-icon-close-button{
+  @apply cursor-pointer
+}
+
+.safety-messages-close-button{
+  @apply cursor-pointer
+}
+
 /* Setting dark theme hover colour */
 #darkTheme .safety-messages-close-button:hover {
   color: #8e9ea7;
 }
+
+
 
 /**********************************/
 
