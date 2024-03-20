@@ -1492,15 +1492,20 @@ font-size: 1rem;
   flex-direction: row;
   column-gap: 10px;
   font-weight: 500;
-  background-color: rgb(240 249 255);
   padding-top: 10px;
   padding-bottom: 10px;
   padding-left: 20px;
   padding-right: 20px;
   border-radius: 10px;
   align-items: center;
-  margin-right: 7px;
   white-space: nowrap;
+}
+
+/* Setting background colour */
+.forecast-item-container {
+  background-color: rgb(240 249 255);
+  border-radius: 10px;
+  margin-right: 0.3rem;
 }
 
 /* Mobile View */
@@ -1515,13 +1520,27 @@ font-size: 1rem;
 
   /* Defining styling of forecast item */
   .forecast-item {
-    display: flex;
     column-gap: 0;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    padding-left: 20px;
-    padding-right: 20px;
-    margin-right: 5px;
+    padding-right: 15px;
+  }
+
+  /* Styling modal */
+  .forecast-modal {
+    display: flex;
+    font-size: 0.9rem;
+    margin: 0;
+    align-items: center;
+    justify-content: center;
+    padding-right: 1rem;
+  }
+
+  /* Aligning text */
+  .forecast-weekday {
+    text-align: left;
+  }
+
+  .forecast-temp, .main-forecast-temp {
+  text-align: right;
   }
 }
 /**********************************/

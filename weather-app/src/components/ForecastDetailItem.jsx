@@ -6,10 +6,10 @@ import getWindSpeed from "../helpers/getWindSpeed"
 import getIconPath from '../helpers/getIconPath'
 
 // Used to define structure for forecast day item
-export default function ForecastDetailItem({weekday, numericalDate, sunrise, sunset, windSpeed, precipitation, humidity, weatherIcon, temperature, maxTemperature, minTemperature}) {
+export default function ForecastDetailItem({weekday, numericalDate, sunrise, sunset, windSpeed, precipitation, humidity, weatherIcon, temperature, maxTemperature, minTemperature, isMobile}) {
     // The props are needed to provide the relevant values for the forecast item
     return (
-        <>
+        <div className="forecast-item">
           {/* Displaying the weekday of the forecast day */}
           <div className="forecast-weekday">
             {weekday}
@@ -18,6 +18,8 @@ export default function ForecastDetailItem({weekday, numericalDate, sunrise, sun
             </div>
           </div>
 
+        {!isMobile &&
+        <>
           {/* Displaying sunrise/sunset */}
           <div className="forecast-sun">
             <img src="/src/assets/forecastIcons/sunrise.svg" alt="" />
@@ -52,6 +54,7 @@ export default function ForecastDetailItem({weekday, numericalDate, sunrise, sun
               {getHumidity(humidity)}
             </p>
           </div>
+        </>}
 
           {/* Displaying forecast icon */}
           <div className="forecast">
@@ -62,7 +65,7 @@ export default function ForecastDetailItem({weekday, numericalDate, sunrise, sun
               predicition of what the weather is like, allowing them to plan accordingly */}
           <div className="forecast-temperature">
               <div>
-                <p>
+                <p className="main-forecast-temp">
                   {getTemperature(temperature, ((temperature * 1.8) + 32).toFixed(1))}
                 </p>
                   <p className='forecast-temp'> H:
@@ -73,5 +76,5 @@ export default function ForecastDetailItem({weekday, numericalDate, sunrise, sun
                   </p>
               </div>
           </div>
-        </> )
+        </div> )
 }
