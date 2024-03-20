@@ -52,7 +52,7 @@ export default function HourlyWeatherItem({formattedTime, hourlyWeather, hour, o
                 </p>
 
                 <p> Chance of Rain: {" "} 
-                        {hourlyWeather.chance_of_rain} %
+                        {hourlyWeather.chance_of_rain}%
                 </p>
             </div>}
 
