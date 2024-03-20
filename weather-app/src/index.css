@@ -870,11 +870,12 @@ body {
 
   /* Styling messages */
   .help-icon-messages {
-    font-size: 1rem;
+    font-size: 1.2rem;
     max-height: 15rem;
     overflow-y: auto;
     overflow-x: auto;
     max-width: 20rem;
+    max-height: 25rem;
   }
 
 }
@@ -1768,6 +1769,11 @@ font-size: 1rem;
 
   .info-box{
     @apply w-52 h-24
+  }
+
+  .simple-weather-info-box {
+    height: auto;
+    padding-bottom: 0;
   }
   .main-weather-icon {
     @apply mx-5 h-40
