@@ -7,7 +7,7 @@ import LocationMainWeather from '../components/LocationMainWeather'
 import { Link } from "react-router-dom"
 import Navbar from '../components/Navbar'
 
-export default function Locations({currentWeatherURL}) {
+export default function Locations({currentWeatherURL, forecastURL}) {
 
   // Initialising variables
   const [currentWeather, setCurrentWeather] = useState(0)
@@ -166,11 +166,14 @@ export default function Locations({currentWeatherURL}) {
   /* Each time the component parts nextLocationID starts from 0; to prevent key duplication the nextLocationID will be incremented until it is at least the 
      length of the array (which no element will have as its index) */
   function handleNextLocationID() {
+    console.log(localStorage.getItem('pinnedLocations').length, nextLocationID)
     if (nextLocationID < localStorage.getItem('pinnedLocations').length) {
-      setNextLocationID(localStorage.getItem('pinnedLocations').length.length)
+      return localStorage.getItem('pinnedLocations').length
     }
-    return nextLocationID
   }
+
+  // Call handleNextLocationID once outside the map function
+  const nextLocationIDValue = handleNextLocationID();
 
   // Defining location page structure
   return (
@@ -197,7 +200,7 @@ export default function Locations({currentWeatherURL}) {
         {suggestions.length > 0 && (
             <ul className="suggestions-list">
               {suggestions.map((suggestion) => (
-                <li key={() => handleNextLocationID()} onClick={() => {
+                <li key={nextLocationIDValue} onClick={() => {
                   setLocation(suggestion.name);
                   setSuggestions([]);
                 }}>
@@ -219,7 +222,7 @@ export default function Locations({currentWeatherURL}) {
                   <img src="../src/assets/buttonIcons/remove-pin.svg" alt="" />
                 </button>
                   <Link onClick={()=>changeLocation(item.name)} className='location-weather-box-container' to="/">
-                    <LocationWeather  location={item.name} />
+                    <LocationWeather location={item.name} forecastURL={forecastURL}/>
                   </Link>
               </li>
           ))}

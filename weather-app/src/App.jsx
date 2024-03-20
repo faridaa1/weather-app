@@ -69,7 +69,7 @@ function App() {
             <Route path="/humiditymap" element={<HumidityMap />} />
             <Route path="/precipitationmap" element={<PrecepitationMap />} />
             <Route path="/moreWeather" element={<MoreWeather currentWeatherURL={currentWeatherURL} forecastURL={forecastURL}/>} />
-            <Route path="/locations" element={<Locations currentWeatherURL={currentWeatherURL}/>} />
+            <Route path="/locations" element={<Locations currentWeatherURL={currentWeatherURL} forecastURL={forecastURL}/>} />
             <Route
               path="/forecast"
               element={<Forecast weatherData={weatherData} getWeather = {getWeather}/>}

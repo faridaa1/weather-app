@@ -1,18 +1,17 @@
 // Importing relevant components
 import { useEffect, useState } from "react"
 import axios from 'axios'
+import getTemperature from "../helpers/getTemperature"
 
-export default function LocationWeather({location}) {
+// Defines structure of LocationWeather
+export default function LocationWeather({location, forecastURL}) {
   
   const [weatherData, setWeatherData] = useState(null)
-  let temperatureUnit = localStorage.getItem("temperature");
-
-  const baseURL = "https://api.weatherapi.com/v1/forecast.json?key=5f021a62c670420fac0160738241902&aqi=no"
 
   //fetches the weather data from the weather api
   async function getWeather()  {
     try {
-      const res = await axios.get(baseURL, {params: {q:location, days:2, alert:'no'}})
+      const res = await axios.get(forecastURL, {params: {q:location, days:2, alert:'no'}})
       setWeatherData(res.data)
       console.log(res.data)
     }catch(error) {
@@ -27,22 +26,20 @@ export default function LocationWeather({location}) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[location])
 
-    //if the weather data is not fetched yet, display a loading message
-    return (
-        <div className="location-weather-box">
-          <div className="location-weather-loc-info">
-            <p className="location-weather-city">{weatherData?.location?.name}</p>
-            <p className="location-weather-item-country">{weatherData?.location?.country}</p>
-          </div>
-          {/* if the temperature unit is set to Celcius, display the temperature in Celcius, else display it in Fahrenheit */}
-          <div className="location-weather-info">
-            {temperatureUnit === "Celcius" ? (
-            <p className="location-weather-item-temp">{weatherData?.current?.temp_c}°</p>
-            ) : (
-            <p className="location-weather-item-temp">{weatherData?.current?.temp_f}°</p>
-            )}
-            <p className="location-weather-item-text">{weatherData?.current?.condition.text}</p>
-          </div>
+  //if the weather data is not fetched yet, display a loading message
+  return (
+      <div className="location-weather-box">
+        <div className="location-weather-loc-info">
+          <p className="location-weather-city">{weatherData?.location?.name}</p>
+          <p className="location-weather-item-country">{weatherData?.location?.country}</p>
         </div>
+        {/* Displaying data */}
+        <div className="location-weather-info">
+          <p className="location-weather-item-temp">
+            {getTemperature(weatherData?.current?.temp_c, weatherData?.current?.temp_f)}
+          </p>
+          <p className="location-weather-item-text">{weatherData?.current?.condition.text}</p>
+        </div>
+      </div>
     )
 }
