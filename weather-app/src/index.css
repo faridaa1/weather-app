@@ -1383,6 +1383,7 @@ body {
 .simple-weather-info-box { 
   flex-direction: column;
   padding-top: 2rem;
+  width: auto;
 }
 
 /* Styling image */
@@ -1668,7 +1669,7 @@ font-size: 1rem;
 
 /* Styling container */
 .safety-messages-content {
-    @apply justify-center fixed bg-lightblue rounded-3xl p-5 border-darkerblue border-4  
+  @apply justify-center fixed bg-lightblue rounded-3xl p-5 border-darkerblue border-4  
 }
 
 /* Setting dark theme colours */
@@ -1680,7 +1681,6 @@ font-size: 1rem;
 .safety-messages-content {
   max-height: 25rem;
 }
-
 
 .safety-messages-content {
   display: flex;
@@ -1716,6 +1716,14 @@ font-size: 1rem;
 /* Setting dark theme hover colour */
 #darkTheme .safety-messages-close-button:hover {
   color: #8e9ea7;
+}
+
+@media screen and (max-width: 768px) {
+
+  /* Moving weekday text to left */
+  .safety-messages { 
+
+  } 
 }
 
 /**********************************/
