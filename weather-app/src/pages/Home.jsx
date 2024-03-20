@@ -115,10 +115,7 @@ function Home({AQIData}) {
             'Select the Main Weather icon for Simple Weather Map about temperatures',
             'Select the hourly weather container for More Weather information, including precipitation',
             'Select the information boxes below for corresponding maps',
-            'Select the information boxes below for corresponding maps',
-            'Select the information boxes below for corresponding maps',
-            'Select the information boxes below for corresponding maps',
-            'Select the safety messages box for further safety messages'
+            'Click the safety messages box for further safety messages (not clickable if there is only 0/1 safety message)'
           ]}/>
         </div>
         

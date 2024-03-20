@@ -43,115 +43,127 @@ export default function SafetyInfo({weatherData, AQIData}) {
       allSafetyMessages.push(<li key={key}>Wear sun protection</li>)
       key+=1
     }
-  
+    
+    // Each forecast weather condition is iterated through and extracted to find the relevant information
     let weatherConditionArray = weatherData.forecast.forecastday[0].hour;
 
     weatherConditionArray.map((hour) => {
-    let weatherCondition = hour.condition.text.toLowerCase()
+
+      // Strogin weather condition text
+      let weatherCondition = hour.condition.text.toLowerCase()
+
       if (weatherCondition.includes('cloudy') || weatherCondition.includes('overcast') || weatherCondition.includes('fog') || weatherCondition.includes('mist')){
         message = safetyMessagesToChooseFrom[0]
-        if (!allSafetyMessages.some((element) => element.props.children.includes(message)))
-        {
-        allSafetyMessages.push(<li key={key}>{message}</li>) 
-        key+=1
-      }
-      }
-      else if (weatherCondition.includes('sunny')){
-        message = safetyMessagesToChooseFrom[1]
-        if (!allSafetyMessages.some((element) => element.props.children.includes(message))) 
-        {
-        allSafetyMessages.push(<li key={key}>{message}</li>)
-        key+=1
-        }
-      }  
-      else if (weatherCondition.includes('freezing')) {
-        message = safetyMessagesToChooseFrom[2]
-        if (!allSafetyMessages.some((element) => element.props.children.includes(message))) 
-        {
-        allSafetyMessages.push(<li key={key}>{message}</li>)
-        key+=1
-        }
-      } else if (weatherCondition.includes('rain') || weatherCondition.includes('drizzle')){
-        message = 'Take an umbrella'
-        if (!allSafetyMessages.some((element) => element.props.children.includes(message))) 
-        {
 
-        allSafetyMessages.push(<li key={key}>{message}</li>)
-        key+=1
-        allSafetyMessages.push(<li key={key}>{safetyMessagesToChooseFrom[3]}</li>)
-        key+=1
-        }
-      }  
-      else if (weatherCondition.includes('sleet')) {
-        message = safetyMessagesToChooseFrom[4]
-        if (!allSafetyMessages.some((element) => element.props.children.includes(message))) 
-        {
-        allSafetyMessages.push(<li key={key}>{message}</li>)
-      key+=1 }
-      } else if (weatherCondition.includes('snow')) {
-        message = safetyMessagesToChooseFrom[5]
+        // A check is enforced to only add the element if it does not already exist in the array; no need to duplicate messages
         if (!allSafetyMessages.some((element) => element.props.children.includes(message))) {
-        allSafetyMessages.push(<li key={key}>{message}</li>)
-      key+=1}
-      } else if (weatherCondition.includes('ice pellets')) {
-        message = safetyMessagesToChooseFrom[6]
-          if (!allSafetyMessages.some((element) => element.props.children.includes(message))) {
-          allSafetyMessages.push(<li key={key}>{message}</li>)
+          allSafetyMessages.push(<li key={key}>{message}</li>) 
           key+=1
         }
-      } else if (weatherCondition.includes('thunder')) {
-        message = safetyMessagesToChooseFrom[7]
-        if (!allSafetyMessages.some((element) => element.props.children.includes(message))) {
-        allSafetyMessages.push(<li key={key}>{message}</li>)
-        key+=1
-        }
-      } else if (weatherCondition.includes('blizzard')) {
-        message = safetyMessagesToChooseFrom[8]
-        if (!allSafetyMessages.some((element) => element.props.children.includes(message))) {
-        allSafetyMessages.push(<li key={key}>{message}</li>)
-        key+=1
+      } else if (weatherCondition.includes('sunny')) {
+          message = safetyMessagesToChooseFrom[1]
+          if (!allSafetyMessages.some((element) => element.props.children.includes(message))) {
+            allSafetyMessages.push(<li key={key}>{message}</li>)
+            key+=1
+          }
+        } else if (weatherCondition.includes('freezing')) {
+          message = safetyMessagesToChooseFrom[2]
+          if (!allSafetyMessages.some((element) => element.props.children.includes(message))) { 
+            allSafetyMessages.push(<li key={key}>{message}</li>)
+            key+=1
+          }
+        } else if (weatherCondition.includes('rain') || weatherCondition.includes('drizzle')) {
+          message = 'Take an umbrella'
+          if (!allSafetyMessages.some((element) => element.props.children.includes(message))) {
+            /* 2 different messages added so workers remember to take an umbrella, and are reminded of the 
+              implications of the rain */
+            allSafetyMessages.push(<li key={key}>{message}</li>)
+            key+=1
+            allSafetyMessages.push(<li key={key}>{safetyMessagesToChooseFrom[3]}</li>)
+            key+=1
+          }
+        } else if (weatherCondition.includes('sleet')) {
+          message = safetyMessagesToChooseFrom[4]
+          if (!allSafetyMessages.some((element) => element.props.children.includes(message))) {
+            allSafetyMessages.push(<li key={key}>{message}</li>)
+            key+=1 
+          }
+        } else if (weatherCondition.includes('snow')) {
+          message = safetyMessagesToChooseFrom[5]
+          if (!allSafetyMessages.some((element) => element.props.children.includes(message))) {
+            allSafetyMessages.push(<li key={key}>{message}</li>)
+            key+=1
+          }
+        } else if (weatherCondition.includes('ice pellets')) {
+            message = safetyMessagesToChooseFrom[6]
+            if (!allSafetyMessages.some((element) => element.props.children.includes(message))) {
+              allSafetyMessages.push(<li key={key}>{message}</li>)
+              key+=1
+            }
+        } else if (weatherCondition.includes('thunder')) {
+          message = safetyMessagesToChooseFrom[7]
+          if (!allSafetyMessages.some((element) => element.props.children.includes(message))) {
+            allSafetyMessages.push(<li key={key}>{message}</li>)
+            key+=1
+          }
+        } else if (weatherCondition.includes('blizzard')) {
+          message = safetyMessagesToChooseFrom[8]
+          if (!allSafetyMessages.some((element) => element.props.children.includes(message))) {
+            allSafetyMessages.push(<li key={key}>{message}</li>)
+            key+=1
+          }
         }
       }
-    }
-  )
-}
+    )
+  }
 
-if (allSafetyMessages.length === 0) {
-  safetyMessage = 'No message';
-}
-else
-{
-  for (let i = (safetyMessagesToChooseFrom.length-1); i > -1; i--)
-  {
-    if (allSafetyMessages.some((element) => element.props.children.includes(safetyMessagesToChooseFrom[i])))
-    {
-      safetyMessage = safetyMessagesToChooseFrom[i]
-      break
+
+  // If there are no messages, display this to the user
+  if (allSafetyMessages.length === 0) {
+    safetyMessage = 'Clear Skies';
+  } else {
+
+    /* The safety messages to choose from array was designed in such a way that the most severe weather messages were placed
+       towards the end of the array. The array is therefore iterated through backwards to go from the most to the least
+       severe weather messages and check is allSafetyMessages includes this message. Once it has been found, it is set as the 
+       safetyMessage and the loop ends. Iterating through the possible safety messages backwards ensures that the loop stops when
+       the most important safety message is found, and displayed to the user  */
+    for (let i = (safetyMessagesToChooseFrom.length-1); i > -1; i--) {
+      if (allSafetyMessages.some((element) => element.props.children.includes(safetyMessagesToChooseFrom[i]))) {
+        safetyMessage = safetyMessagesToChooseFrom[i]
+        break
+      }
     }
   }
-}
 
-
+  // Keeps track of whether the safety information box has been pressed/hovered, to it can be displayed if it has been pressed/hovered
   const [showSafetyMessages, setShowSafetyMessages] = useState(false);
 
   const handleClick = () => {
     setShowSafetyMessages(!showSafetyMessages);
   }
 
+  // Defines structure of safety information box
   return (
     <>
-    <div id="safetyInfoBox" className="info-box" onMouseEnter={handleClick}>
-    {allSafetyMessages.length < 1 ? (
-        <p className='info-box-details'>{safetyMessage}</p>
-    ) : (
-      <>
-      <button className="info-box-details" onClick={handleClick}>
-        {safetyMessage}
-        </button>
-        {allSafetyMessages.length > 1 && showSafetyMessages && <SafetyMessages safetyMessages={allSafetyMessages} handleClick={handleClick}/>}
-        </>)}
-    </div>
-    </>
-  )
+      <div className="safety-info-box info-box" onMouseEnter={handleClick}>
 
+        {/* Only make button clickable if it has more than one message, as there
+            are no other messages to click for */}
+        {allSafetyMessages.length < 2 ? (
+            <p className='info-box-details'>{safetyMessage}</p>
+        ) : (
+          <>
+            <button className="info-box-details" onClick={handleClick}>
+              {safetyMessage}
+            </button>
+
+            {/* Show safety messages if the button has been clicked/hovered */}
+            {allSafetyMessages.length > 1 
+            && showSafetyMessages 
+            && <SafetyMessages safetyMessages={allSafetyMessages} handleClick={handleClick}/>}
+          </>)}
+      </div>
+      </>
+  )
 }

@@ -410,17 +410,17 @@ body {
   @apply absolute right-7 top-10
 }
 
-  /* Positioning icon */
-  .home-page .help-icon {
-    right: 1.8rem;
-    top: 13.1rem;
-  }
+/* Positioning icon */
+.home-page .help-icon {
+  right: 1.8rem;
+  top: 13.1rem;
+}
 
-  /* Setting image dimensions */
-  .home-page .help-icon img{
-    height: 2.5rem;
-    width: auto;
-  }
+/* Setting image dimensions */
+.home-page .help-icon img{
+  height: 2.5rem;
+  width: auto;
+}
 
 .home-page .help-icon {
   @apply absolute 
@@ -507,7 +507,7 @@ body {
   color: #101935aa;
 }
 
-.help-icon-close-button:hover{
+.help-icon-close-button:hover {
   @apply cursor-pointer
 }
 
@@ -849,11 +849,6 @@ body {
   border-color: #CCE2F0;
 }
 
-/* Ensuring close button is rightmost */
-.help-icon-close-button {
-  text-align: right;
-}
-
 /* Setting button hover colour */
 .help-icon-close-button:hover {
   color: #101935aa;
@@ -864,10 +859,24 @@ body {
   color: #8e9ea7;
 }
 
-/* Setting dark theme colours */
-#darkTheme .safety-messages-content {
-  background: #111A36;
-  border-color: #CCE2F0;
+/* Allows user to see button is clickable */
+.help-icon-close-button {
+  @apply cursor-pointer
+}
+
+/* Styling header */
+.help-header {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-self: flex-start;
+}
+
+/* Centering heading */
+.help-heading {
+  margin: auto;
 }
 
 /* Mobile View */
@@ -882,9 +891,21 @@ body {
   .help-icon-messages {
     overflow-y: auto;
     max-height: 23rem;
-    max-width: 30rem;
+    max-width: 25rem;
     padding-top: 3px;
     font-size: 1.2rem;
+  }
+
+  /* Redefining properties */
+  .help-messages {
+    max-height: 23rem;
+    max-width: 25rem;
+    font-size: 1.2rem;
+  }
+
+  /* Reducing font size */
+  .help-header {
+    font-size: 1.7rem;
   }
 
 }
@@ -1666,14 +1687,6 @@ font-size: 1rem;
   background: rgba(255, 255, 255, 0.3);
 }
 
-#safetyInfoBox {
-  outline: 4px solid #111A36;
-}
-
-#darkTheme #safetyInfoBox {
-  outline: 4px solid rgba(178, 203, 221, 1);
-}
-
 /* Styling container */
 .safety-messages-content {
   @apply justify-center fixed bg-lightblue rounded-3xl p-5 border-darkerblue border-4  
@@ -1720,11 +1733,8 @@ font-size: 1rem;
   color: #101935aa;
 }
 
-.help-icon-close-button{
-  @apply cursor-pointer
-}
-
-.safety-messages-close-button{
+/* Allows user to see button is clickable */
+.safety-messages-close-button {
   @apply cursor-pointer
 }
 
@@ -1733,10 +1743,36 @@ font-size: 1rem;
   color: #8e9ea7;
 }
 
+/* Mobile View */
+@media screen and (max-width: 768px) {
 
+  /* Redefining properties */
+  .safety-messages {
+    max-height: 23rem;
+    max-width: 25rem;
+    font-size: 1.2rem;
+  }
+
+  /* Reducing font size */
+  .safety-header {
+    font-size: 1.7rem;
+  }
+
+}
 /**********************************/
 
-/***** Styles for  Component ******/ 
+/***** Styles for SafetyInfo Component ******/ 
+
+/* Setting box outline * defining text align*/
+.safety-info-box {
+  outline: 4px solid #111A36;
+  text-align: center;
+}
+
+/* Setting dark theme box outline */
+#darkTheme .safety-info-box {
+  outline: 4px solid rgba(178, 203, 221, 1);
+}
 
 /**********************************/
 
@@ -1878,7 +1914,7 @@ font-size: 1rem;
     @apply flex-col  grid-rows-layout2 
   }
   .info-box{
-    @apply w-44 h-32 
+    @apply w-44 h-32
   }
   .simple-weather-info-box {
     @apply w-auto
