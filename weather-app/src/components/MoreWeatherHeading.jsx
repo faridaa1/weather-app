@@ -1,13 +1,9 @@
-// Importing dependencies
+// Performing required imports
+import { Link } from "react-router-dom";
 import { useEffect, useState } from 'react'
 import axios from 'axios'
-
-// Importing helpers
 import getIconPath from '../helpers/getIconPath'
 import getTemperature from '../helpers/getTemperature'
-
-// Improting required components
-import WeatherData from './WeatherData'
 import HelpIcon from './HelpIcon'
 import Loading from './Loading'
 
@@ -36,12 +32,13 @@ export default function MoreWeatherHeading({location, currentWeatherURL, isMobil
     getWeather(location);
   },[]) 
   
-  // Retrieving temperature unit to ensure correct unit is displayed 
-  let temperatureUnit = localStorage.getItem("temperature");
-
+  console.log(weatherData)
   // Displays more weather heading
   return (
     weatherData ?  (
+      <Link
+          to={`/simpleweathermap?latitude=${weatherData?.location?.lat}&longitude=${weatherData?.location?.lon}&tempc=${weatherData?.current?.temp_c}&tempf=${weatherData?.current?.temp_f}&conditionText=${weatherData?.current?.condition?.text}&locationName=${weatherData?.location?.name}`}
+        >
       <div className = 'more-weather-heading'>
         <div className='more-weather-details'>
           <div>
@@ -73,6 +70,7 @@ export default function MoreWeatherHeading({location, currentWeatherURL, isMobil
           messages={["Select the boxes below to display additional weather information"]}/>
         </div>}
       </div>
+      </Link>
   ) :
     // Display loading screen while waiting for data fetch
     <Loading/>

@@ -959,8 +959,6 @@ body {
 .more-weather {
   @apply h-screen 
 }
-/**********************************/
-
 
 /* Styling temperature text */
 .more-weather-temp {
@@ -987,11 +985,6 @@ body {
 /* Mobile View */
 @media screen and (max-width: 768px) {
 
-  /* Styling container */
-  .more-weather-details {
-    padding-bottom: 0.7rem;
-  }
-
   /* Styling weaher icon */
   .more-weather-icon {
     @apply mx-5 h-28
@@ -1000,6 +993,11 @@ body {
   /* Styling temperature text */
   .more-weather-temp {
     @apply text-7xl font-medium my-0 p-0
+  }
+
+  /* Removing padding */
+  .more-weather-details {
+    padding: 0;
   }
 }
 /**********************************/
@@ -1068,7 +1066,7 @@ body {
     margin-left: 2rem;
     margin-right: 2rem;
     padding-bottom: 15px;
-    padding-top: 3rem;
+    padding-top: 2rem;
     max-height: 40rem;
   }
 

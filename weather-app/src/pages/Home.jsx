@@ -1,6 +1,5 @@
 import React, { useEffect, useState, useContext } from 'react';
 import MainWeather from '../components/MainWeather'
-import SimpleHourlyWeather from '../components/SimpleHourlyWeather';
 import axios from 'axios';
 import WindInfo from '../components/WindInfo';
 import HumidityInfo from '../components/HumidityInfo';
