@@ -7,8 +7,9 @@ export default function AlertModal({weatherData, open, onClose}) {
 
   // Returning alert structure
   return (
+    //close the modal when the overlay is clicked
     <div onClick={onClose} className="alert-modal-overlay">
-      {/* What is the stoppropagation for? */}
+      {/* stopPropagation stops the modal from closing when clicked on the modal. */}
       <div onClick={(e) => {e.stopPropagation(), console.log(alerts)}} className="alert-modal-container">
 
         <p onClick={onClose} className="closeButton">X</p>
