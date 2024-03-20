@@ -1,28 +1,90 @@
-import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import Map from "./Map";
-import HumidityInfo from "./HumidityInfo";
 import Navbar from "./Navbar";
+import React, { useState } from 'react';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import { useEffect, useRef } from 'react';
+import pinIcon from '../assets/pin-icon.png'
 
-// Displays humidity map
 export default function HumidityMap() {
-    const [searchParams] = useSearchParams();
-  const [latitude] = useState(searchParams.get("latitude"));
-  const [longitude] = useState(searchParams.get("longitude"));
-  const weatherData = JSON.parse(decodeURIComponent(searchParams.get("weatherData")))
+    const apiKey = '3e0aab19c8445456b3dc8ec892d6bd15';
+    const mapRef = useRef(null);
+    const [humidity, setHumidity] = useState(''); // State to store the latest humidity
+    const customMarkerIcon = new L.Icon({
+      iconUrl: pinIcon,
+      iconSize: [41, 41],
+      iconAnchor: [22, 41],
+      popupAnchor: [1, -34],
+      shadowSize: [41, 41]
+    });
+    let lastMarker = null;
+    useEffect(() => {
+        // Ensure the map container is initialized
+        if (!mapRef.current) {
+            mapRef.current = L.map('humidity-map').setView([51.505, -0.09], 13);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            }).addTo(mapRef.current);
+        }
 
+        // Click event handler for fetching humidity and adding a marker
+        const handleMapClick = async (event) => {
+          // Extract latitude and longitude from the event object
+          const lat = event.latlng.lat;
+          const lng = event.latlng.lng;
+      
+          if (typeof lat === 'undefined' || typeof lng === 'undefined') {
+              console.error("Invalid click coordinates:", lat, lng);
+              return; // Exit the function if lat or lng are undefined
+          }
+      
+          try {
+              const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lng}&appid=${apiKey}`;
+              const response = await fetch(url);
+              
+              if (!response.ok) {
+                  throw new Error(`API call failed with status: ${response.status}`);
+              }
+              const data = await response.json();
+              const humidityValue = data.main.humidity;
+              setHumidity(`${humidityValue}%`);
+              // Verify the response structure
+              if (data.main && typeof data.main.humidity !== 'undefined') {
+                  const humidity = data.main.humidity;
 
-  // const wind_speed_URL = "https://www.ventusky.com/?p={z};{x};{y}&l=humidity"
-  const wind_speed_URL = "https://www.ventusky.com/?p=29.49;26.36;8&l=humidity&t=20240318/03&src=link"
-    // "https://tile.openweathermap.org/map/wind_new/{z}/{x}/{y}.png?appid=92d4e1d9e4593238ea606746ee60bf13";
+                  // If there is an existing marker, remove it from the map
+                  if (lastMarker) {
+                    mapRef.current.removeLayer(lastMarker);
+                  }
 
-return(
-  <>
-    {/* Calling the map component to create the map */}
-    <Map latitude={latitude} longitude={longitude} url = {wind_speed_URL}/>
-    <div className="mapInfoBox"><HumidityInfo weatherData={weatherData}/></div>
-    <Navbar/>
-  </>
-    
-)
+                  lastMarker = L.marker([lat, lng], { icon: customMarkerIcon })
+                  .bindPopup(`Humidity: ${humidityValue}%`)
+                  .addTo(mapRef.current)
+                  .openPopup();
+
+              } else {
+                  console.error("Humidity data is missing in the response");
+              }
+          } catch (error) {
+              console.error("Error fetching humidity data:", error);
+          }
+      };
+      
+
+        mapRef.current.on('click', handleMapClick);
+    }, []);
+
+    return (
+    <>
+      <div id="humidity-map" style={{ height: '100vh', width: '100vw' }}></div>
+      <div className="scale-container">
+                <div>Latest Humidity</div>
+                <div className="gradient-container">
+                    <div className="scale">{humidity || 'Click on the map to get humidity'}</div>
+                </div>
+      </div>
+      <Navbar/>
+    </>
+    );
 }
+
+
