@@ -17,48 +17,50 @@ export default function ForecastDetailItem({weekday, numericalDate, sunrise, sun
               {numericalDate}
             </div>
           </div>
+          
+          {/* The following details will not be shown when not in mobile mode as there is too much information in one place
+              which may otherwise overwhelm the user */}
+          {!isMobile &&
+          <>
+            {/* Displaying sunrise/sunset */}
+            <div className="forecast-sun">
+                <img src="/src/assets/forecastIcons/sunrise.svg" alt="" />
+                {/* Only hours and minutes of time need to be shown */}
+                {sunrise}
+            </div>
+            <div className="forecast-sun">
+                <img src="/src/assets/forecastIcons/sunset.svg" alt="" />
+                {sunset}
+            </div>
 
-        {!isMobile &&
-        <>
-          {/* Displaying sunrise/sunset */}
-          <div className="forecast-sun">
-            <img src="/src/assets/forecastIcons/sunrise.svg" alt="" />
-            {/* Only hours and minutes of time need to be shown */}
-            {sunrise}
-          </div>
-          <div className="forecast-sun">
-            <img src="/src/assets/forecastIcons/sunset.svg" alt="" />
-            {sunset}
-          </div>
+            {/* Displaying wind speed value and icon */}
+            <div className="forecast-wind-speed">
+                <img src="../src/assets/forecastIcons/windspeed.svg" alt="Wind Speed" />
+                <p> 
+                    {getWindSpeed(windSpeed, (windSpeed * 0.621371).toFixed(1))}
+                </p>
+            </div>
 
-          {/* Displaying wind speed value and icon */}
-          <div className="forecast-wind-speed">
-            <img src="../src/assets/forecastIcons/windspeed.svg" alt="Wind Speed" />
-              <p> 
-                {getWindSpeed(windSpeed, (windSpeed * 0.621371).toFixed(1))}
-              </p>
-          </div>
+            {/* Displaying precipitation value and icon */}
+            <div className="forecast-precipitation">
+                <img src="../src/assets/forecastIcons/precipitation.svg" alt="Precipitation" />
+                <p>
+                    {getPrecipitation(precipitation, (precipitation/25.4).toFixed(1))}
+                </p>
+            </div>
 
-          {/* Displaying precipitation value and icon */}
-          <div className="forecast-precipitation">
-            <img src="../src/assets/forecastIcons/precipitation.svg" alt="Precipitation" />
-              <p>
-                {getPrecipitation(precipitation, (precipitation/25.4).toFixed(1))}
-              </p>
-          </div>
-
-          {/* Displaying humidity value and icon */}
-          <div className="forecast-humidity">
-            <img src="../src/assets/forecastIcons/humidity.svg" alt="Humidity" />
-            <p>
-              {getHumidity(humidity)}
-            </p>
-          </div>
-        </>}
+            {/* Displaying humidity value and icon */}
+            <div className="forecast-humidity">
+                <img src="../src/assets/forecastIcons/humidity.svg" alt="Humidity" />
+                <p>
+                {getHumidity(humidity)}
+                </p>
+            </div>
+          </>}
 
           {/* Displaying forecast icon */}
           <div className="forecast">
-              <img className="forecast-icon" src={getIconPath(weatherIcon)} alt="" />
+            <img className="forecast-icon" src={getIconPath(weatherIcon)} alt="" />
           </div>
 
           {/* Displaying daily temperature, as well as high and low temperature for construction workers to have a better
@@ -66,15 +68,16 @@ export default function ForecastDetailItem({weekday, numericalDate, sunrise, sun
           <div className="forecast-temperature">
               <div>
                 <p className="main-forecast-temp">
-                  {getTemperature(temperature, ((temperature * 1.8) + 32).toFixed(1))}
+                    {getTemperature(temperature, ((temperature * 1.8) + 32).toFixed(1))}
                 </p>
-                  <p className='forecast-temp'> H:
+                <p className='forecast-temp'> H:
                     {getTemperature(maxTemperature, ((maxTemperature * 1.8) + 32).toFixed(1))}
-                  </p>
-                  <p className='forecast-temp'> L:
+                </p>
+                <p className='forecast-temp'> L:
                     {getTemperature(minTemperature, ((minTemperature * 1.8) + 32).toFixed(1))}
-                  </p>
+                </p>
               </div>
           </div>
-        </div> )
+        </div> 
+        )
 }

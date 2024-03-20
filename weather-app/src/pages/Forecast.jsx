@@ -1,5 +1,6 @@
 // Importing required component
 import ForecastDetails from '../components/ForecastDetails';
+import HelpIcon from '../components/HelpIcon';
 import Navbar from '../components/Navbar';
 import { useState, useEffect } from 'react';
 
@@ -31,7 +32,13 @@ export default function Forecast({ weatherData, getWeather }) {
     // Setting structure of page
     return (
         <div className = "forecast-container">
-            <h1 className='forecast-header'>Forecast</h1>
+            <div className='forecast-header'>
+                <h1>Forecast</h1>
+                {/* Adding message to make it clearer to the user that the buttons are clickable (only in mobile view) */}
+                {isMobileView && <HelpIcon messages={
+                    ['Click the buttons for extra weather information']
+                }/>}
+            </div>
             <div>
                 <ForecastDetails weatherData={ weatherData } getWeather={getWeather} isMobileView = {isMobileView}/>
             </div>

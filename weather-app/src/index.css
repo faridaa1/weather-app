@@ -910,6 +910,24 @@ body {
 #darkTheme .help-icon-close-button:hover {
   color: #8e9ea7;
 }
+
+/* Mobile View */
+@media screen and (max-width: 768px) {
+  
+  /* Reducing image size */
+  .help-icon img {
+    height: 1.5rem;
+  }
+
+  /* Styling messages */
+  .help-icon-messages {
+    font-size: 1rem;
+    max-height: 15rem;
+    overflow-y: auto;
+    overflow-x: auto;
+  }
+
+}
 /**********************************/
 
 
@@ -1657,6 +1675,13 @@ font-size: 1rem;
   .forecast-temp {
     font-size: 0.8rem;
   }
+
+  /* Aligning help icon */
+  .forecast-container .help-icon {
+    position: absolute;
+    top: 0.5rem;
+    right: 3rem;
+  }
 }
 /**********************************/
 
@@ -1704,8 +1729,6 @@ font-size: 1rem;
   .info-box-location-name{
     @apply text-xl
   }
-
-
 }
 
 /* For screens with width less than 960px */

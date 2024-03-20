@@ -5,7 +5,7 @@ import { useState } from "react"
 export default function HelpIcon({messages}) {
 
     // Keeps track of whether icon has been clicked or not so its contents can be displayed
-    const[buttonClick, setButtonClick] = useState(false)
+    const [buttonClick, setButtonClick] = useState(false)
 
     // Function that updates the state of button click
     function handleButtonClick() {
@@ -13,7 +13,7 @@ export default function HelpIcon({messages}) {
     }
 
     // Conveting each message to an li element so it can be displayed on separate lines
-    const messagesDisplayed = []
+    let messagesDisplayed = []
 
     // No need to be stored as list item if there is only one element to print
     if (messages.length == 1) {

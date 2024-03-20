@@ -16,12 +16,10 @@ export default function ForecastDetails({weatherData, getWeather, isMobileView})
     getWeather(currentLocation)
   }, [currentLocation])
 
-  
-
   // Array created to store forecast details
   const forecastList = []
 
-  // Keeping track of whether forecast item has been clicked
+  /* Keeping track of whether forecast item has been clicked so that extra weather information can be provided upon click */
   const [clicked, setClicked] = useState(null)
 
   const handleClicked = (day) => {
@@ -72,7 +70,11 @@ export default function ForecastDetails({weatherData, getWeather, isMobileView})
             isMobile = {isMobileView}
             />
 
-      // Defining structure of each forecast item
+      /* Defining structure of each forecast item 
+         If the screen is in mobile view, the forecast items will be presented as buttons. This is because some of the
+         data e.g. sunset will be removed from the normal container, and added as an extra row, accessible via click.
+         This ensures that the screen doesn't overwhelm the uses with information, whilst still providing them with
+         the opportunity to retrieve key data */
       forecastList.push(
         !isMobileView ? (
           <div className = 'forecast-item-container' key={day.datetime}>
@@ -82,47 +84,49 @@ export default function ForecastDetails({weatherData, getWeather, isMobileView})
           <button className = 'forecast-item-container' key={day.datetime} onClick={() => handleClicked(day.datetime)}>
             {forecastDetailItem}
       
-      {isMobileView && clicked === day.datetime && 
-        <div className='forecast-modal'>
-      {/* Displaying sunrise/sunset */}
-      <div className="forecast-sun">
-      <img src="/src/assets/forecastIcons/sunrise.svg" alt="" />
-      {/* Only hours and minutes of time need to be shown */}
-      {day.sunrise.slice(0,5)}
-    </div>
-    <div className="forecast-sun">
-      <img src="/src/assets/forecastIcons/sunset.svg" alt="" />
-      {day.sunset.slice(0,5)}
-    </div>
+            {/* If the button has been clicked, users will be presented with the information that was otherwise
+            available on the desktop view */}
+            {isMobileView && clicked === day.datetime && 
+              <div className='forecast-modal'>
+            {/* Displaying sunrise/sunset */}
+            <div className="forecast-sun">
+              <img src="/src/assets/forecastIcons/sunrise.svg" alt="" />
+              {/* Only hours and minutes of time need to be shown */}
+              {day.sunrise.slice(0,5)}
+            </div>
+            <div className="forecast-sun">
+              <img src="/src/assets/forecastIcons/sunset.svg" alt="" />
+              {day.sunset.slice(0,5)}
+            </div>
 
-    {/* Displaying wind speed value and icon */}
-    <div className="forecast-wind-speed">
-      <img src="../src/assets/forecastIcons/windspeed.svg" alt="Wind Speed" />
-        <p> 
-          {getWindSpeed(day.windspeed, (day.windspeed * 0.621371).toFixed(1))}
-        </p>
-    </div>
+            {/* Displaying wind speed value and icon */}
+            <div className="forecast-wind-speed">
+              <img src="../src/assets/forecastIcons/windspeed.svg" alt="Wind Speed" />
+                <p> 
+                  {getWindSpeed(day.windspeed, (day.windspeed * 0.621371).toFixed(1))}
+                </p>
+            </div>
 
-    {/* Displaying precipitation value and icon */}
-    <div className="forecast-precipitation">
-      <img src="../src/assets/forecastIcons/precipitation.svg" alt="Precipitation" />
-        <p>
-          {getPrecipitation(day.precip, (day.precip/25.4).toFixed(1))}
-        </p>
-    </div>
+            {/* Displaying precipitation value and icon */}
+            <div className="forecast-precipitation">
+              <img src="../src/assets/forecastIcons/precipitation.svg" alt="Precipitation" />
+                <p>
+                  {getPrecipitation(day.precip, (day.precip/25.4).toFixed(1))}
+                </p>
+            </div>
 
-    {/* Displaying humidity value and icon */}
-    <div className="forecast-humidity">
-      <img src="../src/assets/forecastIcons/humidity.svg" alt="Humidity" />
-      <p>
-        {getHumidity(day.humidity)}
-      </p>
-    </div>
-  </div>
-  }
-  </button>
-    )
-      ); 
+            {/* Displaying humidity value and icon */}
+            <div className="forecast-humidity">
+              <img src="../src/assets/forecastIcons/humidity.svg" alt="Humidity" />
+              <p>
+                {getHumidity(day.humidity)}
+              </p>
+            </div>
+          </div>
+          }
+        </button>
+      )
+    ); 
     }
   );
 
