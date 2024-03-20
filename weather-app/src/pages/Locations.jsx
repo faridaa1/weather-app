@@ -19,7 +19,11 @@ export default function Locations({currentWeatherURL}) {
   const [nextLocationID, setNextLocationID] = useState(0)
 
   // Determine if location was found or not, so an appropriate message can be displayed to the user
-  const [locationFound, setLocationFound] = useState()
+  const [locationFound, setLocationFound] = useState(null)
+
+  /* Stores whether search was made so location found is only altered when a search was made, as opposed to when the component
+     first mounts (no search was made here) */
+  const [searchMade, setSearchMade] = useState(false)
 
   // const currentWeatherURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
 
@@ -46,9 +50,13 @@ export default function Locations({currentWeatherURL}) {
       console.log(`Accurate Location: ${res.data?.location?.name}`)
     } catch(error) {
       console.error(error)
-      setLocationFound(false)
+      if (searchMade) { 
+        console.log("MAdd")
+        setLocationFound(false)
+        setSearchMade(false) 
       }
     }
+  }
 
   // Fetch suggestions for autocomplete
   async function fetchSuggestions(input) {
@@ -151,6 +159,17 @@ export default function Locations({currentWeatherURL}) {
     const input = e.target.value;
     setLocation(input);
     debouncedFetchSuggestions(input);
+    setSearchMade(true)
+  }
+
+
+  /* Each time the component parts nextLocationID starts from 0; to prevent key duplication the nextLocationID will be incremented until it is at least the 
+     length of the array (which no element will have as its index) */
+  function handleNextLocationID() {
+    if (nextLocationID < localStorage.getItem('pinnedLocations').length) {
+      setNextLocationID(localStorage.getItem('pinnedLocations').length.length)
+    }
+    return nextLocationID
   }
 
   // Defining location page structure
@@ -178,10 +197,9 @@ export default function Locations({currentWeatherURL}) {
         {suggestions.length > 0 && (
             <ul className="suggestions-list">
               {suggestions.map((suggestion) => (
-                <li key={nextLocationID} onClick={() => {
+                <li key={() => handleNextLocationID()} onClick={() => {
                   setLocation(suggestion.name);
                   setSuggestions([]);
-                  setNextLocationID(nextLocationID+1)
                 }}>
                   {suggestion.name}, {suggestion.country}
                 </li>
