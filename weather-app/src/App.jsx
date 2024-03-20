@@ -16,17 +16,11 @@ export const ThemeContext = createContext(null);
 
 function App() {
   const [weatherData, setWeatherData] = useState();
-
-  // Set default coordinates to London if there is no location
-  // Change to be inside the async function
-  let location;
-  if (sessionStorage.getItem('location') !== null) {
-    location = sessionStorage.getItem('location')
-  } else {
-    location = "51.509865,-0.118092"
-  }
+  // const location = sessionStorage.getItem('location')
+  const location = "51.509865,-0.118092";
   const [latitude, longitude] = location.split(",");
 
+  // Set default coordinates to London if there is no location
   const baseURL = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${latitude},${longitude}?unitGroup=uk&key=UNCZW366LC78U9FRJG55E2H6Q&contentType=json&elements=%2Baqieur`;
   const currentWeatherURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
   const forecastURL = "https://api.weatherapi.com/v1/forecast.json?key=5f021a62c670420fac0160738241902&aqi=no"
@@ -35,13 +29,11 @@ function App() {
     try {
       const res = await axios.get(baseURL);
       setWeatherData(res.data);
+      console.log(res.data);
     } catch (error) {
-      const baseURL = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${51.509865},${-0.118092}?unitGroup=uk&key=UNCZW366LC78U9FRJG55E2H6Q&contentType=json&elements=%2Baqieur`;
-      const res = await axios.get(baseURL);
-      setWeatherData(res.data);
+      console.error(error);
     }
   }
-
   useEffect(() => {
     getWeather(location);
   }, [location]);

@@ -83,7 +83,7 @@ export default function HourlyWeather({location, forecastURL, isMobileView}) {
         </button>
         ) : (
 
-          <div className = 'more-hourly-weather-item' key={hour}> 
+        <div className = 'more-hourly-weather-item' key={hour}> 
           <HourlyWeatherItem 
           formattedTime={formattedTime} 
           hour={hour} 

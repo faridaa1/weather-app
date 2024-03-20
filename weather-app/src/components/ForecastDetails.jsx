@@ -1,11 +1,7 @@
 // Perfoming necessary imports
-import getIconPath from '../helpers/getIconPath'
-import getWindSpeed from '../helpers/getWindSpeed'
-import getTemperature from '../helpers/getTemperature'
-import getPrecipitation from '../helpers/getPrecipitation'
-import getHumidity from '../helpers/getHumidity'
 import Loading from '../components/Loading'
-import { useEffect } from 'react'
+import { useState, useEffect } from 'react'
+import ForecastDetailItem from './ForecastDetailItem'
 
 // Displays 14 day forecast
 export default function ForecastDetails({weatherData, getWeather}) {
@@ -17,8 +13,36 @@ export default function ForecastDetails({weatherData, getWeather}) {
     getWeather(currentLocation)
   }, [currentLocation])
 
+  /* Variable used to keep track of whether the screen meets the dimesnions of our mobile view
+     If so, we can include the modal information on the current page so each hourly weather item is
+     on one line */
+  const [isMobileView, setIsMobileView] = useState(false);
+
+  // Function updates isMobileView state based on window width
+  const updateIsMobileView = () => {
+      setIsMobileView(window.innerWidth <= 768);
+  };
+
+  // Update isMobileView state when component mounts, and the window resizes
+  useEffect(() => {
+      updateIsMobileView();
+
+      // Resize listens for when window is resized
+      window.addEventListener("resize", updateIsMobileView);
+      // return () => {
+      // window.removeEventListener("resize", updateIsMobileView);
+      // };
+  }, []);
+
   // Array created to store forecast details
   const forecastList = []
+
+  // Keeping track of whether forecast item has been clicked
+  const [clicked, setClicked] = useState(false)
+
+  const handleClicked = () => {
+    setClicked(!clicked)
+  }
 
   // When the weather data is available, extract its data
   if (weatherData) {
@@ -43,75 +67,38 @@ export default function ForecastDetails({weatherData, getWeather}) {
       const [weekday, ...rest] = formattedDate.split(', ');
       const numericalDate = rest.join(', ');
       
+      /* Calling ForecastDetailItem for structure of forecast day container 
+         In a mobile view, the users will be presented with a modal with the information that
+         was stored in the desktop view (due to less space the modal option was chosen)
+         It will therefore be a button if in mobile view, and a div otherwise. The component was
+         made to have this condition without repeating data when the parent element type changed*/
+      let forecastDetailItem = 
+      <ForecastDetailItem
+            weekday = {weekday}
+            numericalDate = {numericalDate}
+            sunrise = {day.sunrise.slice(0,5)} /* Only hours and minutes of time need to be shown */
+            sunset = {day.sunset.slice(0,5)}
+            windSpeed = {day.windspeed}
+            precipitation = {day.precip}
+            humidity = {day.humidity}
+            weatherIcon  = {(day.icon).toLowerCase().trim()}
+            temperature = {day.temp}
+            maxTemperature = {day.tempmax}
+            minTemperature = {day.tempmin}
+            />
+
       // Defining structure of each forecast item
       forecastList.push(
-        <div className = 'forecast-item' key={day.datetime}>
-
-          {/* Displaying the weekday of the forecast day */}
-          <div className="forecast-weekday">
-            {weekday}
-            <div className='forecast-numerical-date'>
-              {numericalDate}
-            </div>
+        !isMobileView ? (
+          <div className = 'forecast-item' key={day.datetime}>
+            {forecastDetailItem}
           </div>
-
-          {/* Displaying sunrise/sunset */}
-          <div className="forecast-sun">
-            <img src="/src/assets/forecastIcons/sunrise.svg" alt="" />
-            {/* Only hours and minutes of time need to be shown */}
-            {day.sunrise.slice(0,5)}
-          </div>
-          <div className="forecast-sun">
-            <img src="/src/assets/forecastIcons/sunset.svg" alt="" />
-            {day.sunset.slice(0,5)}
-          </div>
-
-          {/* Displaying wind speed value and icon */}
-          <div className="forecast-wind-speed">
-            <img src="../src/assets/forecastIcons/windspeed.svg" alt="Wind Speed" />
-              <p> 
-                {getWindSpeed(day.windspeed, (day.windspeed * 0.621371).toFixed(1))}
-              </p>
-          </div>
-
-          {/* Displaying precipitation value and icon */}
-          <div className="forecast-precipitation">
-            <img src="../src/assets/forecastIcons/precipitation.svg" alt="Precipitation" />
-              <p>
-                {getPrecipitation(day.precip, (day.precip/25.4).toFixed(1))}
-              </p>
-          </div>
-
-          {/* Displaying humidity value and icon */}
-          <div className="forecast-humidity">
-            <img src="../src/assets/forecastIcons/humidity.svg" alt="Humidity" />
-            <p>
-              {getHumidity(day.humidity)}
-            </p>
-          </div>
-
-          {/* Displaying forecast icon */}
-          <div className="forecast">
-              <img className="forecast-icon" src={getIconPath(day.icon).toLowerCase().trim()} alt="" />
-          </div>
-
-          {/* Displaying daily temperature, as well as high and low temperature for construction workers to have a better
-              predicition of what the weather is like, allowing them to plan accordingly */}
-          <div className="forecast-temperature">
-              <div>
-                <p>
-                  {getTemperature(day.temp, ((day.temp * 1.8) + 32).toFixed(1))}
-                </p>
-                  <p className='forecast-temp'> H:
-                    {getTemperature(day.tempmax, ((day.tempmax * 1.8) + 32).toFixed(1))}
-                  </p>
-                  <p className='forecast-temp'> L:
-                    {getTemperature(day.tempmin, ((day.tempmin * 1.8) + 32).toFixed(1))}
-                  </p>
-              </div>
-          </div>
-        </div>
-      );
+        ) : (
+          <button className = 'forecast-item' key={day.datetime}>
+            {forecastDetailItem}
+          </button>
+        )
+      ); 
     }
   );
 

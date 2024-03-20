@@ -52,7 +52,7 @@ body {
   @apply  font-medium text-4xl
 }
 
-/* styling for  date in main weather*/
+/* styling for date in main weather*/
 .main-weather-date{
   @apply font-normal text-xl
 }
@@ -1056,8 +1056,7 @@ body {
 
   /* Defining stlye of each hourly weather box */
   .more-hourly-weather-item {
-    align-self: center;
-    font-size: large;
+    font-size: 0.8rem;
     width: 100%;
     height: 105px;
     height: auto;
@@ -1300,7 +1299,7 @@ body {
   /* Defining container styling */
   .scale-container {
     position: absolute;
-    font-size: 0.9rem;
+    font-size: 0.74rem;
   }
 
   .gradient-line {
@@ -1471,7 +1470,6 @@ font-size: 1rem;
     font-size: 3rem;
   }
 }
-
 /**********************************/
 
 
@@ -1491,6 +1489,7 @@ font-size: 1rem;
 /* Defining styling of forecast item */
 .forecast-item {
   display: flex;
+  flex-direction: row;
   column-gap: 10px;
   font-weight: 500;
   background-color: rgb(240 249 255);
@@ -1504,6 +1503,31 @@ font-size: 1rem;
   white-space: nowrap;
 }
 
+/* Mobile View */
+@media screen and (max-width: 768px) {
+  /* Defining container for forecast items */
+  .forecast-items {
+    display: flex;
+    row-gap: 8px;
+    margin-left: 2rem;
+    margin-right: 2rem;
+  }
+
+  /* Defining styling of forecast item */
+  .forecast-item {
+    display: flex;
+    column-gap: 0;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-right: 5px;
+  }
+}
+/**********************************/
+
+
+/***** Styles for ForecastDetailItem Component ******/ 
 /* Moving weekday text to left */
 .forecast-weekday {
   margin-right: auto;
@@ -1557,24 +1581,6 @@ font-size: 1rem;
 
 /* Mobile View */
 @media screen and (max-width: 768px) {
-  /* Defining container for forecast items */
-  .forecast-items {
-    display: flex;
-    row-gap: 8px;
-    margin-left: 2rem;
-    margin-right: 2rem;
-  }
-
-  /* Defining styling of forecast item */
-  .forecast-item {
-    display: flex;
-    column-gap: 0;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    padding-left: 20px;
-    padding-right: 20px;
-    margin-right: 5px;
-  }
 
   /* Moving weekday text to left */
   .forecast-weekday {
@@ -1626,9 +1632,8 @@ font-size: 1rem;
   .forecast-temp {
     font-size: 0.8rem;
   }
-
-
 }
+/**********************************/
 
 
 /**************media queries for responsiveness*******************/
