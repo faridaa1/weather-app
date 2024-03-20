@@ -9,7 +9,6 @@ import Navbar from '../components/Navbar'
 
 export default function Locations({currentWeatherURL}) {
 
-
   // Initialising variables
   const [currentWeather, setCurrentWeather] = useState(0)
   const [location, setLocation] = useState(sessionStorage.getItem('location') || 'London') //default location is London
@@ -131,6 +130,13 @@ export default function Locations({currentWeatherURL}) {
     console.log("removing location")
     let newPinnedLocations = pinnedLocations.filter((item)=>item.id !== id)
     setPinnedLocations(newPinnedLocations)
+
+    /* If after removing the location, there are no more location left, reinitialsie the 
+       pinnedLocations array to [] */
+    if (newPinnedLocations.length === 0) {
+    localStorage.setItem('pinnedLocations', "[]")
+    } else {
+      localStorage.setItem('pinnedLocations', newPinnedLocations)}
   }
 
   //ensures that localStorage is updated with the latest update of pinned locations array
