@@ -262,10 +262,12 @@ body {
 }
 
 .suggestion-container {
-  position: relative; 
+  position: absolute;
+  top:8%; 
   margin-top: 8px; 
-  width: 50%;
+  width: 66%;
   z-index: 1000;
+
 
 }
 .suggestions-list {
@@ -279,7 +281,14 @@ body {
   max-height: 200px; 
   overflow-y: auto; 
   z-index: 1000; 
+
 }
+
+#darkTheme .suggestions-list {
+  background: #111A36;
+  color: #CCE2F0;
+}
+
 .suggestions-list li {
   padding: 10px 15px; 
   cursor: pointer; 
