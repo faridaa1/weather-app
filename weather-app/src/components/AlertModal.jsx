@@ -1,14 +1,14 @@
-function AlertModal({weatherData,aqiData, open, onClose}) {
-  if(!open) return null
-  
-  
+export default function AlertModal({weatherData, open, onClose}) {
+  if (!open) return null
+
+  // Storing all alerts
   let alerts = []
   alerts = JSON.parse(JSON.stringify(weatherData?.alerts?.alert)) || [];
-  console.log(alerts)
 
-
+  // Returning alert structure
   return (
     <div onClick={onClose} className="alert-modal-overlay">
+      {/* What is the stoppropagation for? */}
       <div onClick={(e) => {e.stopPropagation(), console.log(alerts)}} className="alert-modal-container">
 
         <p onClick={onClose} className="closeButton">X</p>
@@ -18,6 +18,8 @@ function AlertModal({weatherData,aqiData, open, onClose}) {
             <p className="modal-text-title">No alerts</p>
             ) : (
               
+              /* Layout of alerts page would include a headline and the affected areas, 
+                 informing construction workers */
               alerts.map((alert, index) => (
                 <div key={index} className="modal-text-container">
                   <p className="modal-text-title">{alert?.headline}</p>
@@ -30,5 +32,3 @@ function AlertModal({weatherData,aqiData, open, onClose}) {
     </div>
   )
 }
-
-export default AlertModal

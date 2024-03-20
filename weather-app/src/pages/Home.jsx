@@ -108,7 +108,7 @@ function Home({AQIData}) {
             <img  className="currentloc-button-icon" src="../src/assets/buttonIcons/current_loc.svg" alt=""/>
           </button>
           <UVModal weatherData={weatherData} aqiData={AQIData} open={openUVModal} onClose={() => setOpenUVModal(false)}/>
-          <AlertModal weatherData={weatherData} aqiData={AQIData} open={openAlertModal} onClose={() => setOpenAlertModal(false)}/>
+          <AlertModal weatherData={weatherData} open={openAlertModal} onClose={() => setOpenAlertModal(false)}/>
           
           {/* Adding messages so users are more informed about the application's functionalities */}
           <HelpIcon messages={[

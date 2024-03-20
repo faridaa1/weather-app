@@ -12,7 +12,6 @@ export default function UVModal({weatherData, aqiData, open, onClose}) {
     airQuality =  aqiData?.currentConditions?.aqieur
   }
 
-  console.log(weatherData)
   // Start fetching data when it is available
   if (weatherData) {
     return (
