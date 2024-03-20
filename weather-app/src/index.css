@@ -1682,6 +1682,10 @@ font-size: 1rem;
     top: 0.5rem;
     right: 3rem;
   }
+
+  .forecast-items {
+    max-height: 45rem;
+  }
 }
 /**********************************/
 
