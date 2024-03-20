@@ -1,9 +1,12 @@
-import { Link } from "react-router-dom";
+// Performing necessary imports
+import { Link } from "react-router-dom"
 import getIconPath from "../helpers/getIconPath"
+import Loading from "../components/Loading"
 
-function SimpleHourlyWeather({weatherData}) {
+export default function SimpleHourlyWeather({weatherData}) {
 
-
+  // Extract API data when it is available
+  if (weatherData) {
     // Add the 48 forcasted hours into one array
     let hourlyWeatherCombined = []
     for (let i = 0; i < 2; i++) {
@@ -12,8 +15,6 @@ function SimpleHourlyWeather({weatherData}) {
       }
     }
 
-    
-    console.log(hourlyWeatherCombined)
     const hourlyWeatherList = [] //array to store the hourly weather items
     let currentTime = new Date().getHours()
 
@@ -40,9 +41,11 @@ function SimpleHourlyWeather({weatherData}) {
           {hourlyWeatherList}
         </ul>
       </Link>
-
     )
-    
+  } else {
+    // Show loading when waiting for data retrieval
+    return (
+      <Loading/>
+    )
   }
-
-export default SimpleHourlyWeather
+}
