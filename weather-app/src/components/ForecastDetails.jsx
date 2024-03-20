@@ -13,6 +13,7 @@ export default function ForecastDetails({weatherData, getWeather, isMobileView})
   let currentLocation = sessionStorage.getItem("location")
 
   useEffect(() => {
+    console.log(currentLocation)
     getWeather(currentLocation)
   }, [currentLocation])
 

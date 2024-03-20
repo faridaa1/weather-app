@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* global font and margin and padding reset */
-*{
+* {
   @apply p-0 m-0 font-Fredoka
 }
 
@@ -1487,6 +1487,7 @@ font-size: 1rem;
     font-size: 3rem;
   }
 }
+
 /**********************************/
 
 
@@ -1562,6 +1563,28 @@ font-size: 1rem;
     text-align: left;
   }
 
+  .forecast-temp, .main-forecast-temp {
+  text-align: right;
+  }
+}
+
+/* Responsive Design View */
+@media screen and (max-width: 1595px) {
+  /* Defining container for forecast items */
+  .forecast-items {
+    display: flex;
+    row-gap: 8px;
+    margin-left: 2rem;
+    margin-right: 2rem;
+  }
+
+  /* Defining styling of forecast item */
+  .forecast-item {
+    column-gap: 0;
+    padding-right: 15px;
+  }
+
+  /* Aligning text */
   .forecast-temp, .main-forecast-temp {
   text-align: right;
   }
@@ -1684,6 +1707,22 @@ font-size: 1rem;
 
   .forecast-items {
     max-height: 45rem;
+  }
+}
+
+/* Responsive Design View */
+@media screen and (max-width: 1595px) {
+
+  /* Setting icon dimensions */
+  .forecast-icon {
+    height: 60px;
+    width: 60px;
+    margin-left: 20px;
+  }
+
+  /* Setting image dimensions */
+  .forecast-wind-speed img, .forecast-precipitation img, .forecast-humidity img, .forecast-sun img {
+    height: 36px;
   }
 }
 /**********************************/
