@@ -590,9 +590,7 @@ body {
 /* styling for the modal info container */
 .modal-uv-air-info{
   @apply flex flex-col items-center justify-center 
-
 }
-
 
 /***** Styles for Scrollbar ******/ 
 
@@ -888,6 +886,7 @@ body {
   border: 0.25rem solid #111A36; /* Replace darkerblue with your desired color */
   border-radius: 1.5rem; /* Adjust as needed */
   padding: 1.25rem; /* Adjust as needed */
+  max-width: 40rem;
 }
 
 /* Setting dark theme background */

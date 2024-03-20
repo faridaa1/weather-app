@@ -41,6 +41,10 @@ export default function MoreWeatherModal({time, closeModal, hourlyWeather}) {
                     <p> Humidity: {" "}
                         {getHumidity(hourlyWeather.humidity)}
                     </p>
+
+                    <p> Chance of Rain: {" "} 
+                        {hourlyWeather.chance_of_rain} %
+                    </p>
                 </div>
             </div>
         </div>
