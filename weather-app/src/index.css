@@ -925,6 +925,7 @@ body {
     max-height: 15rem;
     overflow-y: auto;
     overflow-x: auto;
+    max-width: 20rem;
   }
 
 }
@@ -950,6 +951,18 @@ body {
 .more-weather-icon {
   @apply mx-10 h-44
 }
+
+/* Positioning help icon */
+.more-weather-heading .help-icon {
+  position: absolute;
+  top: 1rem;
+  right: 3rem;
+}
+
+.more-weather-heading {
+  margin-left: 4rem;
+  margin-right: 4rem;
+}
 /**********************************/
 
 
@@ -973,13 +986,6 @@ body {
 /* Styling feels like text */
 .more-weather-feels-like {
   @apply font-normal text-xl
-}
-
-/* Positioning help button */
-.help-button {
-  position: absolute;
-  top: 0.313rem;
-  right: 0.7rem;
 }
 
 /* Mobile View */
@@ -1535,8 +1541,8 @@ font-size: 1rem;
   .forecast-items {
     display: flex;
     row-gap: 8px;
-    margin-left: 2rem;
-    margin-right: 2rem;
+    margin-left: 0rem;
+    margin-right: 0rem;
   }
 
   /* Defining styling of forecast item */

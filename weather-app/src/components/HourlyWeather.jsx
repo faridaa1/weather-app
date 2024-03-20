@@ -38,7 +38,6 @@ export default function HourlyWeather({location, forecastURL, isMobileView}) {
   // Updating modal state on click; only one modal for one hour block can be opened at a time
   const openModal = (hour) => {
     setOpenModalHour(hour)
-    console.log("yoo")
   }
 
   // Closing modal on button click
@@ -46,9 +45,6 @@ export default function HourlyWeather({location, forecastURL, isMobileView}) {
     setOpenModalHour(false)
   }
 
-  // Retrieving temperature unit to ensure correct unit is displayed 
-  let temperatureUnit = localStorage.getItem("temperature");
-  
   // Storing all hourly weather blocks to display in array
   const hourlyWeatherList = []
 

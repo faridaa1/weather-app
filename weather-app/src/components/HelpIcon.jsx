@@ -4,12 +4,12 @@ import { useState } from "react"
 // Displays help icon users can click for information on the functionalities available
 export default function HelpIcon({messages}) {
 
-    // Keeps track of whether icon has been clicked or not so its contents can be displayed
-    const [buttonClick, setButtonClick] = useState(false)
+    // Keeps track of whether icon has been clicked/hovered or not so its contents can be displayed
+    const [displayMessage, setDisplayMessage] = useState(false)
 
-    // Function that updates the state of button click
-    function handleButtonClick() {
-        setButtonClick(!buttonClick)
+    // Function that updates the state of button click/hover
+    function handleDisplayMessage() {
+        setDisplayMessage(!displayMessage)
     }
 
     // Conveting each message to an li element so it can be displayed on separate lines
@@ -20,7 +20,8 @@ export default function HelpIcon({messages}) {
         messagesDisplayed.push(messages)
     } else {
         messagesDisplayed = messages.map((message, index) => (
-        <li key={index}>{message}</li>))
+            <li key={index}>{message}</li>
+        ))
     }
 
     // Displays help information
@@ -28,23 +29,22 @@ export default function HelpIcon({messages}) {
         <div className="help-icon-container">
 
             {/* Icon is represented as button for clicking */}
-            <button className="help-icon" onClick={handleButtonClick}>
+            <button className="help-icon" onClick={handleDisplayMessage} onMouseEnter={handleDisplayMessage} >
                 <img src="src/assets/buttonIcons/help.svg" alt="?"/>
             </button>
 
             {/* Displays help message when button has been clicked*/}
-            {buttonClick && 
+            {displayMessage && 
             <div className="help-icon-message-container"> 
                 <div className="help-icon-messages">
                     {/* Close modal on click */}
-                    <div className="help-icon-close-button" onClick={handleButtonClick}>X</div>
+                    <div className="help-icon-close-button" onClick={handleDisplayMessage}>X</div>
                     <div className="help-icon-message">
                         {messagesDisplayed}
                         </div> 
                 </div> 
             </div>
             }
-
         </div>
     )
 }

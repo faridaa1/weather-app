@@ -8,10 +8,6 @@ import getWindSpeed from '../helpers/getWindSpeed';
 // Provides structure for more weather modal, showing additional information such as humidity
 export default function MoreWeatherModal({time, closeModal, hourlyWeather}) {
   
-    // Values retreived to ensure correct unit is displayed
-    let precipitationUnit = localStorage.getItem("precipitation");
-    
-
     // Prevent button click from affecting clicking parent element (which would open the modal)
     const handleModalClick = (event) => {
         event.stopPropagation();
