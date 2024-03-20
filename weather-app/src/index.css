@@ -416,13 +416,13 @@ body {
 }
 
 .uv-button-icon{
-  @apply absolute right-7 top-10
+  @apply absolute right-7 top-24
 }
 
 /* Positioning icon */
 .home-page .help-icon {
   right: 1.8rem;
-  top: 13.1rem;
+  top: 1.5rem;
 }
 
 /* Setting image dimensions */
@@ -451,12 +451,12 @@ body {
 
 /* Styling for the warning button */
 .warning-button-icon{
-  @apply absolute right-7 top-24
+  @apply absolute right-7 top-40
 }
 
 /* Styling for the current location button */
 .currentloc-button-icon{
-  @apply absolute right-7 top-40
+  @apply absolute right-7 top-56
 }
 
 /* styling for modal container */
@@ -827,7 +827,8 @@ body {
 
 /* Setting icon colour in dark mode */
 #darkTheme .help-icon img {
-  filter: invert(79%) sepia(3%) saturate(4562%) hue-rotate(191deg) brightness(119%) contrast(88%);
+  color: #CCE2F0;
+  filter: brightness(0) saturate(100%) invert(93%) sepia(2%) saturate(4032%) hue-rotate(181deg) brightness(102%) contrast(92%);
 }
 
 /* Defining styling of message container*/
