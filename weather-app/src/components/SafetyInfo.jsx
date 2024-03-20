@@ -1,18 +1,29 @@
+// Performing necessary imports
 import { useState } from 'react';
 import SafetyMessages from '../components/SafetyMessages';
 
-function SafetyInfo({weatherData, AQIData}) {
-
+// Determines the safety information messages
+export default function SafetyInfo({weatherData, AQIData}) {
+  // Makes use of API data for daily weather, as well as another API which provides the Air Quality Index
+  
+  // There will be one safety message displayed in the safety information box (the most important one)
   let safetyMessage = '';
-  let message = '';
 
+  /* Array created for all the possible safety messages to choose from. The key is created to uniquely identify each element
+     in the array */
   let key = 0;
   let safetyMessagesToChooseFrom = ['Weather may cause visibility issues', 'Wear light clothing & sunglasses', 'Wear a coat to combat the cold', 'Rain may neagtively impact equipment',
   'Sleet may negatively impact equipment safety', 'Snow may negatively impact equipment safety', 'Ice pellets may negatively impact equipment safety',
   'Potentially unsafe to work with thunder', 'Blizzard poses personal and equipment safety issues']
 
+  // Used to store all safety messages for the day
   let allSafetyMessages = [];
 
+  // Keeps track of the message to add to all safety messages
+  let message = '';
+
+  /* If there is AQI data available and the AQI is above 3, add the appropriate message to allSafetyMessages
+     It can be dangerous for construction workers to work where there is a high AQI */
   if (AQIData) {
     let AQI = AQIData.currentConditions.aqieur
     if (AQI > 3) {
@@ -20,87 +31,90 @@ function SafetyInfo({weatherData, AQIData}) {
       key+=1;
     }}
 
-  if (weatherData)
-  {let UV = weatherData.current.uv
-    if (UV > 3)
-    {
+  /* If there is weather data available, the daily forecast is extracted and compared against to find the relevant safety
+     message */
+  if (weatherData) {
+
+    // Retrieve UV data - important as high UV levels could put construction workers at risk
+    let UV = weatherData.current.uv
+    if (UV > 3) {
+
+      // Adds the relevant message each time to allSafetyMessages and increments the key that uniquely identifies the element
       allSafetyMessages.push(<li key={key}>Wear sun protection</li>)
       key+=1
     }
+  
     let weatherConditionArray = weatherData.forecast.forecastday[0].hour;
 
-  weatherConditionArray.map((hour) => {
-  let weatherCondition = hour.condition.text.toLowerCase()
-    if (weatherCondition.includes('cloudy') || weatherCondition.includes('overcast') || weatherCondition.includes('fog') || weatherCondition.includes('mist')){
-      message = safetyMessagesToChooseFrom[0]
-      if (!allSafetyMessages.some((element) => element.props.children.includes(message)))
-      {
-      allSafetyMessages.push(<li key={key}>{message}</li>) 
-      key+=1
-    }
-    }
-    else if (weatherCondition.includes('sunny')){
-      message = safetyMessagesToChooseFrom[1]
-      if (!allSafetyMessages.some((element) => element.props.children.includes(message))) 
-      {
-      allSafetyMessages.push(<li key={key}>{message}</li>)
-      key+=1
-      }
-    }  
-    else if (weatherCondition.includes('freezing')) {
-      message = safetyMessagesToChooseFrom[2]
-      if (!allSafetyMessages.some((element) => element.props.children.includes(message))) 
-      {
-      allSafetyMessages.push(<li key={key}>{message}</li>)
-      key+=1
-      }
-    } else if (weatherCondition.includes('rain') || weatherCondition.includes('drizzle')){
-      message = 'Take an umbrella'
-      if (!allSafetyMessages.some((element) => element.props.children.includes(message))) 
-      {
-
-      allSafetyMessages.push(<li key={key}>{message}</li>)
-      key+=1
-      allSafetyMessages.push(<li key={key}>{safetyMessagesToChooseFrom[3]}</li>)
-      key+=1
-      }
-    }  
-    else if (weatherCondition.includes('sleet')) {
-      message = safetyMessagesToChooseFrom[4]
-      if (!allSafetyMessages.some((element) => element.props.children.includes(message))) 
-      {
-      allSafetyMessages.push(<li key={key}>{message}</li>)
-    key+=1 }
-    } else if (weatherCondition.includes('snow')) {
-      message = safetyMessagesToChooseFrom[5]
-      if (!allSafetyMessages.some((element) => element.props.children.includes(message))) 
-      {
-      allSafetyMessages.push(<li key={key}>{message}</li>)
-    key+=1}
-    } else if (weatherCondition.includes('ice pellets')) {
-      message = safetyMessagesToChooseFrom[6]
-        if (!allSafetyMessages.some((element) => element.props.children.includes(message))) 
-      {
-        allSafetyMessages.push(<li key={key}>{message}</li>)
+    weatherConditionArray.map((hour) => {
+    let weatherCondition = hour.condition.text.toLowerCase()
+      if (weatherCondition.includes('cloudy') || weatherCondition.includes('overcast') || weatherCondition.includes('fog') || weatherCondition.includes('mist')){
+        message = safetyMessagesToChooseFrom[0]
+        if (!allSafetyMessages.some((element) => element.props.children.includes(message)))
+        {
+        allSafetyMessages.push(<li key={key}>{message}</li>) 
         key+=1
       }
-    } else if (weatherCondition.includes('thunder')) {
-      message = safetyMessagesToChooseFrom[7]
-      if (!allSafetyMessages.some((element) => element.props.children.includes(message))) 
-      {
-      allSafetyMessages.push(<li key={key}>{message}</li>)
-      key+=1
       }
-    } else if (weatherCondition.includes('blizzard')) {
-      message = safetyMessagesToChooseFrom[8]
-      if (!allSafetyMessages.some((element) => element.props.children.includes(message))) 
-      {
-      allSafetyMessages.push(<li key={key}>{message}</li>)
-      key+=1
-      }
-    } 
+      else if (weatherCondition.includes('sunny')){
+        message = safetyMessagesToChooseFrom[1]
+        if (!allSafetyMessages.some((element) => element.props.children.includes(message))) 
+        {
+        allSafetyMessages.push(<li key={key}>{message}</li>)
+        key+=1
+        }
+      }  
+      else if (weatherCondition.includes('freezing')) {
+        message = safetyMessagesToChooseFrom[2]
+        if (!allSafetyMessages.some((element) => element.props.children.includes(message))) 
+        {
+        allSafetyMessages.push(<li key={key}>{message}</li>)
+        key+=1
+        }
+      } else if (weatherCondition.includes('rain') || weatherCondition.includes('drizzle')){
+        message = 'Take an umbrella'
+        if (!allSafetyMessages.some((element) => element.props.children.includes(message))) 
+        {
 
-})}
+        allSafetyMessages.push(<li key={key}>{message}</li>)
+        key+=1
+        allSafetyMessages.push(<li key={key}>{safetyMessagesToChooseFrom[3]}</li>)
+        key+=1
+        }
+      }  
+      else if (weatherCondition.includes('sleet')) {
+        message = safetyMessagesToChooseFrom[4]
+        if (!allSafetyMessages.some((element) => element.props.children.includes(message))) 
+        {
+        allSafetyMessages.push(<li key={key}>{message}</li>)
+      key+=1 }
+      } else if (weatherCondition.includes('snow')) {
+        message = safetyMessagesToChooseFrom[5]
+        if (!allSafetyMessages.some((element) => element.props.children.includes(message))) {
+        allSafetyMessages.push(<li key={key}>{message}</li>)
+      key+=1}
+      } else if (weatherCondition.includes('ice pellets')) {
+        message = safetyMessagesToChooseFrom[6]
+          if (!allSafetyMessages.some((element) => element.props.children.includes(message))) {
+          allSafetyMessages.push(<li key={key}>{message}</li>)
+          key+=1
+        }
+      } else if (weatherCondition.includes('thunder')) {
+        message = safetyMessagesToChooseFrom[7]
+        if (!allSafetyMessages.some((element) => element.props.children.includes(message))) {
+        allSafetyMessages.push(<li key={key}>{message}</li>)
+        key+=1
+        }
+      } else if (weatherCondition.includes('blizzard')) {
+        message = safetyMessagesToChooseFrom[8]
+        if (!allSafetyMessages.some((element) => element.props.children.includes(message))) {
+        allSafetyMessages.push(<li key={key}>{message}</li>)
+        key+=1
+        }
+      }
+    }
+  )
+}
 
 if (allSafetyMessages.length === 0) {
   safetyMessage = 'No message';
@@ -141,5 +155,3 @@ else
   )
 
 }
-
-export default SafetyInfo
