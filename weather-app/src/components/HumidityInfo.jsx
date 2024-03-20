@@ -1,5 +1,6 @@
+// Performing relevant imports
+import getHumidity from "../helpers/getHumidity";
 import StatusBar from "./StatusBar"
-import WeatherData from "./WeatherData"
 import { Link } from "react-router-dom";
 
 function HumidityInfo({weatherData}) {
@@ -7,20 +8,14 @@ function HumidityInfo({weatherData}) {
   return (
     <>
     {/* Link to humidity map with the latitude, longitude and weather data as props */}
-    <Link to={`/humiditymap?latitude=${weatherData?.location?.lat}&longitude=${weatherData?.location?.lon}&weatherData=${encodeURIComponent(JSON.stringify(weatherData))}`}>
+    <Link to={`/humiditymap?latitude=${weatherData?.location?.lat}&longitude=${weatherData?.location?.lon}`}>
     <div className="info-box">
       <div className="info-box-text">
         <p className="info-box-title">Humidity</p>
         <p className='info-box-value'>
-          {/* pass humidity value to WeatherData component */}
-            <WeatherData
-          messageBefore={""}
-          alertToGet = {"humidityAlert"} 
-          comparator = {weatherData?.current?.humidity}
-          comparedAgainst = {"humidity"}
-          extraMessage = {"%"}
-          />
-            </p>
+          {/* Retrieving humidity */}
+          {getHumidity(weatherData?.current?.humidity)}
+        </p>
       </div>
       
       {/* pass humidity value to StatusBar component */}

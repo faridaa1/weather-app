@@ -5,9 +5,16 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useEffect, useRef } from 'react';
 import pinIcon from '../assets/pin-icon.png'
+import { useSearchParams } from "react-router-dom";
 
 // Defines layout of humidity map
 export default function HumidityMap() {
+    
+    // Extracting longitude and latitude so the map can start from the user's current locatio
+    const [searchParams] = useSearchParams();
+    const [latitude] = useState(searchParams.get("latitude"));
+    const [longitude] = useState(searchParams.get("longitude"));
+
     const apiKey = '3e0aab19c8445456b3dc8ec892d6bd15';
 
     // useRef used to preserve map's value consistently as it doesn't requirechanges when rerendering
@@ -29,7 +36,7 @@ export default function HumidityMap() {
     useEffect(() => {
         // Ensure the map container is initialized
         if (!mapRef.current) {
-            mapRef.current = L.map('humidity-map').setView([51.505, -0.09], 13);
+            mapRef.current = L.map('humidity-map').setView([latitude,longitude], 13);
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
             }).addTo(mapRef.current);
