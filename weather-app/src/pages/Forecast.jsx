@@ -36,7 +36,7 @@ export default function Forecast({ weatherData, getWeather }) {
                 <h1>Forecast</h1>
                 {/* Adding message to make it clearer to the user that the buttons are clickable (only in mobile view) */}
                 {isMobileView && <HelpIcon messages={
-                    ['Click the buttons for extra weather information']
+                    ['Select the forecast buttons for extra weather information']
                 }/>}
             </div>
             <div>

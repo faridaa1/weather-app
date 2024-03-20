@@ -70,10 +70,10 @@ export default function ForecastDetailItem({weekday, numericalDate, sunrise, sun
                 <p className="main-forecast-temp">
                     {getTemperature(temperature, ((temperature * 1.8) + 32).toFixed(1))}
                 </p>
-                <p className='forecast-temp'> H:
+                <p className='forecast-temp'> H: {""}
                     {getTemperature(maxTemperature, ((maxTemperature * 1.8) + 32).toFixed(1))}
                 </p>
-                <p className='forecast-temp'> L:
+                <p className='forecast-temp'> L: {""}
                     {getTemperature(minTemperature, ((minTemperature * 1.8) + 32).toFixed(1))}
                 </p>
               </div>
