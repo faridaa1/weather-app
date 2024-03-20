@@ -15,7 +15,7 @@ import HelpIcon from '../components/HelpIcon.jsx';
 export const LocationContext = React.createContext();
 
 // Home page
-function Home({AQIData}) {
+export default function Home({AQIData}) {
 
     const [loc, setLoc] = useState(null) //location of the user
     const [isLoading, setIsLoading] = useState(false) //loading state
@@ -134,5 +134,3 @@ function Home({AQIData}) {
       </div>
     )
 }   
-
-export default Home
