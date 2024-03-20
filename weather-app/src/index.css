@@ -1508,6 +1508,11 @@ font-size: 1rem;
   margin-right: 0.3rem;
 }
 
+/* Setting dark theme background colour */
+#darkTheme .forecast-item-container {
+  background-color: #101935;
+}
+
 /* Mobile View */
 @media screen and (max-width: 768px) {
   /* Defining container for forecast items */
@@ -1532,6 +1537,7 @@ font-size: 1rem;
     align-items: center;
     justify-content: center;
     padding-right: 1rem;
+    padding-bottom: 0.5rem;
   }
 
   /* Aligning text */

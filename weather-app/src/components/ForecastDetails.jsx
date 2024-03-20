@@ -7,7 +7,7 @@ import getHumidity from '../helpers/getHumidity'
 import getPrecipitation from '../helpers/getPrecipitation'
 
 // Displays 14 day forecast
-export default function ForecastDetails({weatherData, getWeather}) {
+export default function ForecastDetails({weatherData, getWeather, isMobileView}) {
 
   // Stores current location and updates the call for the forecast data when its value changes, using useEffect
   let currentLocation = sessionStorage.getItem("location")
@@ -16,26 +16,7 @@ export default function ForecastDetails({weatherData, getWeather}) {
     getWeather(currentLocation)
   }, [currentLocation])
 
-  /* Variable used to keep track of whether the screen meets the dimesnions of our mobile view
-     If so, we can include the modal information on the current page so each hourly weather item is
-     on one line */
-  const [isMobileView, setIsMobileView] = useState(false);
-
-  // Function updates isMobileView state based on window width
-  const updateIsMobileView = () => {
-      setIsMobileView(window.innerWidth <= 768);
-  };
-
-  // Update isMobileView state when component mounts, and the window resizes
-  useEffect(() => {
-      updateIsMobileView();
-
-      // Resize listens for when window is resized
-      window.addEventListener("resize", updateIsMobileView);
-      // return () => {
-      // window.removeEventListener("resize", updateIsMobileView);
-      // };
-  }, []);
+  
 
   // Array created to store forecast details
   const forecastList = []
@@ -137,7 +118,8 @@ export default function ForecastDetails({weatherData, getWeather}) {
         {getHumidity(day.humidity)}
       </p>
     </div>
-  </div>}
+  </div>
+  }
   </button>
     )
       ); 
