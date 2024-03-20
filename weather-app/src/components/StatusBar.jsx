@@ -1,8 +1,5 @@
-import { useContext, useEffect, useState } from "react";
-import { ThemeContext } from "../App";
-
 //component for the status bar taking in the value and max value
-function StatusBar({value, maxValue}){
+export default function StatusBar({value, maxValue}){
   
   //calculates the percentage of the value compared to the max value
   let percentage = value/maxValue*100
@@ -28,5 +25,3 @@ function StatusBar({value, maxValue}){
     </div>
   );
 }
-
-export default StatusBar;

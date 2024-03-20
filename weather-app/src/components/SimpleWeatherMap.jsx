@@ -7,7 +7,7 @@ import Navbar from "./Navbar";
 import getTemperatureScaleUnit from "../helpers/getTemperatureScaleUnit";
 
 // Displays simple weather map, consistin of temperature
-function SimpleWeatherMap() {
+export default function SimpleWeatherMap() {
   
   // Extracting search parameters; needed for SimpleWeatherInf Component props
   const [searchParams] = useSearchParams();
@@ -60,5 +60,3 @@ function SimpleWeatherMap() {
     </>
   );
 }
-
-export default SimpleWeatherMap;

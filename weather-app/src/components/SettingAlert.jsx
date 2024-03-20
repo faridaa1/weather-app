@@ -1,7 +1,5 @@
-// Importing dependency
+// Performing necessary imports
 import React, {useState} from 'react';
-
-// Importing required component
 import AlertItem from './AlertItem';
 
 // Used to display a setting alert

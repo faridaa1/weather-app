@@ -4,7 +4,7 @@ import getPrecipitation from "../helpers/getPrecipitation";
 import StatusBar from "./StatusBar";
 
 // Displays precipitation information
-function PrecipitationInfo({ latitude, longitude, precipin, precipmm, onMap, locationName }) {
+export default function PrecipitationInfo({ latitude, longitude, precipin, precipmm, onMap, locationName }) {
 
   // Stores precipitation unit so status bar is compared against the correct unit
   let precipitationUnit = localStorage.getItem("precipitation");
@@ -42,4 +42,3 @@ function PrecipitationInfo({ latitude, longitude, precipin, precipmm, onMap, loc
   );
 }
 
-export default PrecipitationInfo;

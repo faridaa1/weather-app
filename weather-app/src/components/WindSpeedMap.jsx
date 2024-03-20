@@ -2,8 +2,6 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import getWindSpeedScaleUnit from "../helpers/getWindSpeedScaleUnit";
-
-// Importing necessary components
 import Map from "./Map";
 import WindInfo from "./WindInfo";
 import Navbar from "./Navbar";

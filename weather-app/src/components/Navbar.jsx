@@ -1,10 +1,11 @@
+// Performing necessary imports
 import { Link } from "react-router-dom"
 import Button from "./Button"
 import { useContext } from "react"
 import { ThemeContext } from "../App"
 
 //component for the navbar
-function Navbar() {
+export default function Navbar() {
 
   const { theme, setTheme } = useContext(ThemeContext)
 
@@ -40,5 +41,3 @@ function CustomLink ({to, children, ...props}) {
     </li>
   )
 }
-
-export default Navbar

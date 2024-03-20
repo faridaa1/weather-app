@@ -1,11 +1,9 @@
-// Importing helper functions
+// Performing necessary imports
 import getIconPath from '../helpers/getIconPath'
 import getTemperature from '../helpers/getTemperature';
 import getPrecipitation from '../helpers/getPrecipitation';
 import getHumidity from '../helpers/getHumidity';
 import getWindSpeed from '../helpers/getWindSpeed';
-
-// Importing required components
 import MoreWeatherModal from '../components/MoreWeatherModal'
 
 // Function for the format of an hourly weather item

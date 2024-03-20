@@ -1,5 +1,5 @@
 //A basic button component that takes in an icon and text as props and displays them in a div
-function Button({iconPath, text}){
+export default function Button({iconPath, text}){
   return (
     <div className="button">
       <img  className="button-icon" src={iconPath} alt=""/>
@@ -7,5 +7,3 @@ function Button({iconPath, text}){
     </div>
   )
 }
-
-export default Button

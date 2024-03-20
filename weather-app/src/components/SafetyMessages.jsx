@@ -16,5 +16,4 @@ export default function SafetyMessages({safetyMessages, handleClick}) {
       </div>
     </div>
   )
-
 }

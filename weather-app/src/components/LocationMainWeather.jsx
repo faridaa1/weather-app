@@ -3,7 +3,7 @@ import '../index.css'
 import { Link } from 'react-router-dom';
 
 //component to display the main weather of the location
-function LocationMainWeather({weatherData}) {
+export default function LocationMainWeather({weatherData}) {
   
   let date = new Date(weatherData?.location?.localtime)
   
@@ -38,5 +38,3 @@ function LocationMainWeather({weatherData}) {
     </>
   )
 }   
-
-export default LocationMainWeather

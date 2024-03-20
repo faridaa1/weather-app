@@ -1,8 +1,6 @@
-// Perfoming imports to use later in the code
+// Performing necessary imports
 import {  useState } from "react";
 import { useSearchParams } from "react-router-dom";
-
-// Importing necessary components
 import Map from "./Map";
 import PrecipitationInfo from "./PrecipitationInfo";
 import Navbar from "./Navbar";

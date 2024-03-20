@@ -3,7 +3,7 @@ import getHumidity from "../helpers/getHumidity";
 import StatusBar from "./StatusBar"
 import { Link } from "react-router-dom";
 
-function HumidityInfo({weatherData}) {
+export default function HumidityInfo({weatherData}) {
 //max status at 100%
   return (
     <>
@@ -26,5 +26,3 @@ function HumidityInfo({weatherData}) {
   )
 
 }
-
-export default HumidityInfo

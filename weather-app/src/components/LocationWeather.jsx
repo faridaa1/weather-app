@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import axios from 'axios'
 
-function LocationWeather({location}) {
+export default function LocationWeather({location}) {
   
   const [weatherData, setWeatherData] = useState(null)
   let temperatureUnit = localStorage.getItem("temperature");
@@ -45,7 +45,3 @@ function LocationWeather({location}) {
         </div>
     )
 }
-
-
-
-export default LocationWeather
