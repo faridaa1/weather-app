@@ -39,6 +39,7 @@ export default {
       },
       height: {
         '90': '22rem',
+        '110': '36rem',
       }
     },
     
