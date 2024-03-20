@@ -134,7 +134,7 @@ export default function Locations({currentWeatherURL}) {
     /* If after removing the location, there are no more location left, reinitialsie the 
        pinnedLocations array to [] */
     if (newPinnedLocations.length === 0) {
-    localStorage.setItem('pinnedLocations', "[]")
+      localStorage.setItem('pinnedLocations', "[]")
     } else {
       localStorage.setItem('pinnedLocations', newPinnedLocations)}
   }
