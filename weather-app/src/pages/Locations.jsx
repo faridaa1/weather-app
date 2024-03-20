@@ -177,11 +177,10 @@ export default function Locations({currentWeatherURL}) {
         <div className='suggestion-container'>
         {suggestions.length > 0 && (
             <ul className="suggestions-list">
-              {suggestions.map((suggestion, index) => (
+              {suggestions.map((suggestion) => (
                 <li key={nextLocationID} onClick={() => {
                   setLocation(suggestion.name);
                   setSuggestions([]);
-                  getWeather(); // Optionally fetch weather immediately
                   setNextLocationID(nextLocationID+1)
                 }}>
                   {suggestion.name}, {suggestion.country}
