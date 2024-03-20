@@ -1,3 +1,4 @@
+// Performing necessary imports
 import axios from "axios";
 import { Routes, Route } from "react-router-dom";
 import "./App.css";
@@ -12,44 +13,53 @@ import { createContext, useState, useEffect } from "react";
 import PrecepitationMap from "./components/PrecipitationMap";
 import HumidityMap from "./components/HumidityMap";
 
+// Creation of ThemeContext to prevent having to pass it down manually between components
 export const ThemeContext = createContext(null);
 
-function App() {
+export default function App() {
+  // Stores weather data from API
   const [weatherData, setWeatherData] = useState();
 
   // Set default location to London if there is not other location
   const location = sessionStorage.getItem("location") || "51.509865,-0.118092";
   const [latitude, longitude] = location.split(",");
 
+  // const baseURLKey = UNCZW366LC78U9FRJG55E2H6Q
+  const baseURLKey = "ZJRXVGPXBQK4DRZZSG5C4B2R6"
+
+
   // Set default coordinates to London if there is no location
-  const baseURL = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${latitude},${longitude}?unitGroup=uk&key=UNCZW366LC78U9FRJG55E2H6Q&contentType=json&elements=%2Baqieur`;
+  let baseURL = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${latitude},${longitude}?unitGroup=uk&key=${baseURLKey}&contentType=json&elements=%2Baqieur`
   const currentWeatherURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
   const forecastURL = "https://api.weatherapi.com/v1/forecast.json?key=5f021a62c670420fac0160738241902&aqi=no"
 
-    async function getWeather(location) {
+  // Retrieves weather information
+  async function getWeather() {
     try {
       const res = await axios.get(baseURL);
       setWeatherData(res.data);
-      console.log(res.data);
-      console.log("here", weatherData)
     } catch (error) {
-      setWeatherData(null)
-      console.error("oh no!",error);
+      console.error(error);
     }
   }
+
+  // Updates weatherData when location changes
   useEffect(() => {
     getWeather(location);
   }, [location]);
 
 
+  // Keeps track of system theme
   const [theme, setTheme] = useState("lightTheme");
 
+  // Controls toggling between system themes
   const toggleTheme = () => {
     setTheme((currentTheme) =>
       currentTheme === "lightTheme" ? "darkTheme" : "lightTheme"
     );
   };
 
+  // Restores saved theme on mount
   useEffect(() => {
     const storedTheme = localStorage.getItem("theme");
     if (storedTheme) {
@@ -57,8 +67,10 @@ function App() {
     }
   }, []);
 
+  // Linking path to pages
   return (
     <>
+      {/* Providing components with theme context so theme changes are applied to them */}
       <ThemeContext.Provider value={{ theme, toggleTheme }}>
         <div id={theme}>
           <Routes>
@@ -70,17 +82,12 @@ function App() {
             <Route path="/precipitationmap" element={<PrecepitationMap />} />
             <Route path="/moreWeather" element={<MoreWeather currentWeatherURL={currentWeatherURL} forecastURL={forecastURL}/>} />
             <Route path="/locations" element={<Locations currentWeatherURL={currentWeatherURL} forecastURL={forecastURL}/>} />
-            <Route
-              path="/forecast"
-              element={<Forecast weatherData={weatherData} getWeather = {getWeather}/>}
-            />
+            <Route path="/forecast" element={<Forecast weatherData={weatherData} getWeather = {getWeather}/>}/>
             <Route path="/settings" element={<Settings />} />
           </Routes>
         </div>
-
       </ThemeContext.Provider>
     </>
   );
 }
-
-export default App;
+ 
