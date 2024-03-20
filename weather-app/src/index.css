@@ -1762,6 +1762,9 @@ font-size: 1rem;
   .pinned-locations{
     @apply h-72
   }
+  .forecast-items{
+    @apply h-110
+  }
 }
 
 /* For screens with width less than 1110px */
@@ -1800,6 +1803,7 @@ font-size: 1rem;
   .info-box-location-name{
     @apply text-xl
   }
+
 }
 
 /* For screens with width less than 960px */
