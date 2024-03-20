@@ -1,12 +1,13 @@
+// Performing relevant imports
 import getIconPath from '../helpers/getIconPath'
+import getTemperature from '../helpers/getTemperature';
 import '../index.css'
 import { Link } from 'react-router-dom';
 
 //component to display the main weather of the location
 export default function LocationMainWeather({weatherData}) {
   
-  let temperatureUnit = localStorage.getItem("temperature");
-
+  // Defines the structure of the location main weather, how the data extracted from weatherData is used
   return (
     <>
       <div className='location-weather'>
@@ -21,17 +22,15 @@ export default function LocationMainWeather({weatherData}) {
         </Link>
           <div className='location-weather-info'>
 
-            {/* if the temperature unit is set to Celcius, display the temperature in Celcius, else display it in Fahrenheit */}
-            {temperatureUnit === "Celcius" ? (
-            <p className='location-weather-temp'>{weatherData?.current?.temp_c}°</p>
-            ) : (
-            <p className='location-weather-temp'>{weatherData?.current?.temp_f}°</p> )}
-
-            <p className='location-weather-text'>{weatherData?.current?.condition?.text}</p>
-
+            {/* Retrieving data */}
+            <p className='location-weather-temp'>
+              {getTemperature(weatherData?.current?.temp_c, weatherData?.current?.temp_f)}
+            </p>
+            <p className='location-weather-text'>
+              {weatherData?.current?.condition?.text}
+            </p>
           </div>
         </div>
-                          
       </div>
     </>
   )
