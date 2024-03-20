@@ -5,22 +5,14 @@ export default function StatusBar({value, maxValue}){
   let percentage = value/maxValue*100
   console.log(percentage)
 
-  //creares relevant styles for the status bar
-  const progressBarStyle = {
-    height: '60%',
-    width: '8px',
-  };
-
   //creates relevant styles for the filler
   const fillerStyle = {
-    width: '100%',
     height: `${100-percentage}%`,
-
   };
 
   //returns the structure of the status bar
   return (
-    <div className="progress-bar" style={progressBarStyle}>
+    <div className="progress-bar">
       <div className="progress-bar-filler" style={fillerStyle}></div>
     </div>
   );

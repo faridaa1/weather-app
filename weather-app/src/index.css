@@ -1871,8 +1871,19 @@ font-size: 1rem;
 }
 /**********************************/
 
-/***** Styles for  Component ******/ 
+/***** Styles for StatusBar Component ******/ 
 
+
+/* Creates relevant styles for the status bar */
+.progress-bar {
+  height: 60%;
+  width: 8px;
+}
+
+/* Creates relevant styles for the filler */
+.progress-bar-filler {
+  width: 100%;
+}
 /**********************************/
 
 /***** Styles for  Component ******/ 

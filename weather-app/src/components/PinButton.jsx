@@ -1,4 +1,4 @@
-// Component for the pin button
+// Component for the structure of the pin button
 export default function PinButton({iconPath, text}){
   return (
     <div className="pin-button">
