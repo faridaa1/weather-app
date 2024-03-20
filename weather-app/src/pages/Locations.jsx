@@ -1,3 +1,4 @@
+// Performing necessary imports
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 import LocationWeather from '../components/LocationWeather'
@@ -7,13 +8,20 @@ import { Link } from "react-router-dom"
 import Navbar from '../components/Navbar'
 // let nextLocationID = 0
 
-function Locations() {
+export default function Locations({currentWeatherURL}) {
+
+  // Initialising variables
   const [currentWeather, setCurrentWeather] = useState(0)
-  const [location, setLocation] = useState(sessionStorage.getItem('location') || 'London') //default location is 'London
+  const [location, setLocation] = useState(sessionStorage.getItem('location') || 'London') //default location is London
   const [pinnedLocations, setPinnedLocations] = useState([])
   const [suggestions, setSuggestions] = useState([]);
-  const baseURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
 
+  // Determine if location was found or not, so an appropriate message can be displayed to the user
+  const [locationFound, setLocationFound] = useState()
+
+  // const currentWeatherURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
+
+  // Comment ?
   function debounce(func, wait) {
     let timeout;
     return function executedFunction(...args) {
@@ -26,15 +34,17 @@ function Locations() {
     };
   };
   
+  // Comment ?
   async function getWeather() {
-    
     try {
-      const res = await axios.get(baseURL, {params: {q:location, days:2, alert:'no'}})
+      const res = await axios.get(currentWeatherURL, {params: {q:location, days:2, alert:'no'}})
       setCurrentWeather(res.data)
+      setLocationFound(true)
       console.log(res.data)
       console.log(`Accurate Location: ${res.data?.location?.name}`)
-    }catch(error) {
-      console.error(error)
+    } catch(error) {
+      console.error("-----",error)
+      setLocationFound(false)
       }
     }
 
@@ -133,6 +143,14 @@ function Locations() {
   return (
     <>
       <div className='location-page'>
+        {!locationFound && 
+        <div className='location-error-container'>
+          <div className='location-error'>
+            <p>Location not found</p>
+            <button className='location-close' onClick={() => setLocationFound(true)}>X</button>
+          </div>
+        </div>
+        }
         <div className='location-search'>
           <input className='location-searchbar' value={location} onChange={handleInputChange}/>
           <button type='submit' className='location-search-button' onClick={getWeather}>
@@ -169,8 +187,6 @@ function Locations() {
                     <LocationWeather  location={item.name} />
                   </Link>
               </li>
-            
-            
           ))}
         </ul>
         <Navbar/>
@@ -179,5 +195,3 @@ function Locations() {
     </>
   )
 }   
-
-export default Locations

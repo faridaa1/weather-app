@@ -5,8 +5,6 @@ import { Link } from 'react-router-dom';
 //component to display the main weather of the location
 export default function LocationMainWeather({weatherData}) {
   
-  let date = new Date(weatherData?.location?.localtime)
-  
   let temperatureUnit = localStorage.getItem("temperature");
 
   return (
