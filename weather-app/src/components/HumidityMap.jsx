@@ -1,3 +1,4 @@
+// Performing necessary imports
 import Navbar from "./Navbar";
 import React, { useState } from 'react';
 import L from 'leaflet';
@@ -56,10 +57,13 @@ export default function HumidityMap() {
                     mapRef.current.removeLayer(lastMarker);
                   }
 
-                  lastMarker = L.marker([lat, lng], { icon: customMarkerIcon })
+                  lastMarker = L.marker([lat, lng], { icon: customMarkerIcon})
                   .bindPopup(`Humidity: ${humidityValue}%`)
                   .addTo(mapRef.current)
                   .openPopup();
+
+                //   Adding classname to pin so its colour can be changed in dark mode
+                  lastMarker._icon.classList.add('pin');
 
               } else {
                   console.error("Humidity data is missing in the response");
@@ -75,7 +79,7 @@ export default function HumidityMap() {
 
     return (
     <>
-      <div id="humidity-map" style={{ height: '100vh', width: '100vw' }}></div>
+      <div id="humidity-map"></div>
       <div className="scale-container">
                 <div>Latest Humidity</div>
                 <div className="gradient-container">

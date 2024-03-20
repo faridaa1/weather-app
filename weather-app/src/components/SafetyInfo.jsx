@@ -115,8 +115,7 @@ export default function SafetyInfo({weatherData, AQIData}) {
         }
       }
     )
-  }
-
+  } 
 
   // If there are no messages, display this to the user
   if (allSafetyMessages.length === 0) {

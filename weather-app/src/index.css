@@ -830,6 +830,11 @@ body {
   @apply fixed flex top-0 left-0 w-full h-full bg-black bg-opacity-30 z-20 m-auto items-center justify-center
 }
 
+/* Setting dark theme background */
+#darkTheme .help-icon-message-container { 
+  @apply bg-white bg-opacity-30
+}
+
 /* Styling messages */
 .help-icon-messages {
   display: fixed;
@@ -893,19 +898,19 @@ body {
     max-height: 23rem;
     max-width: 25rem;
     padding-top: 3px;
-    font-size: 1.2rem;
+    font-size: 1rem;
   }
 
   /* Redefining properties */
   .help-messages {
     max-height: 23rem;
     max-width: 25rem;
-    font-size: 1.2rem;
   }
 
   /* Reducing font size */
   .help-header {
-    font-size: 1.7rem;
+    margin-top: 0.7rem;
+    font-size: 1.5rem;
   }
 
 }
@@ -1750,12 +1755,12 @@ font-size: 1rem;
   .safety-messages {
     max-height: 23rem;
     max-width: 25rem;
-    font-size: 1.2rem;
+    font-size: 1rem;
   }
 
   /* Reducing font size */
   .safety-header {
-    font-size: 1.7rem;
+    font-size: 1.5rem;
   }
 
 }
@@ -1776,8 +1781,18 @@ font-size: 1rem;
 
 /**********************************/
 
-/***** Styles for  Component ******/ 
+/***** Styles for HumidityMap Component ******/ 
 
+/* Setting map dimensions */
+#humidity-map {
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Setting dark theme pin colour */
+#darkTheme #humidity-map .pin {
+  filter: invert(95%) sepia(66%) saturate(2290%) hue-rotate(177deg) brightness(108%) contrast(104%);
+}
 /**********************************/
 
 /***** Styles for  Component ******/ 
