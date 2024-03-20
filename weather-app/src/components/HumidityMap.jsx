@@ -43,28 +43,34 @@ export default function HumidityMap() {
       
           if (typeof lat === 'undefined' || typeof lng === 'undefined') {
               console.error("Invalid click coordinates:", lat, lng);
-              return; // Exit the function if lat or lng are undefined
+              return; // Exit the function if latitude or longitude are undefined
           }
       
+          // API call made to retrieve humidity data
           try {
               const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lng}&appid=${apiKey}`;
               const response = await fetch(url);
               
+              // Error handling
               if (!response.ok) {
                   throw new Error(`API call failed with status: ${response.status}`);
               }
+
               const data = await response.json();
               const humidityValue = data.main.humidity;
+
+              // Updating humidity
               setHumidity(`${humidityValue}%`);
+
               // Verify the response structure
               if (data.main && typeof data.main.humidity !== 'undefined') {
-                  const humidity = data.main.humidity;
 
                   // If there is an existing marker, remove it from the map
                   if (lastMarker) {
                     mapRef.current.removeLayer(lastMarker);
                   }
 
+                  // Setting marker coordinates and adding it to the map
                   lastMarker = L.marker([lat, lng], { icon: customMarkerIcon})
                   .bindPopup(`Humidity: ${humidityValue}%`)
                   .addTo(mapRef.current)
@@ -79,18 +85,21 @@ export default function HumidityMap() {
           } catch (error) {
               console.error("Error fetching humidity data:", error);
           }
-      };
-      
+        };
 
+        // Each time the user clicks a new area on the map, the humidity information is fetched
         mapRef.current.on('click', handleMapClick);
     }, []);
 
     return (
     <>
+    {/* Defining structure of humidity map page */}
       <div id="humidity-map"></div>
         <div className="scale-container">
             <div>Latest Humidity</div>
             <div className="gradient-container">
+
+            {/* Show humidity or indictate to the user that they should click on the map to retrieve the humidity */}
             <div className="scale">{humidity || 'Click on the map to get humidity'}</div>
         </div>
       </div>
