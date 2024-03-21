@@ -41,20 +41,19 @@ export default function Locations({currentWeatherURL, forecastURL}) {
   };
   
 
-  let res = null
   // Retrieves weather data of location searched by user
   async function getWeather(searchedLocation = location) {
     try {
-      console.log("-----",searchedLocation,location)
-      setLocationFound(true)
-      res = await axios.get(currentWeatherURL, {params: {q: location, days: 2, alert: 'no'}})
+      const res = await axios.get(currentWeatherURL, {params: {q: searchedLocation, days: 2, alert: 'no'}})
       setCurrentWeather(res.data)
+      setLocationFound(true)
       console.log(res.data)
       console.log(`Accurate Location: ${res.data?.location?.name}`)
     } catch(error) {
-      console.log(res === null)
-      if (res === null) { 
+      console.error(error)
+      if (searchMade) { 
         setLocationFound(false)
+        setSearchMade(false) 
       }
     }
   }
@@ -81,7 +80,6 @@ export default function Locations({currentWeatherURL, forecastURL}) {
   // Initializes weather data and pinned locations on component mount
   useEffect(() => {
     getWeather()
-    console.log("on lod")
     getLocations()
   },[])
 
@@ -136,19 +134,6 @@ export default function Locations({currentWeatherURL, forecastURL}) {
   //removes the pinned location from the pinned locations array
   function removePinnedLocation(id){
     console.log("removing location")
-    let indexOfLocation = 0
-    let pinnedLocations = JSON.parse(localStorage.getItem('pinnedLocations'))
-    pinnedLocations.map(item => {
-      if (item.id === id) {
-        indexOfLocation+=1
-      }
-    })
-    for (let i = indexOfLocation; i < pinnedLocations.length; i++) {
-      pinnedLocations[i].id-=1
-      setPinnedLocations(pinnedLocations)
-    }
-    console.log(pinnedLocations)
-    // localStorage.setItem('pinnedLocations', JSON.stringify(pinnedLocations))
     let newPinnedLocations = pinnedLocations.filter((item)=>item.id !== id)
     setPinnedLocations(newPinnedLocations)
 
@@ -181,7 +166,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
       <div className='location-page'>
 
         {/* Displays error message if location has not been found */}
-        {locationFound === false && 
+        {searchMade && !locationFound && 
         <div className='location-error-container'>
           <div className='location-error'>
             <p>Location not found</p>
@@ -212,7 +197,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
               setSuggestions([]);
               getWeather(suggestion.name); 
             }}>
-            {suggestion.name}, {suggestion.country}
+              {suggestion.name}, {suggestion.country}
             </li>
           ))}
         </ul>
