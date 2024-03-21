@@ -25,6 +25,11 @@ export default function MainWeather({ weatherData }) {
     }
     sunsetTime = sunsetHours+":"+sunsetMinutes
 
+    function handleMainWeatherClick() {
+      // Link to simpleweathermap with the latitude, longitude and weather data as props
+      window.location.href = `/simpleweathermap?latitude=${weatherData?.location?.lat}&longitude=${weatherData?.location?.lon}&tempc=${weatherData?.current?.temp_c}&tempf=${weatherData?.current?.temp_f}&conditionText=${weatherData?.current?.condition?.text}&locationName=${weatherData?.location?.name}`
+    }
+
     // Defining main weather structure
     return (
       <>
@@ -41,47 +46,50 @@ export default function MainWeather({ weatherData }) {
             })}  ${date.toLocaleDateString("en-UK", { month: "long" })}`}</p> 
           </div>
           {/* Link to simpleweathermap with the latitude, longitude and weather data as props */}
-          <Link
+          {/* <Link
             to={`/simpleweathermap?latitude=${weatherData?.location?.lat}&longitude=${weatherData?.location?.lon}&tempc=${weatherData?.current?.temp_c}&tempf=${weatherData?.current?.temp_f}&conditionText=${weatherData?.current?.condition?.text}&locationName=${weatherData?.location?.name}`}
-          >
+          > */}
+          <div>
             <div className="main-weather-info-container">
             <img
                 className="main-weather-icon"
                 src={getIconPath(weatherData?.current?.condition?.text.toLowerCase().trim())}
                 alt=""
+                onClick={handleMainWeatherClick}
               />
               
               {/* Retrieving weather information */}
-              <div className="main-weather-info">
-                <p className="main-weather-temp">
-                  {getTemperature(weatherData?.current?.temp_c, weatherData?.current.temp_f)}
-                </p>
-              
-                <p className="main-weather-text">
-                  {weatherData?.current?.condition?.text}
-                </p>
-              
-                <p className="main-weather-feelslike"> Feels like {""} 
-                  {getTemperature(weatherData?.current?.feelslike_c, weatherData?.current.feelslike_f)}
-                </p>
-
-                <p className="sunrise-text">
-                  Sunrise:{" "}
-                  {weatherData?.forecast?.forecastday[0]?.astro?.sunrise.slice(
-                    0,
-                    5
-                  )}
-                </p>
-                <p className="sunset-text">
-                  Sunset:{" "}
-                  {sunsetTime}
-                </p>
-              </div>
+                <div className="main-weather-info"  onClick={handleMainWeatherClick}>
+                  <p className="main-weather-temp">
+                    {getTemperature(weatherData?.current?.temp_c, weatherData?.current.temp_f)}
+                  </p>
                 
-              {/* Display hourly weather conditions */}
-              <SimpleHourlyWeather weatherData={ weatherData }/>
-            </div>
-          </Link>
+                  <p className="main-weather-text">
+                    {weatherData?.current?.condition?.text}
+                  </p>
+                
+                  <p className="main-weather-feelslike"> Feels like {""} 
+                    {getTemperature(weatherData?.current?.feelslike_c, weatherData?.current.feelslike_f)}
+                  </p>
+
+                  <p className="sunrise-text">
+                    Sunrise:{" "}
+                    {weatherData?.forecast?.forecastday[0]?.astro?.sunrise.slice(
+                      0,
+                      5
+                    )}
+                  </p>
+                  <p className="sunset-text">
+                    Sunset:{" "}
+                    {sunsetTime}
+                  </p>
+                </div>
+                
+                {/* Display hourly weather conditions */}
+                <SimpleHourlyWeather weatherData={ weatherData }/>
+              </div>
+            {/* </Link> */}
+          </div>
         </div>
       </>
     ); 

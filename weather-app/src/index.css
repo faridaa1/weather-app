@@ -1747,6 +1747,11 @@ body {
   .main-weather-icon {
     @apply mx-5 h-40
   } 
+
+  .main-weather-icon:hover {
+    @apply cursor-pointer
+  }
+
   .main-weather-temp{
     @apply text-8xl
   }
@@ -1836,6 +1841,11 @@ body {
   .main-weather-info{
     @apply col-span-1 justify-self-end items-end
   }
+
+  .main-weather-info:hover{
+    @apply cursor-pointer
+  }
+
   .info-box-title{
     @apply text-base
   }
