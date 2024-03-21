@@ -1,8 +1,9 @@
-# React + Vite
+To run this code, follow these steps:
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+1. Type in `npm install` into your terminal. This will install all the dependencies that are used in this project.
 
-Currently, two official plugins are available:
+2. Type in `npm run dev` to launch the local development server.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+3. Either ctrl + click the localhost link or type in o + enter.
+
+Now you should have the web app open through the localhost link.
