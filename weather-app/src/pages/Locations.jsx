@@ -28,7 +28,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
 
   // const currentWeatherURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
 
-  // Comment ?
+  // Debounces a function, delaying its execution until after `wait` milliseconds have passed since the last call
   function debounce(func, wait) {
     let timeout;
     return function executedFunction(...args) {
@@ -42,9 +42,9 @@ export default function Locations({currentWeatherURL, forecastURL}) {
   };
   
   // Retrieves weather data of location searched by user
-  async function getWeather() {
+  async function getWeather(searchedLocation = location) {
     try {
-      const res = await axios.get(currentWeatherURL, {params: {q:location, days:2, alert:'no'}})
+      const res = await axios.get(currentWeatherURL, {params: {q: searchedLocation, days: 2, alert: 'no'}})
       setCurrentWeather(res.data)
       setLocationFound(true)
       console.log(res.data)
@@ -52,7 +52,6 @@ export default function Locations({currentWeatherURL, forecastURL}) {
     } catch(error) {
       console.error(error)
       if (searchMade) { 
-        console.log("MAdd")
         setLocationFound(false)
         setSearchMade(false) 
       }
@@ -75,11 +74,10 @@ export default function Locations({currentWeatherURL, forecastURL}) {
     }
   }
 
-  // What does the below mean?
   // Debounce the fetchSuggestions function
   const debouncedFetchSuggestions = debounce(fetchSuggestions, 300);
 
-  // Explain?
+  // Initializes weather data and pinned locations on component mount
   useEffect(() => {
     getWeather()
     getLocations()
@@ -154,14 +152,13 @@ export default function Locations({currentWeatherURL, forecastURL}) {
     }
   }, [pinnedLocations]);
 
-  // Explain?
+  // Updates location on user input, fetches suggestions with delay, and flags search initiation.
   function handleInputChange(e) {
     const input = e.target.value;
     setLocation(input);
     debouncedFetchSuggestions(input);
-    setSearchMade(true)
+    setSearchMade(true);
   }
-
 
   /* Each time the component parts nextLocationID starts from 0; to prevent key duplication the nextLocationID will be incremented until it is at least the 
      length of the array (which no element will have as its index) */
@@ -205,16 +202,17 @@ export default function Locations({currentWeatherURL, forecastURL}) {
         </div>
         <div className='suggestion-container'>
         {suggestions.length > 0 && (
-            <ul className="suggestions-list">
-              {suggestions.map((suggestion) => (
-                <li key={nextLocationIDValue} onClick={() => {
-                  setLocation(suggestion.name);
-                  setSuggestions([]);
-                }}>
-                  {suggestion.name}, {suggestion.country}
-                </li>
-              ))}
-            </ul>
+          <ul className="suggestions-list">
+          {suggestions.map((suggestion, index) => (
+            <li key={index} onClick={() => {
+              setLocation(suggestion.name);
+              setSuggestions([]);
+              getWeather(suggestion.name); 
+            }}>
+              {suggestion.name}, {suggestion.country}
+            </li>
+          ))}
+        </ul>
           )}
         </div>
         <LocationMainWeather weatherData={currentWeather} />

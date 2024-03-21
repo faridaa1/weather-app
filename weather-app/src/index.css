@@ -514,6 +514,7 @@ body {
 
 .closeButton:hover {
   color: #101935aa;
+  cursor: pointer;
 }
 
 .help-icon-close-button:hover {
