@@ -6,20 +6,7 @@ import SettingItem from '../components/SettingItem';
 import Navbar from '../components/Navbar';
 
 // Displays settings availble for configuration
-export default function Settings() {
-
-    // Function used to store the theme variable, as well as the function that manages it, from the App.jsx file, so that it can be changed in the settings
-    const { theme, toggleTheme } = useContext(ThemeContext)
-
-    // Function toggles theme each time the toggle button is selected
-    const handleThemeToggle = () => {
-        toggleTheme()
-
-        console.log("HER")
-        // Theme stored in local storage to maintain user's preference when reloading the page
-        localStorage.setItem('theme', theme === 'lightTheme' ? 'darkTheme' : 'lightTheme');
-    };
-
+export default function Settings({toggleTheme}) {
 
     // General structure of page
     return (
@@ -34,7 +21,7 @@ export default function Settings() {
                     <p>Theme</p>
 
                     {/* Button created for toggle, with additional div created to mimic toggleThumb */}
-                    <button className="toggle" onClick={handleThemeToggle}>
+                    <button className="toggle" onClick={toggleTheme}>
                         <div className='toggle-thumb'></div>
                     </button>
                 </div>

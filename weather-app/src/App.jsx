@@ -58,15 +58,6 @@ export default function App() {
     );
   };
 
-  // Restores saved theme on mount
-  useEffect(() => {
-    const storedTheme = localStorage.getItem("theme");
-    console.log(location)
-    if (storedTheme) {
-      toggleTheme(storedTheme);
-    }
-  }, []);
-
   // Linking path to pages
   return (
     <>
@@ -83,7 +74,7 @@ export default function App() {
             <Route path="/moreWeather" element={<MoreWeather currentWeatherURL={currentWeatherURL} forecastURL={forecastURL}/>} />
             <Route path="/locations" element={<Locations currentWeatherURL={currentWeatherURL} forecastURL={forecastURL}/>} />
             <Route path="/forecast" element={<Forecast weatherData={weatherData} getWeather = {getWeather}/>}/>
-            <Route path="/settings" element={<Settings />} />
+            <Route path="/settings" element={<Settings toggleTheme={toggleTheme}/>} />
           </Routes>
         </div>
       </ThemeContext.Provider>

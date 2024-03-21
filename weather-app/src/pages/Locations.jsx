@@ -41,19 +41,16 @@ export default function Locations({currentWeatherURL, forecastURL}) {
   };
   
 
+  // Keeping track of res to determine if data was fetched or not; a null res means no location was found
+  let res = null
   // Retrieves weather data of location searched by user
   async function getWeather(searchedLocation = location) {
     try {
-      const res = await axios.get(currentWeatherURL, {params: {q: searchedLocation, days: 2, alert: 'no'}})
+      res = await axios.get(currentWeatherURL, {params: {q: searchedLocation, days: 2, alert: 'no'}})
       setCurrentWeather(res.data)
-      setLocationFound(true)
-      console.log(res.data)
-      console.log(`Accurate Location: ${res.data?.location?.name}`)
-    } catch(error) {
-      console.error(error)
-      if (searchMade) { 
+    } catch (error) {
+      if (res === null) { 
         setLocationFound(false)
-        setSearchMade(false) 
       }
     }
   }
@@ -92,14 +89,11 @@ export default function Locations({currentWeatherURL, forecastURL}) {
     } else {
       const storedLocations = JSON.parse(localStorage.getItem('pinnedLocations'))
       setPinnedLocations(storedLocations)
-      console.log(pinnedLocations)
     }
   }
 
   // Handles location pinning
   function handlePinLocation() {
-    console.log(pinnedLocations)
-    console.log(`${currentWeather?.location?.name}, ${currentWeather?.location?.country}`)
     if (!(doesLocationExist(`${currentWeather?.location?.name}, ${currentWeather?.location?.country}`))){
       // Appends to the existing pinnedlocation array
       setPinnedLocations(pinnedLocations => [
@@ -117,7 +111,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
   // Checks if given location is already pinnned
   function doesLocationExist(loc) {
     for (let i = 0; i < pinnedLocations.length; i++) {
-      if (loc===pinnedLocations[i].name){
+      if (loc===pinnedLocations[i].name) {
         return true
       }
     }
@@ -156,17 +150,17 @@ export default function Locations({currentWeatherURL, forecastURL}) {
     const input = e.target.value;
     setLocation(input);
     debouncedFetchSuggestions(input);
-    setSearchMade(true);
   }
+
 
 
   // Defining location page structure
   return (
     <>
-      <div className='location-page'>
+      <div className ='location-page'>
 
         {/* Displays error message if location has not been found */}
-        {searchMade && !locationFound && 
+        { searchMade && locationFound === false &&
         <div className='location-error-container'>
           <div className='location-error'>
             <p>Location not found</p>
@@ -184,7 +178,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
           {/* Providing users with messages on functionalities available */}
           
           <input className='location-searchbar' value={location} onChange={handleInputChange}/>
-          <button type='submit' className='location-search-button' onClick={getWeather}>
+          <button type='submit' className='location-search-button' onClick={() => { getWeather(); setSearchMade(true)}}>
             <img  className="search-button-icon" src="../src/assets/buttonIcons/search-dark.svg" alt=""/>
           </button>
         </div>
@@ -195,7 +189,6 @@ export default function Locations({currentWeatherURL, forecastURL}) {
             <li key={index} onClick={() => {
               setLocation(suggestion.name);
               setSuggestions([]);
-              getWeather(suggestion.name); 
             }}>
               {suggestion.name}, {suggestion.country}
             </li>
