@@ -48,9 +48,8 @@ export default function App() {
     getWeather(location);
   }, [location]);
 
-
-  // Keeps track of system theme
-  const [theme, setTheme] = useState(localStorage.getItem("theme") || useState("lightTheme"))
+  // Sets default theme to light mode if it doesn't exist
+  const [theme, setTheme] = useState(localStorage.getItem("theme") || "lightTheme")
 
   // Controls toggling between system themes
   const toggleTheme = () => {
