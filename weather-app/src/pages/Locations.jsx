@@ -29,6 +29,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
   // const currentWeatherURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
 
   // Debounces a function, delaying its execution until after `wait` milliseconds have passed since the last call
+  //good for reducing the number of requests sent while a user is typing improving performance and reduces unnecessary load on the server
   function debounce(func, wait) {
     let timeout;
     return function executedFunction(...args) {
@@ -135,6 +136,19 @@ export default function Locations({currentWeatherURL, forecastURL}) {
   //removes the pinned location from the pinned locations array
   function removePinnedLocation(id){
     console.log("removing location")
+    let indexOfLocation = 0
+    let pinnedLocations = JSON.parse(localStorage.getItem('pinnedLocations'))
+    pinnedLocations.map(item => {
+      if (item.id === id) {
+        indexOfLocation+=1
+      }
+    })
+    for (let i = indexOfLocation; i < pinnedLocations.length; i++) {
+      pinnedLocations[i].id-=1
+      setPinnedLocations(pinnedLocations)
+    }
+    console.log(pinnedLocations)
+    // localStorage.setItem('pinnedLocations', JSON.stringify(pinnedLocations))
     let newPinnedLocations = pinnedLocations.filter((item)=>item.id !== id)
     setPinnedLocations(newPinnedLocations)
 
@@ -207,7 +221,6 @@ export default function Locations({currentWeatherURL, forecastURL}) {
             <li key={index} onClick={() => {
               setLocation(suggestion.name);
               setSuggestions([]);
-              getWeather(suggestion.name); 
             }}>
               {suggestion.name}, {suggestion.country}
             </li>

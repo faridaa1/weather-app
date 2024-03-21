@@ -9,6 +9,7 @@ import getPrecipitation from '../helpers/getPrecipitation'
 // Displays 14 day forecast
 export default function ForecastDetails({weatherData, getWeather, isMobileView}) {
 
+  console.log("----",weatherData, getWeather)
   // Stores current location and updates the call for the forecast data when its value changes, using useEffect
   let currentLocation = sessionStorage.getItem("location")
 
