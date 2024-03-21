@@ -20,10 +20,6 @@ export default function Locations({currentWeatherURL, forecastURL}) {
   // Determine if location was found or not, so an appropriate message can be displayed to the user
   const [locationFound, setLocationFound] = useState(null)
 
-  /* Stores whether search was made so location found is only altered when a search was made, as opposed to when the component
-     first mounts (no search was made here) */
-  const [searchMade, setSearchMade] = useState(false)
-
   // const currentWeatherURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
 
   // Debounces a function, delaying its execution until after `wait` milliseconds have passed since the last call
@@ -44,14 +40,13 @@ export default function Locations({currentWeatherURL, forecastURL}) {
   // Keeping track of res to determine if data was fetched or not; a null res means no location was found
   let res = null
   // Retrieves weather data of location searched by user
-  async function getWeather(searchedLocation = location) {
+  async function getWeather() {
     try {
-      res = await axios.get(currentWeatherURL, {params: {q: searchedLocation, days: 2, alert: 'no'}})
+      res = await axios.get(currentWeatherURL, {params: {q: location, days: 2, alert: 'no'}})
       setCurrentWeather(res.data)
+      return true
     } catch (error) {
-      if (res === null) { 
-        setLocationFound(false)
-      }
+      return false
     }
   }
 
@@ -120,14 +115,12 @@ export default function Locations({currentWeatherURL, forecastURL}) {
 
   //changes the location to the pinned location
   function changeLocation(location){
-    console.log("changing location")
     setLocation(location)
     sessionStorage.setItem('location', location)
   }
 
   //removes the pinned location from the pinned locations array
   function removePinnedLocation(id){
-    console.log("removing location")
     let newPinnedLocations = pinnedLocations.filter((item)=>item.id !== id)
     setPinnedLocations(newPinnedLocations)
 
@@ -152,7 +145,16 @@ export default function Locations({currentWeatherURL, forecastURL}) {
     debouncedFetchSuggestions(input);
   }
 
-
+  // Setting locationfound as the return of get weather; if false a location not found message will appear
+  const handleSearch = async () => {
+    let weather = await getWeather();
+    console.log(weather)
+    if (weather === false) {
+      setLocationFound(false)
+    } else {
+      setLocationFound(true)
+    }
+  }
 
   // Defining location page structure
   return (
@@ -160,7 +162,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
       <div className ='location-page'>
 
         {/* Displays error message if location has not been found */}
-        { searchMade && locationFound === false &&
+        { locationFound === false &&
         <div className='location-error-container'>
           <div className='location-error'>
             <p>Location not found</p>
@@ -178,7 +180,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
           {/* Providing users with messages on functionalities available */}
           
           <input className='location-searchbar' value={location} onChange={handleInputChange}/>
-          <button type='submit' className='location-search-button' onClick={() => { getWeather(); setSearchMade(true)}}>
+          <button type='submit' className='location-search-button' onClick={handleSearch}>
             <img  className="search-button-icon" src="../src/assets/buttonIcons/search-dark.svg" alt=""/>
           </button>
         </div>
