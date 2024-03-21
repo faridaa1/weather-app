@@ -145,7 +145,7 @@ export default function SafetyInfo({weatherData, AQIData}) {
   // Defines structure of safety information box
   return (
     <>
-      <div className="safety-info-box info-box" onMouseEnter={handleClick}>
+      <div className="safety-info-box info-box">
 
         {/* Only make button clickable if it has more than one message, as there
             are no other messages to click for */}
