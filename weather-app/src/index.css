@@ -1061,61 +1061,42 @@ body {
 
 /* Defining styles */
 .modal-background {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding-bottom: 20px;
-  padding-left: 20px;
-  padding-right: 20px;
+  @apply flex justify-center items-center fixed -translate-x-2/4 -translate-y-2/4 shadow-[0px_0px_60px_0px_rgba(0,0,0,0.20)] pb-5 px-5 rounded-[10px] left-2/4 top-2/4;
   background: linear-gradient(180deg, #bed9e9 0%, #95c8ed 100%);
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%,-50%);
-  box-shadow: 0px 0px 60px 0px rgba(0, 0, 0, 0.20);
-  border-radius: 10px;
 }
 
 /* Defining dark mode backgroung */
 #darkTheme .modal-background {
-  background: linear-gradient(180deg, #454b60 0%, #111A36 100%);
+  background: linear-gradient(180deg, #454b60 0%, #111a36 100%);
 }
 
 /* Styling header */
 .modal-header {
-  display: flex;
-  justify-content: space-between;
-  padding-top: 1rem;
+  @apply flex justify-between pt-4;
 }
 
 /* Adjusting dimensions */
 .modal-container {
-  height: 100%;
-  width: 100%;
+  @apply h-full w-full;
 }
 
 /* Styling container */
 .modal-body {
-  display: flex;
-  margin-top: 10px;
-  justify-content: center;
+  @apply flex justify-center mt-2.5;
 }
+
 
 /* Setting dimensions */
 .weather-image {
-  margin-right: 20px;
-  align-self: center;
-  width: 100px;
+  @apply self-center w-[100px] mr-5;
 }
 /**********************************/
 
-
-/***** Styles for Map Component ******/ 
+/***** Styles for Map Component ******/
 
 /* Defining dimensions */
 #map {
-  width: 100vw;
-  height: 100vh;
+  @apply w-screen h-screen;
 }
 /**********************************/
 
@@ -1124,75 +1105,57 @@ body {
 
 /* Defining container styling */
 .scale-container {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  z-index: 1000;
-  color: #101935;
-  white-space: nowrap;
-  background-color: #CCE2F0;
-  padding: 0.3rem;
-  padding-right: 0.6rem;
-  padding-left: 0.6rem;
-  border-radius: 1rem;
-  font-size: 0.9rem;
-  box-shadow: 0px 0px 5px;
+  @apply absolute flex items-center justify-center gap-4 z-[1000] text-[#101935] whitespace-nowrap bg-[#CCE2F0] text-[0.9rem] shadow-[0px_0px_5px] px-[0.6rem] p-[0.3rem] rounded-2xl right-4 top-4;
 }
 
 /* Setting dark mode background */
 #darkTheme .scale-container {
-  color: #CCE2F0;
-  background-color: #101935;
+  @apply text-[#CCE2F0] bg-[#101935];
 }
 
 /* Defining container styles */
 .gradient-container {
-  display: flex;
-  flex-direction: column;
+  @apply flex flex-col;
 }
 
 /* Defining gradient line styling */
 .gradient-line {
-  width: auto;
-  height:0.5rem;
+  @apply w-auto h-2;
 }
+
 
 /* Inverting key when it dark mode, to match inverted map */
 #darkTheme .gradient-line {
-  filter: invert(100%) hue-rotate(200deg) ;
+  @apply invert hue-rotate-[200deg];
 }
-
 .wind-speed-gradient {
-  background: 
-  linear-gradient(to left, rgb(158, 128, 177), 
-    rgba(116, 76, 172, 0.9), rgb(164, 123, 170), 
-    rgba(170, 128, 177, 0.84), rgba(176, 128, 177, 0.71),
-    rgba(170, 128, 177, 0.54), rgba(170, 128, 177, 0.44),
-    rgba(255, 255, 0, 0));
+  background: linear-gradient(
+    to left,
+    rgb(158, 128, 177),
+    rgba(116, 76, 172, 0.9),
+    rgb(164, 123, 170),
+    rgba(170, 128, 177, 0.84),
+    rgba(176, 128, 177, 0.71),
+    rgba(170, 128, 177, 0.54),
+    rgba(170, 128, 177, 0.44),
+    rgba(255, 255, 0, 0)
+  );
 }
 
 /* Defining scale styling */
 .scale {
-  display: flex;
-  gap: 1.25rem;
+  @apply flex gap-5;
 }
 
 /* Styling box */
 .map-info-box .info-box {
-  z-index: 1000;
-  position: absolute;
-  bottom: 8rem;
-  left: 1rem;
-  background: linear-gradient(180deg, #E4F4FF 0%, #A1C2DA 100%);
+  @apply z-[1000] absolute left-4 bottom-32;
+  background: linear-gradient(180deg, #e4f4ff 0%, #a1c2da 100%);
 }
 
 /* Setting dark theme box colour */
 #darkTheme .map-info-box .info-box {
-  background: linear-gradient(180deg, #0C1224 0%, #0C1227 100%);
+  background: linear-gradient(180deg, #0c1224 0%, #0c1227 100%);
 }
 
 /* Setting box border */
@@ -1208,15 +1171,15 @@ body {
 /* Mobile View */
 @media screen and (max-width: 768px) {
 
-  /* Defining container styling */
-  .scale-container {
-    position: absolute;
-    font-size: 0.74rem;
-  }
+/* Defining container styling */
+.scale-container {
+  @apply absolute text-[0.74rem];
+}
 
-  .gradient-line {
-    width: 100%;
-  }
+.gradient-line {
+  @apply w-full;
+}
+
 }
 /**********************************/
 
@@ -1266,9 +1229,7 @@ body {
 /***** Styles for PrecipitationMap Component ******/ 
 /* Styling gradient */
 .precipitation-gradient {
-  background-image: linear-gradient(to right,
-  rgba(110, 110, 205, 0),  rgba(80,80, 225, 0.7),
-  rgba(20, 20, 255, 0.9));
+  @apply bg-[linear-gradient(to_right,rgba(110,110,205,0),rgba(80,80,225,0.7),rgba(20,20,255,0.9))];
 }
 /**********************************/
 
@@ -1299,7 +1260,7 @@ body {
 
 /* Defining gap between scales */
 .simple-weather-scale {
-  gap: 2.45rem;
+  @apply gap-[2.45rem];
 }
 /**********************************/
 
@@ -1308,52 +1269,37 @@ body {
 
 /* Defining style of container */
 .simple-weather-info-box-weather {
-  display: flex; 
-  padding-left: 0.9rem;
-  flex-direction: column;
+  @apply flex flex-col pl-[0.9rem];
 }
 
 /* Styling container */
 .simple-weather-info-box-container {
-  display: flex;
-  padding-bottom: 2.5rem;
+  @apply flex pb-10;
 }
 
 /* Defining box style */
-.simple-weather-info-box { 
-  flex-direction: column;
-  padding-top: 2rem;
-  width: auto;
+.simple-weather-info-box {
+  @apply flex-col w-auto pt-8;
 }
 
 /* Styling image */
 .simple-weather-info-box img {
-  height: 2.5rem;
-  width: auto;
-  align-self: center;
+  @apply h-10 w-auto self-center;
 }
 
 /* Defining text style */
 .simple-weather-info-box-text {
-  font-size: 1.8rem;
-  font-weight: 500;
-  text-align: left;
-  align-self: flex-start;
-  padding-left: 0.9rem;
-  padding-bottom: 0;
+  @apply text-[1.8rem] font-medium text-left self-start pl-[0.9rem] pb-0;
 }
 
 /* Styling temperature */
 .simple-weather-info-box-value {
-  font-size: 1.8rem;
-  font-weight: 500;
+  @apply text-[1.8rem] font-medium;
 }
 
 /* Styling condition text */
 .simple-weather-info-box-condition {
-font-size: 1rem;
-  font-weight: 500;
-  white-space: nowrap;
+  @apply text-base font-medium whitespace-nowrap;
 }
 /**********************************/
 
@@ -1362,17 +1308,12 @@ font-size: 1rem;
 
 /* Defines styling of overall container */
 .forecast-container {
-  padding-left: 3rem;
-  padding-right: 3rem;
-  min-height: 100vh;
+  @apply min-h-screen px-12;
 }
 
 /* Defines header styling */
 .forecast-header {
-  font-size: 4rem;
-  font-weight: 500;
-  margin-bottom: 15px;
-  text-align: center;
+  @apply text-[4rem] font-medium text-center mb-[15px];
 }
 
 /* Mobile View */
@@ -1380,8 +1321,9 @@ font-size: 1rem;
 
   /* Reducing header size */
   .forecast-header {
-    font-size: 3rem;
+    @apply text-5xl;
   }
+  
 }
 
 /**********************************/
@@ -1390,49 +1332,31 @@ font-size: 1rem;
 /***** Styles for ForecastDetails Component ******/ 
 
 /* Defining container for forecast items */
+/* Added to enable vertical scrollbar */
 .forecast-items {
-  display: flex;
-  flex-direction: column;
-  row-gap: 25px;
-  overflow-y: auto; /* Added to enable vertical scrollbar */
-  max-height: 680px;
-  margin-left: 17rem;
-  margin-right: 17rem;
+  @apply flex flex-col gap-y-[25px] overflow-y-auto max-h-[680px] mx-[17rem];
+
+  
 }
 
 /* Defining styling of forecast item */
 .forecast-item {
-  display: flex;
-  flex-direction: row;
-  column-gap: 10px;
-  font-weight: 500;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  padding-left: 20px;
-  padding-right: 20px;
-  border-radius: 10px;
-  align-items: center;
-  white-space: nowrap;
+  @apply flex flex-row gap-x-2.5 font-medium items-center whitespace-nowrap px-5 py-2.5 rounded-[10px];
 }
 
 /* Setting background colour */
 .forecast-item-container {
-  background-color: rgb(240 249 255);
-  border-radius: 10px;
-  margin-right: 0.3rem;
+  @apply bg-sky-50 mr-[0.3rem] rounded-[10px];
 }
 
 /* Setting dark theme background colour */
 #darkTheme .forecast-item-container {
-  background-color: #101935;
+  @apply bg-[#101935];
 }
 
 /* Styling container */
 .help-messages {
-  display: flex;
-  flex-direction: column;
-  row-gap: 20px;
-  padding-top: 1rem;
+  @apply flex flex-col gap-y-5 pt-4;
 }
 
 /* Removing bullet point */
@@ -1442,74 +1366,57 @@ font-size: 1rem;
 
 /* Styling item */
 .key-item {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
+  @apply flex justify-center items-center gap-5;
 }
 
 /* Aligning */
 .forecast-container .help-icon {
-  position: absolute;
-  top: 0.5rem;
-  right: 1rem;
+  @apply absolute right-4 top-2;
 }
+
 /* Mobile View */
 @media screen and (max-width: 768px) {
-  /* Defining container for forecast items */
-  .forecast-items {
-    display: flex;
-    row-gap: 8px;
-    margin-left: 0rem;
-    margin-right: 0rem;
-  }
+/* Defining container for forecast items */
+.forecast-items {
+  @apply flex gap-y-2 mx-0;
+}
 
-  /* Defining styling of forecast item */
-  .forecast-item {
-    column-gap: 0;
-    padding-right: 15px;
-  }
+/* Defining styling of forecast item */
+.forecast-item {
+  @apply gap-x-0 pr-[15px];
+}
 
-  /* Styling modal */
-  .forecast-modal {
-    display: flex;
-    font-size: 0.9rem;
-    margin: 0;
-    align-items: center;
-    justify-content: center;
-    padding-right: 1rem;
-    padding-bottom: 0.5rem;
-  }
+/* Styling modal */
+.forecast-modal {
+  @apply flex text-[0.9rem] items-center justify-center m-0 pr-4 pb-2;
+}
 
-  /* Aligning text */
-  .forecast-weekday {
-    text-align: left;
-  }
-
-  .forecast-temp, .main-forecast-temp {
-  text-align: right;
-  }
+/* Aligning text */
+.forecast-weekday {
+  @apply text-left;
+}
+.forecast-temp,
+.main-forecast-temp {
+  @apply text-right;
+}
 }
 
 /* Responsive Design View */
 @media screen and (max-width: 1595px) {
   /* Defining container for forecast items */
   .forecast-items {
-    display: flex;
-    row-gap: 8px;
-    margin-left: 2rem;
-    margin-right: 2rem;
+    @apply flex gap-y-2 mx-8;
   }
-
+  
   /* Defining styling of forecast item */
   .forecast-item {
-    column-gap: 0;
-    padding-right: 15px;
+    @apply gap-x-0 pr-[15px];
   }
-
+  
   /* Aligning text */
-  .forecast-temp, .main-forecast-temp {
-  text-align: right;
+  .forecast-temp,
+  .main-forecast-temp {
+    @apply text-right;
   }
 }
 /**********************************/
@@ -1518,26 +1425,24 @@ font-size: 1rem;
 /***** Styles for ForecastDetailItem Component ******/ 
 /* Moving weekday text to left */
 .forecast-weekday {
-  margin-right: auto;
-  font-size: 24px;
+  @apply text-2xl mr-auto;
 }
 
 /* Setting font size */
 .forecast-numerical-date {
-  font-size: 18px;
+  @apply text-lg;
 }
 
 /* Setting icon dimensions */
 .forecast-icon {
-  height: 80px;
-  width: 80px;
-  margin-left: 40px;
+  @apply h-20 w-20 ml-10;
 }
 
 /* Setting dark theme background colour */
 #darkTheme .forecast-item {
-  background-color: #111A36;
+  @apply bg-[#111A36];
 }
+
 
 /* Setting image dimensions */
 .forecast-wind-speed img, .forecast-precipitation img, .forecast-humidity img, .forecast-sun img {
@@ -1846,23 +1751,6 @@ font-size: 1rem;
 .progress-bar-filler {
   width: 100%;
 }
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
-
-/***** Styles for  Component ******/ 
-
-/**********************************/
 
 /**************media queries for responsiveness*******************/
 
