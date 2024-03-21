@@ -136,6 +136,19 @@ export default function Locations({currentWeatherURL, forecastURL}) {
   //removes the pinned location from the pinned locations array
   function removePinnedLocation(id){
     console.log("removing location")
+    let indexOfLocation = 0
+    let pinnedLocations = JSON.parse(localStorage.getItem('pinnedLocations'))
+    pinnedLocations.map(item => {
+      if (item.id === id) {
+        indexOfLocation+=1
+      }
+    })
+    for (let i = indexOfLocation; i < pinnedLocations.length; i++) {
+      pinnedLocations[i].id-=1
+      setPinnedLocations(pinnedLocations)
+    }
+    console.log(pinnedLocations)
+    // localStorage.setItem('pinnedLocations', JSON.stringify(pinnedLocations))
     let newPinnedLocations = pinnedLocations.filter((item)=>item.id !== id)
     setPinnedLocations(newPinnedLocations)
 
@@ -208,7 +221,6 @@ export default function Locations({currentWeatherURL, forecastURL}) {
             <li key={index} onClick={() => {
               setLocation(suggestion.name);
               setSuggestions([]);
-              getWeather(suggestion.name); 
             }}>
               {suggestion.name}, {suggestion.country}
             </li>

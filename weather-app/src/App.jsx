@@ -50,7 +50,7 @@ export default function App() {
 
 
   // Keeps track of system theme
-  const [theme, setTheme] = useState("lightTheme");
+  const [theme, setTheme] = useState(localStorage.getItem("theme") || useState("lightTheme"))
 
   // Controls toggling between system themes
   const toggleTheme = () => {
@@ -62,6 +62,7 @@ export default function App() {
   // Restores saved theme on mount
   useEffect(() => {
     const storedTheme = localStorage.getItem("theme");
+    console.log(location)
     if (storedTheme) {
       toggleTheme(storedTheme);
     }
