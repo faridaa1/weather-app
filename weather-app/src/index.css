@@ -613,19 +613,19 @@ body {
 
 /* Styling toggle container */
 .toggle {
-
-  background: rgba(59, 117, 151, 0.5);
-  border-radius: 6.25rem;
-  width: 4.563rem;
-  height: 2.5rem;
-  transition: background-color 0.1s ease; /* Adding transition when background colour changes */
-  cursor: pointer; /* Lets user know toggle is clickable s*/
-  position: relative;
+   /* Adding transition when background colour changes */ /* Lets user know toggle is clickable s*/
+  @apply w-[4.563rem] h-10 transition-[background-color] duration-[0.1s] ease-[ease] cursor-pointer relative rounded-[6.25rem];
+  background: rgba(
+    59,
+    117,
+    151,
+    0.5
+  );
 }
 
 /* Setting dark theme colour */
 #darkTheme .toggle {
-  background-color: #111A36;
+  @apply bg-[#111A36] hover:bg-[#1b2a56aa];
 }
 
 /* Indicates to user that button is hovered over */
@@ -633,25 +633,9 @@ body {
   background: rgba(59, 117, 151, 0.698);
 }
 
-/* Setting dark theme hover colour */
-#darkTheme .toggle:hover {
-  background-color: #1b2a56aa;
-}
-
 /* Styling toggle thumb */
 .toggle-thumb {
-  background-color: white;
-  height: 1.75rem;
-  width: 1.75rem;
-  border-radius: 6.25rem;
-  margin-left: 0.25rem;
-  transition: left 0.15s ease; /* Adding smooth transition when toggled */
-
-  /* Placing toggle-thumb within toggle */
-  position: absolute;
-  left: 3px;
-  top: 50%;
-  transform: translate(0, -50%);
+  @apply bg-[white] h-7 w-7 transition-[left] duration-[0.15s] ease-[ease] absolute translate-x-0 -translate-y-2/4 ml-1 rounded-[6.25rem] left-[3px] top-2/4; /* Adding smooth transition when toggled */ /* Placing toggle-thumb within toggle */
 }
 
 /* Setting dark theme thumb colour */
@@ -669,32 +653,27 @@ body {
 
   /* Reducing size */
   .settings-header {
-    font-size: 3rem;
-    margin-bottom: 2rem;
+    @apply text-5xl mb-8;
   }
 
   /* Reducing size */
   .settings-container {
-    font-size: 1.2rem;
-    width: 100%;
-    gap: 1.2rem;
+    @apply text-[1.2rem] w-full gap-[1.2rem];
   }
 
   /* Reducing size */
   .toggle {
-    width: 4rem;
-    height: 2rem;
+    @apply w-16 h-8;
   }
 
   /* Reducing size */
   .toggle-thumb {
-    height: 1.5rem;
-    width: 1.5rem;
+    @apply h-6 w-6;
   }
 
   /* Reconfiguring left calculation */
   #darkTheme .theme-toggle .toggle-thumb {
-  left: calc(4rem - 2.1rem);
+    @apply left-[calc(4rem_-_2.1rem)];
   }
 }
 
@@ -704,43 +683,38 @@ body {
 
 /* Styling setting-item div */
 .setting-item {
-  font-weight: 450;
-  display: flex;
-  justify-content: space-between;
-  margin-right: 1rem;
+  @apply font-[450] flex justify-between mr-4;
 }
 
 /* Styling select tags to ensure consistency */
 .setting-item select {
-  border-radius: 0.625rem;
-  padding-left: 0.313rem;
-  width: 8.75rem;
-  text-align: center;
+  @apply w-[8.75rem] text-center pl-[0.313rem] rounded-[0.625rem];
 }
 
 /* Setting dark theme select,and input background colours */
-#darkTheme .setting-item select, #darkTheme .setting-item input {
-  background-color: #111A36;
+#darkTheme .setting-item select,
+#darkTheme .setting-item input {
+  @apply bg-[#111A36];
 }
 
-
 /* Indicates to user that button is hovered over */
-.setting-item select:hover, .setting-item input:hover {
+.setting-item select:hover,
+.setting-item input:hover {
   background: rgba(244, 249, 252, 0.698);
 }
 
 /* Setting dark theme hover colour */
-#darkTheme .setting-item select:hover, #darkTheme .setting-item input:hover {
-  background-color: #1b2a56aa;
+#darkTheme .setting-item select:hover,
+#darkTheme .setting-item input:hover {
+  @apply bg-[#1b2a56aa];
 }
 
 
 /* Mobile View */
 @media screen and (max-width: 768px) {
 
-  /* Reducing width */
   .setting-item select {
-    width: 7.5rem;
+    @apply w-[7.5rem];
   }
 
 }
@@ -760,8 +734,8 @@ body {
 
   /* Reconfiguring left calculation */
   .alert-active .toggle-thumb {
-    left: calc(4rem - 2.1rem);
-    }
+    @apply left-[calc(4rem_-_2.1rem)];
+  }
 
 }
 /**********************************/
@@ -771,48 +745,42 @@ body {
 
 /* General styling of container */
 .alert-container {
-  display: flex;
-  flex-direction: column;
+  @apply flex flex-col;
   align-items: end;
   justify-content: end;
 }
 
 /* Styling error message */
 .alert-container p {
-  color: red;
-  font-size: 1rem;
-  margin-top: 0.1rem;
+  @apply text-[red] text-base mt-[0.1rem];
 }
 
 /* Styling input box */
 .alert-input {
-  width: 8.75rem;
-  border-radius: 0.625rem;
-  padding-left: 0.313rem;
-  text-align: center;
+  @apply w-[8.75rem] text-center pl-[0.313rem] rounded-[0.625rem];
 }
 
 /* Adding red colour to elements within this class */
 .red-text {
-  color: red;
+  @apply text-[red];
 }
 
 /* Adding orange colour to elements within this class */
 .orange-text {
-  color: orange;
+  @apply text-[orange];
 }
+
 
 /* Mobile View */
 @media screen and (max-width: 768px) {
   /* Styling error message */
   .alert-container p {
-    font-size: rem;
+    @apply text-[rem];
   }
-
+  
   /* Styling input box */
   .alert-input {
-  width: 7.5rem;
-  text-align: center;
+    @apply w-[7.5rem] text-center;
   }
 }
 /**********************************/
@@ -821,53 +789,46 @@ body {
 /***** Styles for HelpIcon Component ******/ 
 
 /* Setting help icon dimensions */
-.help-icon img { 
-  @apply h-8 mt-4 w-auto
+.help-icon img {
+  @apply h-8 mt-4 w-auto;
 }
 
 /* Setting icon colour in dark mode */
 #darkTheme .help-icon img {
-  color: #CCE2F0;
-  filter: brightness(0) saturate(100%) invert(93%) sepia(2%) saturate(4032%) hue-rotate(181deg) brightness(102%) contrast(92%);
+  @apply text-[#CCE2F0] brightness-0 saturate-[100%] invert-[93%] sepia-[2%] hue-rotate-[181deg]  contrast-[92%];
 }
 
 /* Defining styling of message container*/
 .help-icon-message-container {
-  @apply fixed flex top-0 left-0 w-full h-full bg-black bg-opacity-30 z-20 m-auto items-center justify-center
+  @apply fixed flex top-0 left-0 w-full h-full bg-black bg-opacity-30 z-20 m-auto items-center justify-center;
 }
 
 /* Setting dark theme background */
-#darkTheme .help-icon-message-container { 
-  @apply bg-white bg-opacity-30
+#darkTheme .help-icon-message-container {
+  @apply bg-white bg-opacity-30;
 }
+
 
 /* Styling messages */
 .help-icon-messages {
+  @apply flex-col text-[1.4rem] justify-center bg-[#A1C2DA] max-w-screen-sm p-5 rounded-3xl border-4 border-solid border-[#111A36];
   display: fixed;
-  flex-direction: column;
-  font-size: 1.4rem;
-  justify-content: center;
-  background-color: #A1C2DA;
-  border: 0.25rem solid #111A36; 
-  border-radius: 1.5rem; 
-  padding: 1.25rem; 
-  max-width: 40rem;
 }
 
 /* Setting dark theme background */
 #darkTheme .help-icon-messages {
-  background: #111A36;
-  border-color: #CCE2F0;
+  @apply border-[#CCE2F0];
+  background: #111a36;
 }
 
 /* Setting button hover colour */
 .help-icon-close-button:hover {
-  color: #101935aa;
+  @apply text-[#101935aa];
 }
 
 /* Setting button hover colour */
 #darkTheme .help-icon-close-button:hover {
-  color: #8e9ea7;
+  @apply text-[#8e9ea7];
 }
 
 /* Allows user to see button is clickable */
@@ -877,49 +838,35 @@ body {
 
 /* Styling header */
 .help-header {
-  text-align: center;
-  font-size: 2rem;
-  font-weight: 500;
-  margin-bottom: 1rem;
-  display: flex;
-  justify-self: flex-start;
+  @apply text-center text-[2rem] font-medium flex justify-self-start mb-4;
 }
 
 /* Centering heading */
 .help-heading {
-  margin: auto;
+  @apply m-auto;
 }
 
 /* Mobile View */
 @media screen and (max-width: 768px) {
-  
   /* Reducing image size */
   .help-icon img {
-    height: 1.5rem;
+    @apply h-6;
   }
-
-  /* Styling messages */
+   /* Styling messages */
   .help-icon-messages {
-    overflow-y: auto;
-    max-height: 23rem;
-    max-width: 25rem;
-    padding-top: 3px;
-    font-size: 1rem;
+    @apply overflow-y-auto max-h-[23rem] max-w-[25rem] text-base pt-[3px];
   }
-
-  /* Redefining properties */
+   /* Redefining properties */
   .help-messages {
-    max-height: 23rem;
-    max-width: 25rem;
+    @apply max-h-[23rem] max-w-[25rem];
   }
-
-  /* Reducing font size */
+   /* Reducing font size */
   .help-header {
-    margin-top: 0.7rem;
-    font-size: 1.5rem;
+    @apply text-2xl mt-[0.7rem];
   }
-
 }
+
+
 /**********************************/
 
 
@@ -994,7 +941,7 @@ body {
 
   /* Removing padding */
   .more-weather-details {
-    padding: 0;
+    @apply p-0;
   }
 }
 /**********************************/
@@ -1004,49 +951,20 @@ body {
 
 /* Styling image */
 .loadingIcon {
-  height: 4rem;
-  width: auto;
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: 1rem;
-  margin-bottom: 1rem;
+  @apply h-16 w-auto mx-auto my-4;
 }
 /**********************************/
 
-
-/***** Styles for HourlyWeather Component ******/ 
+/***** Styles for HourlyWeather Component ******/
 
 /* Defining container style */
 .more-hourly-weather-container {
-  display: grid;
-  grid-template-columns: repeat(8,1fr);
-  grid-template-rows: repeat(3,1fr);
-  row-gap: 20px;
-  overflow-x: auto;
-  white-space: nowrap;
-  padding-left: 30px;
-  padding-right: 30px;
-  margin-left: 9rem;
-  margin-right: 9rem;
-  padding-top: 10px;
-  padding-bottom: 15px;
-  justify-self: center;
-  align-self: center;
+  @apply grid grid-cols-[repeat(8,1fr)] grid-rows-[repeat(3,1fr)] gap-y-5 overflow-x-auto whitespace-nowrap justify-self-center self-center mx-36 pt-2.5 pb-[15px] px-[30px];
 }
 
 /* Defining stlye of each hourly weather box */
 .more-hourly-weather-item {
-  padding: 4%;
-  border-radius: 10px;
-  background-color: rgb(240 249 255);
-  font-weight: 500;
-  margin-right: 70px;
-  font-size:x-large;
-  width: 360px;
-  height: 148px;
-  display: flex;
-  white-space: normal; /* Allow element to take up more space if needed */
-  flex-direction: column;
+  @apply bg-sky-50 font-medium text-[x-large] w-[360px] h-[148px] flex whitespace-normal flex-col mr-[70px] p-[4%] rounded-[10px]; /* Allow element to take up more space if needed */
 }
 
 /* Setting dark theme background colour */
@@ -1057,30 +975,16 @@ body {
 /* Mobile View */
 @media screen and (max-width: 768px) {
 
-  /* Defining container style */
-  .more-hourly-weather-container {
-    grid-template-columns: repeat(1,1fr);
-    grid-template-rows: repeat(24,1fr);
-    padding-left: 30px;
-    padding-right: 30px;
-    margin-left: 2rem;
-    margin-right: 2rem;
-    padding-bottom: 15px;
-    padding-top: 2rem;
-    max-height: 40rem;
-  }
+/* Defining container style */
+.more-hourly-weather-container {
+  @apply grid-cols-[repeat(1,1fr)] grid-rows-[repeat(24,1fr)] max-h-[40rem] mx-8 pt-8 pb-[15px] px-[30px];
+}
 
-  /* Defining stlye of each hourly weather box */
-  .more-hourly-weather-item {
-    font-size: 0.8rem;
-    width: 100%;
-    height: 105px;
-    height: auto;
-    padding-top: 0.7rem;
-    display: flex;
-    white-space: normal; /* Allow element to take up more space if needed */
-    flex-direction: column;
-  }
+/* Defining stlye of each hourly weather box */
+.more-hourly-weather-item {
+  @apply text-[0.8rem] w-full  h-auto flex whitespace-normal flex-col pt-[0.7rem]; /* Allow element to take up more space if needed */
+}
+
 }
 /**********************************/
 
@@ -1089,41 +993,33 @@ body {
 
 /* Setting font weight */
 .more-hourly-weather-text {
-  font-weight: 400;
+  @apply font-normal;
 }
 
 /* Aligning text */
 .more-hourly-weather-time {
-  text-align: left;
+  @apply text-left;
 }
 
 /* Aligning text */
 .more-hourly-weather-condition {
-  margin-right: 10px;
-  display: flex;
-  flex-direction: row;
+  @apply flex flex-row mr-2.5;
 }
 
 /* Styling image */
 .more-hourly-weather-condition img {
-  height:50px;
-  width: 50px;
-  margin: auto;
+  @apply h-[50px] w-[50px] m-auto;
 }
 
 /* Setting to flex so image and text are side by side */
 .more-hourly-weather-body {
-  display: flex;
-  text-transform: capitalize;
-  flex-direction: row;
+  @apply flex capitalize flex-row;
 }
 
 /* Styling description */
 .more-hourly-weather-description {
-  text-align: left;
-  margin-left: 10px;
+  @apply text-left ml-2.5;
 }
-
 /* Mobile View */
 @media screen and (max-width: 768px) {
 
@@ -1978,9 +1874,7 @@ font-size: 1rem;
   .pinned-locations{
     @apply h-72
   }
-  .forecast-items{
-    @apply h-110
-  }
+
 }
 
 /* For screens with width less than 1110px */
