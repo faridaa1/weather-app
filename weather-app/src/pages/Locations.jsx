@@ -29,6 +29,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
   // const currentWeatherURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
 
   // Debounces a function, delaying its execution until after `wait` milliseconds have passed since the last call
+  //good for reducing the number of requests sent while a user is typing improving performance and reduces unnecessary load on the server
   function debounce(func, wait) {
     let timeout;
     return function executedFunction(...args) {
