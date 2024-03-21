@@ -16,8 +16,6 @@ export default function Locations({currentWeatherURL, forecastURL}) {
   const [pinnedLocations, setPinnedLocations] = useState([])
   const [suggestions, setSuggestions] = useState([]);
 
-  // Used to keep track of the index used for the pinned location in local storage
-  const [nextLocationID, setNextLocationID] = useState(0)
 
   // Determine if location was found or not, so an appropriate message can be displayed to the user
   const [locationFound, setLocationFound] = useState(null)
@@ -42,6 +40,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
     };
   };
   
+
   // Retrieves weather data of location searched by user
   async function getWeather(searchedLocation = location) {
     try {
@@ -106,11 +105,10 @@ export default function Locations({currentWeatherURL, forecastURL}) {
       setPinnedLocations(pinnedLocations => [
         ...pinnedLocations, 
         {
-          id: nextLocationID,
+          id: `${currentWeather?.location?.name}, ${currentWeather?.location?.country}`,
           name: `${currentWeather?.location?.name}, ${currentWeather?.location?.country}`,
         }
       ])
-      setNextLocationID(nextLocationID+1)
     } else{
       console.log("location already exists")
     }
@@ -136,19 +134,6 @@ export default function Locations({currentWeatherURL, forecastURL}) {
   //removes the pinned location from the pinned locations array
   function removePinnedLocation(id){
     console.log("removing location")
-    let indexOfLocation = 0
-    let pinnedLocations = JSON.parse(localStorage.getItem('pinnedLocations'))
-    pinnedLocations.map(item => {
-      if (item.id === id) {
-        indexOfLocation+=1
-      }
-    })
-    for (let i = indexOfLocation; i < pinnedLocations.length; i++) {
-      pinnedLocations[i].id-=1
-      setPinnedLocations(pinnedLocations)
-    }
-    console.log(pinnedLocations)
-    // localStorage.setItem('pinnedLocations', JSON.stringify(pinnedLocations))
     let newPinnedLocations = pinnedLocations.filter((item)=>item.id !== id)
     setPinnedLocations(newPinnedLocations)
 
@@ -174,17 +159,6 @@ export default function Locations({currentWeatherURL, forecastURL}) {
     setSearchMade(true);
   }
 
-  /* Each time the component parts nextLocationID starts from 0; to prevent key duplication the nextLocationID will be incremented until it is at least the 
-     length of the array (which no element will have as its index) */
-  function handleNextLocationID() {
-    // JSON.parse() performed to convert data from string to array
-    if (nextLocationID < JSON.parse(localStorage.getItem('pinnedLocations')).length) {
-      return JSON.parse(localStorage.getItem('pinnedLocations')).length
-    }
-  }
-
-  // Call handleNextLocationID once outside the map function
-  const nextLocationIDValue = handleNextLocationID();
 
   // Defining location page structure
   return (
@@ -221,6 +195,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
             <li key={index} onClick={() => {
               setLocation(suggestion.name);
               setSuggestions([]);
+              getWeather(suggestion.name); 
             }}>
               {suggestion.name}, {suggestion.country}
             </li>
