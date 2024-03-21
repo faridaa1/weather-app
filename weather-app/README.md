@@ -6,4 +6,4 @@ To run this code, follow these steps:
 
 3. Either ctrl + click the localhost link or type in o + enter.
 
-Now you should have the web app open through the local host link.
+Now you should have the web app open through the localhost link.
