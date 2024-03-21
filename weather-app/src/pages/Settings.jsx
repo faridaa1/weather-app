@@ -10,7 +10,6 @@ export default function Settings() {
 
     // Function used to store the theme variable, as well as the function that manages it, from the App.jsx file, so that it can be changed in the settings
     const { theme, toggleTheme } = useContext(ThemeContext)
-    console.log("THEME IS",theme)
 
     // Function toggles theme each time the toggle button is selected
     const handleThemeToggle = () => {

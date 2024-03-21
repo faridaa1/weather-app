@@ -39,7 +39,7 @@ export default function App() {
       const res = await axios.get(baseURL);
       setWeatherData(res.data);
     } catch (error) {
-      console.error(error);
+      console.error("i am here 123", error);
     }
   }
 

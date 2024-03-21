@@ -812,8 +812,11 @@ body {
 
 /* Styling messages */
 .help-icon-messages {
-  @apply flex-col text-[1.4rem] justify-center bg-[#A1C2DA] max-w-screen-sm p-5 rounded-3xl border-4 border-solid border-[#111A36];
-  display: fixed;
+  @apply fixed flex-col text-[1.4rem] justify-center bg-[#A1C2DA] max-w-screen-sm p-5 rounded-3xl border-4 border-solid border-[#111A36];
+}
+
+.help-icon-container {
+  z-index: 10000;
 }
 
 /* Setting dark theme background */
@@ -1681,7 +1684,7 @@ body {
 
 /* Ensuring nothing else can be clicked */
 .location-error-container {
-  z-index: 1001;
+  z-index: 80001;
 }
 /* Setting dark theme background */
 #darkTheme .location-error-container { 
