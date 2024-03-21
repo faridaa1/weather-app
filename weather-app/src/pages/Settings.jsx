@@ -1,6 +1,5 @@
 // Performing necessary imports
-import React, {useContext} from 'react';
-import { ThemeContext } from '../App';
+import React from 'react';
 import SettingAlert from '../components/SettingAlert';
 import SettingItem from '../components/SettingItem';
 import Navbar from '../components/Navbar';

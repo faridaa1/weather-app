@@ -15,13 +15,14 @@ export default function HelpIcon({messages}) {
     // Conveting each message to an li element so it can be displayed on separate lines
     let messagesDisplayed = []
 
+
     // No need to be stored as list item if there is only one element to print
     if (messages.length == 1) {
-        messagesDisplayed.push(messages)
+        messagesDisplayed.push(<span key={0}> {messages} </span>)
     } else {
         messagesDisplayed = messages.map((message, index) => (
             <li key={index}>{message}</li>
-        ))
+    ))
     }
 
     // Displays help information
