@@ -2001,6 +2001,10 @@ body {
   .modal-text-container{
     @apply flex flex-col text-center
   }
+  
+  .location-searchbar{
+    @apply text-base
+  }
 
 }
 
