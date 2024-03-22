@@ -3,7 +3,7 @@ To run this code, follow these steps:
 Prerequsites:
 - Node must be installed to run NPM commands. (https://nodejs.org/en/download)
 
-1. Open a terminal 
+1. Open a terminal inside the unzipped weather-app directory.
 
 2. Type in `npm install` into your terminal. This will install all the dependencies that are used in this project.
 
