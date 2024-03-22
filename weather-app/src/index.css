@@ -746,9 +746,7 @@ body {
 
 /* General styling of container */
 .alert-container {
-  @apply flex flex-col;
-  align-items: end;
-  justify-content: end;
+  @apply flex flex-col items-end justify-end;
 }
 
 /* Styling error message */
