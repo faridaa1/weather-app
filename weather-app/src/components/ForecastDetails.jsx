@@ -18,7 +18,6 @@ export default function ForecastDetails({weatherData, getWeather, isMobileView})
   useEffect(() => {
     const getWeatherReturnValue = async () => {
       setWeatherReturnValue(await getWeather(currentLocation.toString()))
-    console.log("45678",currentLocation, weatherReturnValue)
   }  
     getWeatherReturnValue()
   }, [currentLocation])

@@ -78,7 +78,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
 
   // Gets the pinned locations from local storage
   function getLocations(){
-    if (localStorage.getItem('pinnedLocations') == null) {
+    if (localStorage.getItem('pinnedLocations') === null) {
       let locations = []
       localStorage.setItem("pinnedLocations", JSON.stringify(locations))
     } else {

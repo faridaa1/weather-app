@@ -9,9 +9,9 @@ export default function getPrecipitation(mmValue, inValue) {
     return (
                 <WeatherData
                 alertToGet = {"precipitationAlert"} 
-                comparator = {precipitationUnit == "mm" ? mmValue : inValue}
+                comparator = {precipitationUnit === "mm" ? mmValue : inValue}
                 comparedAgainst = {"precipitation"}
-                extraMessage = {precipitationUnit == "mm" ? "mm" : "in"}
+                extraMessage = {precipitationUnit === "mm" ? "mm" : "in"}
                 />
             )
 }

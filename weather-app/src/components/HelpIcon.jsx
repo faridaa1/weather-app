@@ -17,7 +17,7 @@ export default function HelpIcon({messages}) {
 
 
     // No need to be stored as list item if there is only one element to print
-    if (messages.length == 1) {
+    if (messages.length === 1) {
         messagesDisplayed.push(<span key={0}> {messages} </span>)
     } else {
         messagesDisplayed = messages.map((message, index) => (

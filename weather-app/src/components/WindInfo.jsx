@@ -27,7 +27,7 @@ export default function WindInfo({latitude, longitude, windkph, windmph, onMap, 
           </div>
         {/* Status bar provides a visual representation of the wind speed level 
             A high bar can be easily seen and changes can be made quickly */}
-        <StatusBar value={windSpeedUnit == "km/h" ? (windkph) : (windmph) } maxValue={windSpeedUnit == "km/h" ? (93) : (58)} />
+        <StatusBar value={windSpeedUnit === "km/h" ? (windkph) : (windmph) } maxValue={windSpeedUnit === "km/h" ? (93) : (58)} />
       </div>
     </Link>
   )

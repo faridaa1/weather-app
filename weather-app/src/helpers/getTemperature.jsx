@@ -9,7 +9,7 @@ export default function getTemperature(celciusValue, farenheitvalue) {
     return (
                 <WeatherData
                 alertToGet = {"temperatureAlert"} 
-                comparator = {temperatureUnit == "Celcius" ? celciusValue : farenheitvalue}
+                comparator = {temperatureUnit === "Celcius" ? celciusValue : farenheitvalue}
                 comparedAgainst = {"temperature"}
                 extraMessage = {"°"}
                 />

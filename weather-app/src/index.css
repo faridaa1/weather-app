@@ -1835,12 +1835,6 @@ body {
 
 /* For screens with width less than 768px (mobile) */
 @media only screen and (max-width: 768px) {
-  .search-button-icon {
-    @apply px-2.5
-  }
-  .location-search-button {
-    @apply m-auto mr-1 p-1.5
-  }
   .button {
     @apply min-w-7 mr-7 ml-7
   }
