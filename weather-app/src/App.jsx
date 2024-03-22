@@ -1,7 +1,6 @@
 // Performing necessary imports
 import axios from "axios";
 import { Routes, Route } from "react-router-dom";
-import "./App.css";
 import Home from "./pages/Home";
 import MoreWeather from "./pages/MoreWeather";
 import Locations from "./pages/Locations";
