@@ -35,7 +35,7 @@ export default function ForecastDetails({weatherData, getWeather, isMobileView})
   // Display error message if data is unavailable
   if (weatherReturnValue === false) {
     return (
-      <ErrorMessage message={"No data found"}/>
+      <ErrorMessage message={"No data found"} handleCloseParent={null}/>
     )
   }
   // When the weather data is available, extract its data

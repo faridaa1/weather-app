@@ -12,7 +12,12 @@ export default function ErrorMessage({message, handleCloseParent}) {
        if needed */
     const handleClose = () => {
       setMessageOpen(false)
-      handleCloseParent()
+
+      // Checking that there is something to be executed
+      if (handleCloseParent !== null)
+      {
+        handleCloseParent()
+      }
     }
 
     // Display if message is open
