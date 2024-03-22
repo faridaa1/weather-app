@@ -416,23 +416,19 @@ body {
 }
 
 .uv-button-icon{
-  @apply absolute right-7 top-24
+  @apply absolute right-7 top-20
 }
 
 /* Positioning icon */
 .home-page .help-icon {
-  right: 1.8rem;
-  top: 1.5rem;
+  @apply absolute top-2 right-[1.8rem]
+
 }
 
 /* Setting image dimensions */
 .home-page .help-icon img{
   height: 2.5rem;
   width: auto;
-}
-
-.home-page .help-icon {
-  @apply absolute 
 }
 
 #darkTheme .uv-button-icon{
@@ -451,12 +447,12 @@ body {
 
 /* Styling for the warning button */
 .warning-button-icon{
-  @apply absolute right-7 top-40
+  @apply absolute right-7 top-[8.8rem]
 }
 
 /* Styling for the current location button */
 .currentloc-button-icon{
-  @apply absolute right-7 top-56
+  @apply absolute right-7 top-[12.6rem]
 }
 
 /* styling for modal container */
@@ -851,8 +847,9 @@ body {
 /* Mobile View */
 @media screen and (max-width: 768px) {
   /* Reducing image size */
-  .help-icon img {
-    @apply h-6;
+   .help-icon img {
+      height: 2rem;
+      width: auto;
   }
    /* Styling messages */
   .help-icon-messages {
@@ -894,9 +891,11 @@ body {
 
 /* Positioning help icon */
 .more-weather-heading .help-icon {
-  position: absolute;
-  top: 1rem;
-  right: 3rem;
+  @apply absolute top-2 right-[1.8rem]
+}
+
+.more-weather-heading .help-icon img {
+  @apply h-10 w-auto;
 }
 
 .more-weather-heading {
@@ -1407,34 +1406,39 @@ body {
 
 /* Aligning */
 .forecast-container .help-icon {
-  @apply absolute right-4 top-2;
+  @apply absolute top-2 right-[1.8rem]
+}
+
+.forecast-container .help-icon img {
+  @apply h-10 w-auto;
 }
 
 /* Mobile View */
 @media screen and (max-width: 768px) {
-/* Defining container for forecast items */
-.forecast-items {
-  @apply flex gap-y-2 mx-0;
-}
+  /* Defining container for forecast items */
+  .forecast-items {
+    @apply flex gap-y-2 mx-0;
+  }
 
-/* Defining styling of forecast item */
-.forecast-item {
-  @apply gap-x-0 pr-[15px];
-}
+  /* Defining styling of forecast item */
+  .forecast-item {
+    @apply gap-x-0 pr-[15px];
+  }
 
-/* Styling modal */
-.forecast-modal {
-  @apply flex text-[0.9rem] items-center justify-center m-0 pr-4 pb-2;
-}
+  /* Styling modal */
+  .forecast-modal {
+    @apply flex text-[0.9rem] items-center justify-center m-0 pr-4 pb-2;
+  }
 
-/* Aligning text */
-.forecast-weekday {
-  @apply text-left;
-}
-.forecast-temp,
-.main-forecast-temp {
-  @apply text-right;
-}
+  /* Aligning text */
+  .forecast-weekday {
+    @apply text-left;
+  }
+  .forecast-temp,
+  .main-forecast-temp {
+    @apply text-right;
+  }
+
 }
 
 /* Responsive Design View */
@@ -1509,59 +1513,60 @@ body {
 /* Mobile View */
 @media screen and (max-width: 768px) {
 
-/* Moving weekday text to left */
-.forecast-weekday {
-  @apply text-[17px] mr-auto;
-}
+  /* Moving weekday text to left */
+  .forecast-weekday {
+    @apply text-[17px] mr-auto;
+  }
 
-/* Setting font size */
-.forecast-numerical-date {
-  @apply text-sm;
-}
+  /* Setting font size */
+  .forecast-numerical-date {
+    @apply text-sm;
+  }
 
-/* Setting icon dimensions */
-.forecast-icon {
-  @apply h-10 w-10 ml-5;
-}
+  /* Setting icon dimensions */
+  .forecast-icon {
+    @apply h-10 w-10 ml-5;
+  }
 
-/* Setting dark theme background colour */
-#darkTheme .forecast-item {
-  @apply bg-[#111A36];
-}
+  /* Setting dark theme background colour */
+  #darkTheme .forecast-item {
+    @apply bg-[#111A36];
+  }
 
-/* Setting image dimensions */
-.forecast-wind-speed img,
-.forecast-precipitation img,
-.forecast-humidity img,
-.forecast-sun img {
-  @apply h-[30px];
-}
+  /* Setting image dimensions */
+  .forecast-wind-speed img,
+  .forecast-precipitation img,
+  .forecast-humidity img,
+  .forecast-sun img {
+    @apply h-[30px];
+  }
 
-/* Defining container style */
-.forecast-wind-speed,
-.forecast-precipitation,
-.forecast-humidity,
-.forecast-sun {
-  @apply flex flex-col text-center ml-5;
-}
+  /* Defining container style */
+  .forecast-wind-speed,
+  .forecast-precipitation,
+  .forecast-humidity,
+  .forecast-sun {
+    @apply flex flex-col text-center ml-5;
+  }
 
-/* Defining container style */
-.forecast-temperature {
-  @apply text-lg w-10 text-center flex justify-center ml-4;
-}
+  /* Defining container style */
+  .forecast-temperature {
+    @apply text-lg w-10 text-center flex justify-center ml-4;
+  }
 
-/* Setting font size */
-.forecast-temp {
-  @apply text-[0.8rem];
-}
+  /* Setting font size */
+  .forecast-temp {
+    @apply text-[0.8rem];
+  }
 
-/* Aligning help icon */
-.forecast-container .help-icon {
-  @apply absolute right-12 top-2;
-}
-.forecast-items {
-  @apply max-h-[45rem];
-}
+  /* Aligning help icon */
+  .forecast-container .help-icon {
+    @apply absolute right-4 top-0;
+  }
+
+  .forecast-items {
+    @apply max-h-[45rem];
+  }
 
 }
 
@@ -1729,9 +1734,12 @@ body {
 
 /* Setting help icon dimensions */
 .location-page .help-icon {
-  @apply absolute right-4 top-2;
+  @apply absolute top-2 right-[1.8rem]
 }
 
+.location-page .help-icon img {
+  @apply h-10 w-auto;
+}
 
 /* Mobile View */
 @media screen and (max-width: 768px) {
@@ -1968,7 +1976,7 @@ body {
   }
 
   .uv-button-icon{
-    @apply h-8 top-16 right-4
+    @apply h-8 top-8 right-4
   }
 
   .warning-button-icon{
