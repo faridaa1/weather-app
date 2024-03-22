@@ -396,18 +396,15 @@ body {
   @apply text-xl font-normal
 }
 
-
-#darkTheme .location-search-button
-{
+#darkTheme .location-search-button {
   background: #111A36;
 }
 
-.search-button-icon{
+.search-button-icon {
   @apply px-6
 }
 
-#darkTheme .search-button-icon
-{
+#darkTheme .search-button-icon {
   filter: invert(79%) sepia(3%) saturate(4562%) hue-rotate(191deg) brightness(119%) contrast(88%);
 }
 
@@ -1837,8 +1834,13 @@ body {
 }
 
 /* For screens with width less than 768px (mobile) */
-@media only screen and (max-width: 768px){
-
+@media only screen and (max-width: 768px) {
+  .search-button-icon {
+    @apply px-2.5
+  }
+  .location-search-button {
+    @apply m-auto mr-1 p-1.5
+  }
   .button {
     @apply min-w-7 mr-7 ml-7
   }
