@@ -10,12 +10,14 @@ export default function ErrorMessage({message}) {
     // Display if message is open
     return (
         messageOpen &&
-        <div className="location-error">
-          <p> 
-            {message}
-        </p>
-          {/* Closing message box on click */}
-          <button className="location-close" onClick={() => setMessageOpen(false)}>X</button>
+        <div className="location-error-container">
+          <div className="location-error">
+            <p> 
+              {message}
+            </p>
+            {/* Closing message box on click */}
+            <button className="location-close" onClick={() => setMessageOpen(false)}>X</button>
+          </div>
         </div> 
     )
 }
