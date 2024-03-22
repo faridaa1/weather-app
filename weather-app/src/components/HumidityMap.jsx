@@ -99,19 +99,19 @@ export default function HumidityMap() {
     }, []);
 
     return (
-    <>
+    <div className="humidity-map-container">
     {/* Defining structure of humidity map page */}
       <div id="humidity-map"></div>
-        <div className="scale-container">
-            <div>Latest Humidity</div>
-            <div className="gradient-container">
+      <div className="scale-container">
+           <div>Latest Humidity</div>
+           <div className="gradient-container">
 
             {/* Show humidity or indictate to the user that they should click on the map to retrieve the humidity */}
-            <div className="scale">{humidity || 'Click on the map to get humidity'}</div>
-        </div>
+           <div className="scale">{humidity || 'Click on the map to get humidity'}</div>
+       </div>
       </div>
       <Navbar/>
-    </>
+    </div>
     );
 }
 

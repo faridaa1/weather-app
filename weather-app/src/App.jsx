@@ -39,28 +39,33 @@ export default function App() {
     try {
       const res = await axios.get(baseURL);
       setWeatherData(res.data);
-      console.log("---",latitude,longitude)
       return true
     } catch (error) {
-      console.log(true)
       return false
     }
   }
 
   // Updates weatherData when location changes
   useEffect(() => {
-    console.log(location)
     getWeather(location);
   }, [location]);
 
+  // Setting default local storage values if they do not already exist
+  localStorage.setItem('temperature', localStorage.getItem('temperature') || 'Celcius')
+  localStorage.setItem('windSpeed', localStorage.getItem('windSpeed') || 'km/h')
+  localStorage.setItem('precipitation', localStorage.getItem('precipitation') || 'mm')
+  localStorage.setItem('theme', localStorage.getItem("theme") || "lightTheme")
+
+
+
   // Sets default theme to light mode if it doesn't exist
-  const [theme, setTheme] = useState(localStorage.getItem("theme") || "lightTheme")
+  const [theme, setTheme] = useState(localStorage.getItem("theme"))
 
   // Controls toggling between system themes
   const toggleTheme = () => {
-    setTheme((currentTheme) =>
-      currentTheme === "lightTheme" ? "darkTheme" : "lightTheme"
-    );
+    const newTheme = theme === "lightTheme" ? "darkTheme" : "lightTheme"
+    setTheme(newTheme)
+    localStorage.setItem('theme', newTheme)
   };
 
   // Linking path to pages

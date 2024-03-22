@@ -5,6 +5,7 @@ import ForecastDetailItem from './ForecastDetailItem'
 import getWindSpeed from '../helpers/getWindSpeed'
 import getHumidity from '../helpers/getHumidity'
 import getPrecipitation from '../helpers/getPrecipitation'
+import ErrorMessage from './ErrorMessage'
 
 // Displays 14 day forecast
 export default function ForecastDetails({weatherData, getWeather, isMobileView}) {
@@ -17,7 +18,6 @@ export default function ForecastDetails({weatherData, getWeather, isMobileView})
   useEffect(() => {
     const getWeatherReturnValue = async () => {
       setWeatherReturnValue(await getWeather(currentLocation.toString()))
-    // console.log("45678",currentLocation, weatherReturnValue)
   }  
     getWeatherReturnValue()
   }, [currentLocation])
@@ -32,15 +32,14 @@ export default function ForecastDetails({weatherData, getWeather, isMobileView})
     setClicked(clicked === day ? null : day)
   }
 
+  // Display error message if data is unavailable
   if (weatherReturnValue === false) {
     return (
-      <div>No data found</div>
+      <ErrorMessage message={"No data found"} handleCloseParent={null}/>
     )
   }
   // When the weather data is available, extract its data
   else if (weatherData) {
-    // console.log(weatherReturnValue, currentLocation)
-
     // Stores forecast
     let forecastDay = weatherData.days;
 
@@ -99,7 +98,7 @@ export default function ForecastDetails({weatherData, getWeather, isMobileView})
             {/* If the button has been clicked, users will be presented with the information that was otherwise
             available on the desktop view */}
             {isMobileView && clicked === day.datetime && 
-              <div className='forecast-modal'>
+            <div className='forecast-modal'>
             {/* Displaying sunrise/sunset */}
             <div className="forecast-sun">
               <img src="/src/assets/forecastIcons/sunrise.svg" alt="" />

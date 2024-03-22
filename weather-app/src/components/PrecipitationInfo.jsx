@@ -30,11 +30,11 @@ export default function PrecipitationInfo({ latitude, longitude, precipin, preci
             A high bar can be easily seen and changes can be made quickly */}
           <StatusBar
             value={
-              precipitationUnit == "mm"
+              precipitationUnit === "mm"
                 ? precipmm
                 : precipin 
             }
-            maxValue={precipitationUnit == "mm" ? 8 : 0.31}
+            maxValue={precipitationUnit === "mm" ? 8 : 0.31}
           />
         </div>
       </Link>

@@ -6,7 +6,6 @@ import Navbar from '../components/Navbar';
 
 // Displays settings availble for configuration
 export default function Settings({toggleTheme}) {
-
     // General structure of page
     return (
         <div className="settings">

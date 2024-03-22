@@ -32,7 +32,7 @@ export default function Navbar() {
 function CustomLink ({to, children, ...props}) {
   const path = window.location.pathname
   return (
-    <li className={path == to ? "active" : ""}>
+    <li className={path === to ? "active" : ""}>
       <Link to={to} >{children}</Link>
     </li>
   )

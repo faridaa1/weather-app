@@ -16,7 +16,6 @@ export default function LocationWeather({location, forecastURL}) {
       try {
         const res = await axios.get(forecastURL, {params: {q:location, days:2, alert:'no'}})
         setWeatherData(res.data)
-        console.log(res.data)
       }catch(error) {
         console.error(error)
       } 
@@ -24,7 +23,6 @@ export default function LocationWeather({location, forecastURL}) {
 
     //fetches the weather data when the location changes
     useEffect(() => {
-      console.log(location);
       getWeather();
     // eslint-disable-next-line react-hooks/exhaustive-deps
     },[location])

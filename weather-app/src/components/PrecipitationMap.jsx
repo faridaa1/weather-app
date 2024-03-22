@@ -40,7 +40,7 @@ export default function PrecepitationMap() {
       </div>
 
        {/* Defining a key for the wind map, so users can see what the different intensities of colours mean */}
-       <div className="scale-container">
+       <div className=" precipitation-map scale-container">
           <div>Precipitation ({unit})</div>
           <div className="gradient-container">
               <div className="scale">
