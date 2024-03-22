@@ -17,15 +17,14 @@ export const LocationContext = React.createContext();
 // Home page
 export default function Home({AQIData}) {
 
-    const [loc, setLoc] = useState(null) //location of the user
-    const [isLoading, setIsLoading] = useState(false) //loading state
-    const [weatherData, setWeatherData] = useState(null) //weather data
-    const [openUVModal, setOpenUVModal] = useState(false) //state for the UV modal (open/closed)
-    const [openAlertModal, setOpenAlertModal] = useState(false) //state for the alert modal (open/closed)
+    const [loc, setLoc] = useState(null) // stores location of the user
+    const [isLoading, setIsLoading] = useState(false) // stores loading state of data from API
+    const [weatherData, setWeatherData] = useState(null) // stores weather data retrieeved from API
+    const [openUVModal, setOpenUVModal] = useState(false) // state for the UV modal (open/closed)
+    const [openAlertModal, setOpenAlertModal] = useState(false) // state for the alert modal (open/closed)
 
     //url for the weather api including the api key
     const baseURL = "https://api.weatherapi.com/v1/forecast.json?key=5f021a62c670420fac0160738241902&aqi=no"
-
 
     //fetches the weather data from the weather api given the location, days and alerts parameters
     async function getWeather(location)  {
@@ -47,7 +46,6 @@ export default function Home({AQIData}) {
     
     //called when location is not fetched successfully. Sets the location to Manchester
     function noLocationError (error) {
-      console.log(error)
       setLoc('Manchester')       
     }
     
@@ -75,7 +73,7 @@ export default function Home({AQIData}) {
     //fetches the weather data from local storage on first render if the location in local storage is not null. 
     //else, fetches the location from the browser 
     useEffect(() => {
-      if (sessionStorage.getItem('location')) {
+      if (sessionStorage.getItem('location') !== "undefined") {
         setLoc(sessionStorage.getItem('location'))
       } else {
         getLocation();}

@@ -38,19 +38,17 @@ export default function App() {
     location = loc;
     [latitude, longitude] = loc.split(",")
     try {
+      console.log("---",loc)
       const res = await axios.get(baseURL);
       setWeatherData(res.data);
-      console.log("---",latitude,longitude)
       return true
     } catch (error) {
-      console.log(true)
       return false
     }
   }
 
   // Updates weatherData when location changes
   useEffect(() => {
-    console.log(location)
     getWeather(location);
   }, [location]);
 

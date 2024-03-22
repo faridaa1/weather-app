@@ -5,6 +5,7 @@ import ForecastDetailItem from './ForecastDetailItem'
 import getWindSpeed from '../helpers/getWindSpeed'
 import getHumidity from '../helpers/getHumidity'
 import getPrecipitation from '../helpers/getPrecipitation'
+import ErrorMessage from './ErrorMessage'
 
 // Displays 14 day forecast
 export default function ForecastDetails({weatherData, getWeather, isMobileView}) {
@@ -17,7 +18,7 @@ export default function ForecastDetails({weatherData, getWeather, isMobileView})
   useEffect(() => {
     const getWeatherReturnValue = async () => {
       setWeatherReturnValue(await getWeather(currentLocation.toString()))
-    // console.log("45678",currentLocation, weatherReturnValue)
+    console.log("45678",currentLocation, weatherReturnValue)
   }  
     getWeatherReturnValue()
   }, [currentLocation])
@@ -32,9 +33,10 @@ export default function ForecastDetails({weatherData, getWeather, isMobileView})
     setClicked(clicked === day ? null : day)
   }
 
+  // Display error message if data is unavailable
   if (weatherReturnValue === false) {
     return (
-      <div>No data found</div>
+      <ErrorMessage message={"No data found"}/>
     )
   }
   // When the weather data is available, extract its data

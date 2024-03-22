@@ -1323,7 +1323,7 @@ body {
 
   /* Reducing header size */
   .forecast-header {
-    @apply text-5xl;
+    @apply text-5xl pt-4 mb-5;
   }
   
 }

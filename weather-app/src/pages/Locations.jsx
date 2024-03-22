@@ -7,6 +7,7 @@ import LocationMainWeather from '../components/LocationMainWeather'
 import { Link } from "react-router-dom"
 import Navbar from '../components/Navbar'
 import HelpIcon from '../components/HelpIcon'
+import ErrorMessage from '../components/ErrorMessage'
 
 export default function Locations({currentWeatherURL, forecastURL}) {
 
@@ -15,7 +16,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
   const [location, setLocation] = useState(sessionStorage.getItem('location') || 'London') //default location is London
   const [pinnedLocations, setPinnedLocations] = useState([])
   const [suggestions, setSuggestions] = useState([]);
-
+  const [locationExists, setLocationExists] = useState() // Stores whether pinned location already exists, preventing repinning
 
   // Determine if location was found or not, so an appropriate message can be displayed to the user
   const [locationFound, setLocationFound] = useState(null)
@@ -98,8 +99,9 @@ export default function Locations({currentWeatherURL, forecastURL}) {
           cord: `${currentWeather?.location?.lat}, ${currentWeather?.location?.lon}`,
         }
       ])
+      setLocationExists(false)
     } else{
-      console.log("location already exists")
+      setLocationExists(true)
     }
   }
 
@@ -162,15 +164,15 @@ export default function Locations({currentWeatherURL, forecastURL}) {
 
         {/* Displays error message if location has not been found */}
         { locationFound === false &&
-        <div className='location-error-container'>
-          <div className='location-error'>
-            <p>Location not found</p>
-            <button className='location-close' onClick={() => setLocationFound(true)}>X</button>
-          </div>
-        </div>
+          <ErrorMessage message = {"Location not found"} />
         }
 
-        <HelpIcon messages={[
+        {/* Displays message informing user that they cannot repin a location */}
+        {locationExists && 
+          <ErrorMessage message = {"Location already pinned"} /> 
+        }
+
+          <HelpIcon messages={[
           'Select the main weather for a simple weather map of global temperatures',
           'Click on the search bar after searching to display the search result'
         ]}
