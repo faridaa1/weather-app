@@ -24,7 +24,8 @@ export default function App() {
   let [latitude, longitude] = location.split(",");
 
   // const baseURLKey = UNCZW366LC78U9FRJG55E2H6Q
-  const baseURLKey = "ZJRXVGPXBQK4DRZZSG5C4B2R6"
+  // const baseURLKey = "ZJRXVGPXBQK4DRZZSG5C4B2R6"
+  const baseURLKey = "M6K6BNYV7CK7W7TQKSTX2RB89"
 
 
   // Set default coordinates to London if there is no location
