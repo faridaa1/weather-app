@@ -164,7 +164,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
 
         {/* Displays error message if location has not been found */}
         { locationFound === false &&
-          <ErrorMessage message = {"Location not found"} />
+          <ErrorMessage message = {"Location not found"} handleCloseParent={() => setLocationFound(true)}/>
         }
 
         {/* Displays message informing user that they cannot repin a location */}
