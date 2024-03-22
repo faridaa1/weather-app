@@ -3,7 +3,6 @@ export default function StatusBar({value, maxValue}){
   
   //calculates the percentage of the value compared to the max value
   let percentage = value/maxValue*100
-  console.log(percentage)
 
   //creates relevant styles for the filler
   const fillerStyle = {

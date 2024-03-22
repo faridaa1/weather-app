@@ -78,7 +78,6 @@ export default function Locations({currentWeatherURL, forecastURL}) {
   // Gets the pinned locations from local storage
   function getLocations(){
     if (localStorage.getItem('pinnedLocations') == null) {
-      console.log("no pinned locations")
       let locations = []
       localStorage.setItem("pinnedLocations", JSON.stringify(locations))
     } else {
@@ -149,7 +148,6 @@ export default function Locations({currentWeatherURL, forecastURL}) {
   // Setting locationfound as the return of get weather; if false a location not found message will appear
   const handleSearch = async () => {
     let weather = await getWeather();
-    console.log(weather)
     if (weather === false) {
       setLocationFound(false)
     } else {

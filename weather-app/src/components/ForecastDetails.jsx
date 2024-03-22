@@ -9,13 +9,17 @@ import getPrecipitation from '../helpers/getPrecipitation'
 // Displays 14 day forecast
 export default function ForecastDetails({weatherData, getWeather, isMobileView}) {
 
-  console.log("----",weatherData, getWeather)
   // Stores current location and updates the call for the forecast data when its value changes, using useEffect
   let currentLocation = sessionStorage.getItem("location")
 
+  let [weatherReturnValue, setWeatherReturnValue] = useState(null);
+
   useEffect(() => {
-    console.log(currentLocation)
-    getWeather(currentLocation)
+    const getWeatherReturnValue = async () => {
+      setWeatherReturnValue(await getWeather(currentLocation.toString()))
+    // console.log("45678",currentLocation, weatherReturnValue)
+  }  
+    getWeatherReturnValue()
   }, [currentLocation])
 
   // Array created to store forecast details
@@ -28,8 +32,14 @@ export default function ForecastDetails({weatherData, getWeather, isMobileView})
     setClicked(clicked === day ? null : day)
   }
 
+  if (weatherReturnValue === false) {
+    return (
+      <div>No data found</div>
+    )
+  }
   // When the weather data is available, extract its data
-  if (weatherData) {
+  else if (weatherData) {
+    // console.log(weatherReturnValue, currentLocation)
 
     // Stores forecast
     let forecastDay = weatherData.days;

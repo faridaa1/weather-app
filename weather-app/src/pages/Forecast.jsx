@@ -33,8 +33,9 @@ export default function Forecast({ weatherData, getWeather }) {
     if (isMobileView) {
         helpmessage.push('Select the forecast buttons for extra weather information')
     } 
+
     helpmessage.push(
-    <span className='help-messages'>
+    <span key = {0} className='help-messages'>
         Key
         <div className='key-item'>
             <img src="/src/assets/forecastIcons/sunrise.svg" alt="" /> 

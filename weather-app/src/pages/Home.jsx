@@ -88,7 +88,6 @@ export default function Home({AQIData}) {
     //fetches the weather data when the location changes, if location is not null
     useEffect(() => {
       if (loc) {
-        console.log("Location updated:", loc);
         getWeather(loc)
         sessionStorage.setItem('location',loc)
       }

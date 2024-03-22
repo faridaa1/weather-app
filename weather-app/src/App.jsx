@@ -21,8 +21,8 @@ export default function App() {
   const [weatherData, setWeatherData] = useState();
 
   // Set default location to London if there is not other location
-  const location = sessionStorage.getItem("location") || "51.509865,-0.118092";
-  const [latitude, longitude] = location.split(",");
+  let location = sessionStorage.getItem("location") || "51.509865,-0.118092";
+  let [latitude, longitude] = location.split(",");
 
   // const baseURLKey = UNCZW366LC78U9FRJG55E2H6Q
   const baseURLKey = "ZJRXVGPXBQK4DRZZSG5C4B2R6"
@@ -33,18 +33,24 @@ export default function App() {
   const currentWeatherURL = "https://api.weatherapi.com/v1/current.json?key=5f021a62c670420fac0160738241902&aqi=no"
   const forecastURL = "https://api.weatherapi.com/v1/forecast.json?key=5f021a62c670420fac0160738241902&aqi=no"
 
-  // Retrieves weather information
-  async function getWeather() {
+  // Retrieves weathaer information
+  async function getWeather(loc) {
+    location = loc;
+    [latitude, longitude] = loc.split(",")
     try {
       const res = await axios.get(baseURL);
       setWeatherData(res.data);
+      console.log("---",latitude,longitude)
+      return true
     } catch (error) {
-      console.error("i am here 123", error);
+      console.log(true)
+      return false
     }
   }
 
   // Updates weatherData when location changes
   useEffect(() => {
+    console.log(location)
     getWeather(location);
   }, [location]);
 
