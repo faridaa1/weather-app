@@ -302,6 +302,11 @@ body {
   border-bottom: none;
 }
 
+#darkTheme .suggestions-list :hover {
+  background-color: #CCE2F0;
+  color: #101935;
+}
+
 .pin-button{
   @apply flex bg-lightblue2 px-3 py-2 rounded-2xl ml-2
 }

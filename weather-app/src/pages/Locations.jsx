@@ -169,7 +169,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
 
         {/* Displays message informing user that they cannot repin a location */}
         { locationExists && 
-          <ErrorMessage message = {"Location already pinned"} handleCloseParent={() => setLocationExists(false)}/> 
+          <ErrorMessage message = {"Location is already pinned"} handleCloseParent={() => setLocationExists(false)}/> 
         }
 
         <HelpIcon messages={[
