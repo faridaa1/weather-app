@@ -96,6 +96,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
         {
           id: `${currentWeather?.location?.name}, ${currentWeather?.location?.country}`,
           name: `${currentWeather?.location?.name}, ${currentWeather?.location?.country}`,
+          cord: `${currentWeather?.location?.lat}, ${currentWeather?.location?.lon}`,
         }
       ])
     } else{
@@ -209,7 +210,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
                 <button className='remove-pin-button' onClick={()=>removePinnedLocation(item.id)}>
                   <img src="../src/assets/buttonIcons/remove-pin.svg" alt="" />
                 </button>
-                  <Link onClick={()=>changeLocation(item.name)} className='location-weather-box-container' to="/">
+                  <Link onClick={()=>changeLocation(item.cord)} className='location-weather-box-container' to="/">
                     <LocationWeather location={item.name} forecastURL={forecastURL}/>
                   </Link>
               </li>
