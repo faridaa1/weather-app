@@ -99,7 +99,7 @@ export default function ForecastDetails({weatherData, getWeather, isMobileView})
             {/* If the button has been clicked, users will be presented with the information that was otherwise
             available on the desktop view */}
             {isMobileView && clicked === day.datetime && 
-              <div className='forecast-modal'>
+            <div className='forecast-modal'>
             {/* Displaying sunrise/sunset */}
             <div className="forecast-sun">
               <img src="/src/assets/forecastIcons/sunrise.svg" alt="" />
