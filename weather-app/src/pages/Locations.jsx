@@ -16,7 +16,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
   const [location, setLocation] = useState(sessionStorage.getItem('location') || 'London') //default location is London
   const [pinnedLocations, setPinnedLocations] = useState([])
   const [suggestions, setSuggestions] = useState([]);
-  const [locationExists, setLocationExists] = useState() // Stores whether pinned location already exists, preventing repinning
+  const [locationExists, setLocationExists] = useState(false) // Stores whether pinned location already exists, preventing repinning
 
   // Determine if location was found or not, so an appropriate message can be displayed to the user
   const [locationFound, setLocationFound] = useState(null)
@@ -100,7 +100,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
         }
       ])
       setLocationExists(false)
-    } else{
+    } else {
       setLocationExists(true)
     }
   }
@@ -168,13 +168,13 @@ export default function Locations({currentWeatherURL, forecastURL}) {
         }
 
         {/* Displays message informing user that they cannot repin a location */}
-        {locationExists && 
-          <ErrorMessage message = {"Location already pinned"} /> 
+        { locationExists && 
+          <ErrorMessage message = {"Location already pinned"} handleCloseParent={() => setLocationExists(false)}/> 
         }
 
-          <HelpIcon messages={[
-          'Select the main weather for a simple weather map of global temperatures',
-          'Click on the search bar after searching to display the search result'
+        <HelpIcon messages={[
+        'Select the main weather for a simple weather map of global temperatures',
+        'Click on the search bar after searching to display the search result'
         ]}
         />
         <div className='location-search'>

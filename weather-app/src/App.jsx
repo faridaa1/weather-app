@@ -65,8 +65,7 @@ export default function App() {
   // Controls toggling between system themes
   const toggleTheme = () => {
     const newTheme = theme === "lightTheme" ? "darkTheme" : "lightTheme"
-    setTheme(() => setTheme(newTheme)
-    );
+    setTheme(newTheme)
     localStorage.setItem('theme', newTheme)
   };
 
