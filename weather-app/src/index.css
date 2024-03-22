@@ -1175,7 +1175,7 @@ body {
 
 /* Defining container styling */
 .scale-container {
-  @apply absolute text-[0.74rem];
+  @apply absolute;
 }
 
 .gradient-line {
@@ -1232,6 +1232,14 @@ body {
 /* Styling gradient */
 .precipitation-gradient {
   @apply bg-[linear-gradient(to_right,rgba(110,110,205,0),rgba(80,80,225,0.7),rgba(20,20,255,0.9))];
+}
+
+/* Mobile View */
+@media screen and (max-width: 768px) {
+  /* Making text smaller */
+  .precipitation-scale  {
+    @apply absolute text-[0.5rem];
+  }
 }
 /**********************************/
 

@@ -23,7 +23,6 @@ export default function LocationWeather({location, forecastURL}) {
 
     //fetches the weather data when the location changes
     useEffect(() => {
-      console.log(location);
       getWeather();
     // eslint-disable-next-line react-hooks/exhaustive-deps
     },[location])

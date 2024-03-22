@@ -29,6 +29,8 @@ export default function Home({AQIData}) {
     //fetches the weather data from the weather api given the location, days and alerts parameters
     async function getWeather(location)  {
       try {
+        console.log("hee")
+        HTMLFormControlsCollection
         const res = await axios.get(baseURL, {params: {q:location, days:2, alerts:'yes'}})
         setWeatherData(res.data)
       }catch(error) {
@@ -44,7 +46,7 @@ export default function Home({AQIData}) {
       setLoc(`${latitude}, ${longitude}`);
     }
     
-    //called when location is not fetched successfully. Sets the location to Manchester
+    //called when location is not fetched successfully. Sets the location to London
     function noLocationError (error) {
       setLoc('Manchester')       
     }
@@ -73,7 +75,7 @@ export default function Home({AQIData}) {
     //fetches the weather data from local storage on first render if the location in local storage is not null. 
     //else, fetches the location from the browser 
     useEffect(() => {
-      if (sessionStorage.getItem('location') !== "undefined") {
+      if (sessionStorage.getItem('location') !== "undefined" && sessionStorage.getItem("location") !== null) {
         setLoc(sessionStorage.getItem('location'))
       } else {
         getLocation();}

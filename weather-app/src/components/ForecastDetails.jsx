@@ -41,8 +41,6 @@ export default function ForecastDetails({weatherData, getWeather, isMobileView})
   }
   // When the weather data is available, extract its data
   else if (weatherData) {
-    // console.log(weatherReturnValue, currentLocation)
-
     // Stores forecast
     let forecastDay = weatherData.days;
 

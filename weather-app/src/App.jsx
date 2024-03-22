@@ -38,7 +38,6 @@ export default function App() {
     location = loc;
     [latitude, longitude] = loc.split(",")
     try {
-      console.log("---",loc)
       const res = await axios.get(baseURL);
       setWeatherData(res.data);
       return true
