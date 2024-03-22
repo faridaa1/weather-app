@@ -180,7 +180,7 @@ export default function Locations({currentWeatherURL, forecastURL}) {
         <div className='location-search'>
           {/* Providing users with messages on functionalities available */}
           
-          <input className='location-searchbar' value={location} onChange={handleInputChange}/>
+          <input className='location-searchbar' placeholder='Search for Location'   onChange={handleInputChange}/>
           <button type='submit' className='location-search-button' onClick={handleSearch}>
             <img  className="search-button-icon" src="../src/assets/buttonIcons/search-dark.svg" alt=""/>
           </button>
