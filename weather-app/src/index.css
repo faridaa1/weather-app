@@ -1125,7 +1125,6 @@ body {
   @apply w-auto h-2;
 }
 
-
 /* Inverting key when it dark mode, to match inverted map */
 #darkTheme .gradient-line {
   @apply invert hue-rotate-[200deg];
@@ -1173,14 +1172,23 @@ body {
 /* Mobile View */
 @media screen and (max-width: 768px) {
 
-/* Defining container styling */
-.scale-container {
-  @apply absolute;
-}
+  /* Defining container styling */
+  .scale-container {
+    @apply absolute;
+  }
 
-.gradient-line {
-  @apply w-full;
-}
+  .gradient-line {
+    @apply w-full;
+  }
+
+  /* Making text smaller */
+  .wind-speed-map  {
+    @apply text-[0.8rem] gap-2;
+  }
+
+  .wind-speed-map .scale {
+    @apply gap-2;
+  }
 
 }
 /**********************************/
@@ -1237,8 +1245,12 @@ body {
 /* Mobile View */
 @media screen and (max-width: 768px) {
   /* Making text smaller */
-  .precipitation-scale  {
-    @apply absolute text-[0.5rem];
+  .precipitation-map  {
+    @apply text-[0.6rem] gap-2;
+  }
+
+  .precipitation-map .scale {
+    @apply gap-2;
   }
 }
 /**********************************/
@@ -1271,6 +1283,20 @@ body {
 /* Defining gap between scales */
 .simple-weather-scale {
   @apply gap-[2.45rem];
+}
+
+/* Mobile View */
+@media screen and (max-width: 768px) {
+
+  /* Making text smaller */
+  .simple-weather-map  {
+    @apply text-[0.8rem] gap-2;
+  }
+
+  .simple-weather-scale {
+    @apply gap-5;
+  }
+
 }
 /**********************************/
 
@@ -1628,7 +1654,6 @@ body {
   @apply text-2xl;
 }
 
-
 }
 /**********************************/
 
@@ -1657,6 +1682,18 @@ body {
 /* Setting dark theme pin colour */
 #darkTheme #humidity-map .pin {
   @apply invert-[95%] sepia-[66%] saturate-[2290%] hue-rotate-[177deg] brightness-[108%] contrast-[104%];
+}
+
+/* Mobile View */
+@media screen and (max-width: 768px) {
+  /* Making text smaller */
+  .humidity-map-container .scale-container  {
+    @apply text-[0.8rem] gap-2 right-1;
+  }
+
+  .humidity-map .scale {
+    @apply gap-2;
+  }
 }
 /**********************************/
 
@@ -1841,8 +1878,11 @@ body {
   .info-box{
     @apply w-44 h-32
   }
-  .simple-weather-info-box {
-    @apply w-auto
+  .map-info-box .simple-weather-info-box-container {
+    @apply w-auto h-auto pb-3;
+  }
+  .map-info-box .simple-weather-info-box {
+    @apply w-auto h-auto p-0;
   }
   .main-weather-info{
     @apply col-span-1 justify-self-end items-end

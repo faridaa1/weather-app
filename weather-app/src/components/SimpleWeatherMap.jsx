@@ -42,7 +42,7 @@ export default function SimpleWeatherMap() {
       </div>
 
       {/* Defining a key for the wind map, so users can see what the different intensities of colours mean */}
-      <div className="scale-container">
+      <div className="simple-weather-map scale-container">
           <div>Temperature (°{unit})</div>
           <div className="gradient-container">
               <div className="simple-weather-scale scale">

@@ -41,7 +41,7 @@ export default function WindSpeedMap() {
       </div>
 
       {/* Defining a key for the wind map, so users can see what the different intensities of colours mean */}
-      <div className="scale-container">
+      <div className="wind-speed-map scale-container">
           <div>Wind Speed ({unit})</div>
           <div className="gradient-container">
               <div className="scale">

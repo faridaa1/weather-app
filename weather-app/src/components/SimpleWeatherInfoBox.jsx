@@ -7,7 +7,7 @@ export default function SimpleWeatherInfoBox({tempc, tempf, conditionText, locat
 
   // Defining structure of information box
   return (
-      <div className="info-box simple-weather-info-box">
+     <div className="info-box simple-weather-info-box">
         <p className="simple-weather-info-box-text">{locationName}</p>
       <div className="simple-weather-info-box-container">
 

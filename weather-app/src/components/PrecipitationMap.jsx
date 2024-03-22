@@ -43,7 +43,7 @@ export default function PrecepitationMap() {
        <div className=" precipitation-map scale-container">
           <div>Precipitation ({unit})</div>
           <div className="gradient-container">
-              <div className="precipitation-scale scale">
+              <div className="scale">
                 {/* Gets precipitation scale values */}
                 {
                   getPrecipitationScaleUnit(
