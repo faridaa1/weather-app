@@ -32,7 +32,6 @@ export default function Home({AQIData}) {
       try {
         const res = await axios.get(baseURL, {params: {q:location, days:2, alerts:'yes'}})
         setWeatherData(res.data)
-        console.log(res.data)
       }catch(error) {
         console.error(error)
       } finally {
@@ -42,7 +41,6 @@ export default function Home({AQIData}) {
 
     //called when location is fetched successfully. Sets the location to the user's location
     function onLocationSucess (position) {
-      console.log(position)
       const { latitude, longitude } = position.coords;
       setLoc(`${latitude}, ${longitude}`);
     }
